@@ -1,0 +1,29 @@
+import About from "@/components/home/About";
+import Approach from "@/components/home/Approach";
+import ClientMarquee from "@/components/home/ClientMarquee";
+import CTA from "@/components/home/CTA";
+import Experience from "@/components/home/Experience";
+import Hero from "@/components/home/Hero";
+import ImageMarquee from "@/components/home/ImageMarquee";
+import Portfolio from "@/components/home/Portfolio";
+import QuoteGallery from "@/components/home/QuoteGallery";
+import Services from "@/components/home/Services";
+import Tools from "@/components/home/Tools";
+
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <Approach />
+      <ClientMarquee />
+      <Portfolio />
+      <About />
+      <Services />
+      <QuoteGallery />
+      <Experience />
+      <ImageMarquee />
+      <Tools />
+      <CTA />
+    </>
+  );
+}

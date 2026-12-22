@@ -1,0 +1,42 @@
+import type { CSSProperties, ReactNode } from "react";
+import { cn } from "@/lib/cn";
+
+type MarqueeProps<T> = {
+  items: readonly T[];
+  renderItem: (item: T, index: number) => ReactNode;
+  duration?: number;
+  className?: string;
+  ariaLabel?: string;
+};
+
+/**
+ * Marquee horizontal infinite. Daftar diduplikasi untuk loop mulus; salinan
+ * kedua diberi aria-hidden. Berhenti saat hover dan saat reduced motion.
+ */
+export default function Marquee<T>({
+  items,
+  renderItem,
+  duration = 28,
+  className,
+  ariaLabel,
+}: MarqueeProps<T>) {
+  const style = { "--marquee-duration": `${duration}s` } as CSSProperties;
+
+  return (
+    <div
+      className={cn("marquee", className)}
+      style={style}
+      role={ariaLabel ? "region" : undefined}
+      aria-label={ariaLabel}
+    >
+      <div className="marquee__track">
+        <div className="marquee__group">
+          {items.map((item, index) => renderItem(item, index))}
+        </div>
+        <div className="marquee__group" aria-hidden="true">
+          {items.map((item, index) => renderItem(item, index))}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="459" viewBox="0 0 960 459" role="img" aria-label="PLOTHOLE DETECTION cover">
+  
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.09"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffffff" fill-opacity="0.55"/>
+    </marker>
+    <style>
+      .mono { font-family: 'Courier New', ui-monospace, monospace; letter-spacing: 1.8px; fill: rgba(255,255,255,0.55); }
+      .display { font-family: 'Arial Narrow', Arial, sans-serif; font-weight: 700; letter-spacing: -2px; fill: #ffffff; }
+      .cap { font-family: 'Courier New', ui-monospace, monospace; letter-spacing: 1.2px; fill: rgba(255,255,255,0.45); }
+    </style>
+  </defs>
+  <rect width="960" height="459" fill="#080808"/>
+  <rect width="960" height="459" fill="url(#dots)"/>
+  <rect x="20" y="20" width="920" height="419" fill="none" stroke="#ffffff" stroke-opacity="0.15"/>
+  <text x="48" y="58" class="mono">01 / 06</text>
+  <text x="912" y="58" text-anchor="end" class="mono">MOBILE &amp; APP DESIGN</text>
+  <path d="M48 76h864" stroke="#ffffff" stroke-opacity="0.15"/>
+  <text x="46" y="178" class="display" font-size="76">PLOTHOLE</text>
+  <text x="46" y="252" class="display" font-size="76">DETECTION</text>
+  <rect x="48" y="286" width="42" height="6" fill="#22C55E"/>
+  <text x="48" y="330" class="cap">CASE STUDY / 2026</text>
+  <text x="48" y="368" class="cap">FARHAN NUGRAHA</text>
+  <text x="48" y="406" class="cap">SCROLL TO EXPLORE ↓</text>
+  <g transform="translate(620,82)" stroke="#ffffff" stroke-opacity="0.16" fill="none">
+    <rect x="0" y="0" width="288" height="310" fill="#0c0c0c" stroke="#ffffff" stroke-opacity="0.15"/>
+    <path d="M24 24h240M24 286h240M24 24v262M264 24v262" stroke-dasharray="3 6"/>
+  </g>
+      <rect x="704" y="96" width="120" height="264" fill="#101010" stroke="#ffffff" stroke-opacity="0.5"/>
+      <rect x="716" y="112" width="96" height="232" fill="#161616" stroke="#ffffff" stroke-opacity="0.15"/>
+      <path d="M756 108h16" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2"/>
+      <path d="M738 300 L790 220 M790 220 L770 204 M738 300 L722 338" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2" fill="none"/>
+      <rect x="743" y="244" width="50" height="42" fill="none" stroke="#22C55E" stroke-width="1.5"/>
+      <path d="M743 244h-8v8M793 244h8v8M743 286h-8v-8M793 286h8v-8" stroke="#22C55E" stroke-width="1.5"/>
+      <rect x="746" y="288" width="76" height="24" fill="#22C55E"/>
+      <text x="784" y="304" text-anchor="middle" class="cap" style="fill:#000;letter-spacing:0.6px;font-weight:bold">POTHOLE 0.94</text>
+      <circle cx="802" cy="128" r="4" fill="#22C55E"/>
+      <path d="M674 148h30M674 168h20M674 188h26" stroke="#ffffff" stroke-opacity="0.25"/>
+</svg>

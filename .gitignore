@@ -8,9 +8,16 @@ pnpm-debug.log*
 
 # Dependencies & build output
 node_modules
+.next
+out
 dist
 dist-ssr
+*.tsbuildinfo
 *.local
+
+# Environment
+.env
+.env*.local
 
 # Editor & OS
 .vscode/*

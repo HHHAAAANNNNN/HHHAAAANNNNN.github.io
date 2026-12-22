@@ -1,0 +1,110 @@
+import { site } from "./site";
+
+export const hero = {
+  microLeft: "Portfolio / 2026",
+  microCenter: "Software Engineer + DevOps",
+  microRight: "Jakarta, ID",
+  metaLabels: {
+    location: "Based in",
+    availability: "Availability",
+    role: "Role",
+  },
+  workCta: "Selected Work",
+  contactCta: "Contact Now",
+  scrollLeft: "Scroll to explore",
+  scrollRight: "Est. 2004 — Present",
+} as const;
+
+export const approachCopy = {
+  tagline: "Three Phases",
+  titleLines: ["Three", "phases."],
+  phaseWord: "Phase",
+  carouselAriaLabel: "Choose an approach phase",
+  showPhaseLabel: "Show phase",
+  previous: "Previous",
+  previousAria: "Previous phase",
+  next: "Next",
+  nextAria: "Next phase",
+  footerNote: "Three phases, one reliable release",
+} as const;
+
+export const clientsCopy = {
+  ariaLabel: "Clients and collaborators",
+} as const;
+
+export const portfolioCopy = {
+  number: "02",
+  label: "Portfolio 2026",
+  tagline: "Latest Portfolio",
+  titleLines: ["Latest", "portfolio."],
+  description:
+    "Six selected builds across mobile, web, and systems design — each one shaped from a real operational constraint and carried through to a working release.",
+} as const;
+
+export const aboutCopy = {
+  number: "03",
+  label: "Who Am I",
+  tagline: "Since 2004",
+  kicker: "More About /",
+  titleLine: "MY SELF©",
+  figureCaptionLeft: "Farhan Nugraha / Portrait",
+  figureCaptionRight: "Est. 2004",
+  resumeLabel: "Download Resume",
+} as const;
+
+export const servicesCopy = {
+  number: "04",
+  label: "Services",
+  tagline: "Fast Delivery",
+  titleLines: ["Core", "Capabilities."],
+  description:
+    "Six ways I help turn a rough requirement into a clear, dependable product — from the first interface sketch to the pipeline that carries it to production.",
+} as const;
+
+export const quoteCopy = {
+  rightLabel: "Atomic Habits",
+  supportingParagraphs: [
+    "Goals give a direction. Systems make progress repeatable — clear interfaces, tested flows, visible metrics, and documentation that lets the next person keep going.",
+    "That belief shapes how I work: small feedback loops, clean handoffs, and tools that stay understandable after launch.",
+  ],
+  portraitCaption: "Portrait / 2026",
+  impactCaption: "ASEAN Impact 2025",
+} as const;
+
+export const experienceCopy = {
+  number: "06",
+  label: "Experience",
+  tagline: "2023 — Present",
+  titleLines: ["Experience", "so far."],
+  description:
+    "From teaching labs and shipping government tools to keeping enterprise cloud services observable — a short record of the rooms I have worked in.",
+  currentLabel: "Now",
+} as const;
+
+export const imageMarqueeCopy = {
+  ariaLabel: "Editorial gallery",
+  caption: "Editorial",
+} as const;
+
+export const toolsCopy = {
+  number: "07",
+  label: "Tools",
+  tagline: "Tools I Use",
+  titleLines: ["Stack &", "Tools."],
+  description:
+    "The working set behind the projects: design tools, front-end frameworks, backend runtimes, and the observability stack that keeps them honest in production.",
+  progressAriaSuffix: "proficiency",
+} as const;
+
+export const ctaCopy = {
+  topLeft: "Next step",
+  topRight: "Available for select work",
+  titleLines: ["Let's", "Deploy", "Together"],
+  supporting: site.tagline,
+  supportingSecondary:
+    "Have a role, a product, or a stubborn system that needs a calmer release? Let's talk about what you are building.",
+  button: "Contact Now",
+  locationPrefix: "Location /",
+  rolePrefix: "Role /",
+  githubLabel: "GitHub",
+} as const;

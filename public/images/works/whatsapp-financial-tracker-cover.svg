@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="459" viewBox="0 0 960 459" role="img" aria-label="FINANCIAL TRACKER BOT cover">
+  
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.09"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffffff" fill-opacity="0.55"/>
+    </marker>
+    <style>
+      .mono { font-family: 'Courier New', ui-monospace, monospace; letter-spacing: 1.8px; fill: rgba(255,255,255,0.55); }
+      .display { font-family: 'Arial Narrow', Arial, sans-serif; font-weight: 700; letter-spacing: -2px; fill: #ffffff; }
+      .cap { font-family: 'Courier New', ui-monospace, monospace; letter-spacing: 1.2px; fill: rgba(255,255,255,0.45); }
+    </style>
+  </defs>
+  <rect width="960" height="459" fill="#080808"/>
+  <rect width="960" height="459" fill="url(#dots)"/>
+  <rect x="20" y="20" width="920" height="419" fill="none" stroke="#ffffff" stroke-opacity="0.15"/>
+  <text x="48" y="58" class="mono">06 / 06</text>
+  <text x="912" y="58" text-anchor="end" class="mono">SYSTEM DESIGN</text>
+  <path d="M48 76h864" stroke="#ffffff" stroke-opacity="0.15"/>
+  <text x="46" y="178" class="display" font-size="76">FINANCIAL</text>
+  <text x="46" y="252" class="display" font-size="76">TRACKER BOT</text>
+  <rect x="48" y="286" width="42" height="6" fill="#3B82F6"/>
+  <text x="48" y="330" class="cap">CASE STUDY / 2026</text>
+  <text x="48" y="368" class="cap">FARHAN NUGRAHA</text>
+  <text x="48" y="406" class="cap">SCROLL TO EXPLORE ↓</text>
+  <g transform="translate(620,82)" stroke="#ffffff" stroke-opacity="0.16" fill="none">
+    <rect x="0" y="0" width="288" height="310" fill="#0c0c0c" stroke="#ffffff" stroke-opacity="0.15"/>
+    <path d="M24 24h240M24 286h240M24 24v262M264 24v262" stroke-dasharray="3 6"/>
+  </g>
+    <rect x="642" y="122" width="114" height="54" fill="#161616" stroke="#ffffff" stroke-opacity="0.15"/>
+    <text x="654" y="142" class="cap" style="fill:#3B82F6">BOT</text>
+    <rect x="654" y="152" width="64" height="7" fill="#ffffff" fill-opacity="0.45"/>
+    <rect x="774" y="196" width="118" height="48" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6" stroke-opacity="0.6"/>
+    <text x="786" y="216" class="cap" style="fill:#3B82F6">YOU</text>
+    <rect x="786" y="224" width="70" height="7" fill="#ffffff" fill-opacity="0.6"/>
+    <rect x="642" y="264" width="250" height="70" fill="#101010" stroke="#ffffff" stroke-opacity="0.15"/>
+    <text x="654" y="286" class="cap">LEDGER / THIS WEEK</text>
+    <path d="M654 298h226" stroke="#ffffff" stroke-opacity="0.12"/>
+    <path d="M654 312h96M654 324h142M774 312h106M774 324h74" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+    <rect x="654" y="306" width="4" height="24" fill="#3B82F6"/>
+</svg>
