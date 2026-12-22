@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/cn";
 
 type SectionHeaderProps = {
@@ -28,9 +31,7 @@ export default function SectionHeader({
           <span aria-hidden="true">{"//"}</span>
           <span>{label}</span>
         </p>
-        {tagline ? (
-          <p className="section-label text-right">{tagline}</p>
-        ) : null}
+        {tagline ? <p className="section-label text-right">{tagline}</p> : null}
       </div>
       <div
         className={cn(
@@ -38,14 +39,23 @@ export default function SectionHeader({
           description ? "md:grid-cols-12 md:items-end" : "",
         )}
       >
-        <h2
+        <motion.div
+          initial="hidden"
+          whileInView="shown"
+          viewport={{ once: true, amount: 0.4 }}
           className={cn(
-            "h2-display text-balance",
+            "-my-[0.2em] overflow-hidden py-[0.2em] text-[clamp(44px,7vw,80px)]",
             description ? "md:col-span-7" : "",
           )}
         >
-          {title}
-        </h2>
+          <motion.h2
+            className="h2-display text-balance"
+            variants={{ hidden: { y: "130%" }, shown: { y: "0%" } }}
+            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {title}
+          </motion.h2>
+        </motion.div>
         {description ? (
           <p className="body-copy md:col-span-5">{description}</p>
         ) : null}

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
+import SmoothScroll from "@/components/motion/SmoothScroll";
 import { site } from "@/content/site";
 import { asset } from "@/lib/asset";
 
@@ -84,9 +85,11 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           {site.skipLink}
         </a>
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
+        <SmoothScroll>
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );

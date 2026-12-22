@@ -1,4 +1,5 @@
 import { ArrowDown, CheckCircle, Globe, MapPin } from "iconoir-react";
+import HeroParallax from "@/components/motion/HeroParallax";
 import Wordmark from "@/components/ui/Wordmark";
 import { site } from "@/content/site";
 import { hero } from "@/content/home";
@@ -36,7 +37,9 @@ export default function Hero() {
 
         <div className="pt-9 pb-2 sm:pt-14">
           <h1 aria-label={site.shortName} className="text-white">
-            <Wordmark />
+            <HeroParallax>
+              <Wordmark />
+            </HeroParallax>
           </h1>
         </div>
 
