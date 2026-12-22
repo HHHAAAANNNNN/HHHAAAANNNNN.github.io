@@ -49,9 +49,10 @@ export const metadata: Metadata = {
   keywords: [...site.keywords],
   icons: {
     icon: [
-      { url: asset("/favicon.ico"), sizes: "any" },
       { url: asset("/favicon.svg"), type: "image/svg+xml" },
+      { url: asset("/favicon.ico"), sizes: "any" },
     ],
+    apple: [{ url: asset("/apple-touch-icon.png"), sizes: "180x180" }],
   },
   openGraph: {
     type: "website",
