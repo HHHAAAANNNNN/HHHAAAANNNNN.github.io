@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ScrollWords from "@/components/motion/ScrollWords";
 import Reveal from "@/components/ui/Reveal";
 import { gallery, quote } from "@/content/story";
 import { quoteCopy } from "@/content/home";
@@ -6,7 +7,10 @@ import { asset } from "@/lib/asset";
 
 export default function QuoteGallery() {
   return (
-    <section id="creativity" className="section scroll-mt-20 border-t border-line">
+    <section
+      id="creativity"
+      className="section scroll-mt-20 border-t border-line"
+    >
       <div className="container-page">
         <Reveal>
           <div className="flex items-center justify-between gap-6 pb-4 border-b border-line">
@@ -24,7 +28,7 @@ export default function QuoteGallery() {
             <blockquote>
               <p className="text-[clamp(28px,4.4vw,48px)] leading-[0.9] font-semibold tracking-[-0.02em] text-white uppercase">
                 <span aria-hidden="true">“</span>
-                {quote.text}
+                <ScrollWords text={quote.text} />
                 <span aria-hidden="true">”</span>
               </p>
               <footer className="mt-7 text-[16px] text-muted italic">

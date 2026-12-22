@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Download } from "iconoir-react";
+import Parallax from "@/components/motion/Parallax";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeader from "@/components/layout/SectionHeader";
 import { about } from "@/content/services";
@@ -30,13 +31,15 @@ export default function About() {
           <Reveal className="lg:col-span-5">
             <figure>
               <div className="relative aspect-[4/5] overflow-hidden border border-line bg-surface">
-                <Image
-                  src={asset(about.image)}
-                  alt={about.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-top grayscale transition-[filter,transform] duration-700 ease-out hover:scale-[1.02] hover:grayscale-0"
-                />
+                <Parallax>
+                  <Image
+                    src={asset(about.image)}
+                    alt={about.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover object-top grayscale transition-[filter,transform] duration-700 ease-out hover:scale-[1.02] hover:grayscale-0"
+                  />
+                </Parallax>
               </div>
               <figcaption className="micro flex items-center justify-between gap-4 border-x border-b border-line px-4 py-3">
                 <span>{aboutCopy.figureCaptionLeft}</span>

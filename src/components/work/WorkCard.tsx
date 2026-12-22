@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "iconoir-react";
+import Parallax from "@/components/motion/Parallax";
 import type { Work } from "@/types";
 import { asset } from "@/lib/asset";
 
@@ -18,13 +19,15 @@ export default function WorkCard({
   return (
     <Link href={`/work/${work.slug}`} className="group block">
       <div className="relative aspect-[960/459] overflow-hidden border border-line bg-surface">
-        <Image
-          src={asset(work.cover)}
-          alt={work.coverAlt}
-          fill
-          sizes={sizes}
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-        />
+        <Parallax>
+          <Image
+            src={asset(work.cover)}
+            alt={work.coverAlt}
+            fill
+            sizes={sizes}
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        </Parallax>
         {index ? (
           <span className="micro absolute top-4 left-4 border border-line bg-background px-2.5 py-1 text-white">
             {index}
