@@ -52,6 +52,17 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
+  /* Sembunyikan scrollbar bawaan di semua browser; diganti CustomScrollbar */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.navbar__mobile::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 body {
@@ -60,6 +71,8 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--ink);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   background-color: var(--paper);
   background-image: radial-gradient(
     rgba(17, 19, 15, 0.045) 0.7px,
@@ -181,37 +194,227 @@ li {
   transform: translateY(0);
 }
 
-/* Cursor glow
+/* Custom cursor
    ========================================================================== */
 
-.cursor-glow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 90;
-  width: 520px;
-  height: 520px;
-  margin: -260px 0 0 -260px;
-  pointer-events: none;
-  background: radial-gradient(
-    circle,
-    rgba(var(--lime-rgb), 0.2) 0%,
-    rgba(var(--lime-rgb), 0.09) 38%,
-    rgba(var(--lime-rgb), 0) 68%
-  );
-  border-radius: 50%;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  will-change: transform;
+html[data-custom-cursor="on"],
+html[data-custom-cursor="on"] * {
+  cursor: none !important;
 }
 
-.cursor-glow.is-active {
+.site-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.site-cursor.is-visible {
   opacity: 1;
 }
 
+.site-cursor__ring,
+.site-cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.site-cursor__ring {
+  width: 42px;
+  height: 42px;
+}
+
+.site-cursor__ring::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  content: "";
+  background: rgba(var(--lime-rgb), 0.12);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(244, 241, 232, 0.78),
+    0 0 22px rgba(var(--lime-rgb), 0.32);
+  transition:
+    transform 0.35s var(--ease),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.site-cursor__dot {
+  width: 9px;
+  height: 9px;
+}
+
+.site-cursor__dot::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  content: "";
+  background: var(--lime);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(244, 241, 232, 0.7);
+  transition:
+    transform 0.25s var(--ease),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.site-cursor.is-dark .site-cursor__ring::before {
+  background: rgba(var(--lime-rgb), 0.16);
+  border-color: var(--paper);
+  box-shadow:
+    0 0 0 1px rgba(17, 19, 15, 0.6),
+    0 0 26px rgba(var(--lime-rgb), 0.4);
+}
+
+.site-cursor.is-dark .site-cursor__dot::before {
+  box-shadow: 0 0 0 2px rgba(17, 19, 15, 0.62);
+}
+
+.site-cursor.is-hover .site-cursor__ring::before {
+  background: rgba(var(--lime-rgb), 0.26);
+  box-shadow:
+    0 0 0 1px rgba(244, 241, 232, 0.85),
+    0 0 30px rgba(var(--lime-rgb), 0.52);
+  transform: scale(1.42);
+}
+
+.site-cursor.is-hover .site-cursor__dot::before {
+  transform: scale(0.55);
+}
+
+.site-cursor.is-down .site-cursor__ring::before {
+  transform: scale(0.84);
+}
+
+.site-cursor.is-hover.is-down .site-cursor__ring::before {
+  transform: scale(1.14);
+}
+
 @media (hover: none), (pointer: coarse) {
-  .cursor-glow {
+  .site-cursor {
     display: none;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Custom scrollbar
+   ========================================================================== */
+
+.custom-scrollbar {
+  position: fixed;
+  top: 14px;
+  right: 0;
+  bottom: 14px;
+  z-index: 300;
+  width: 16px;
+  padding-inline: 3px;
+  pointer-events: none;
+  opacity: 0;
+  touch-action: none;
+  transform: translateX(8px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s var(--ease);
+}
+
+.custom-scrollbar.is-scrollable {
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+}
+
+.custom-scrollbar__track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.custom-scrollbar__track::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  content: "";
+  background: linear-gradient(
+    to bottom,
+    rgba(17, 19, 15, 0.06),
+    rgba(17, 19, 15, 0.22),
+    rgba(17, 19, 15, 0.06)
+  );
+  border-radius: 999px;
+  transform: translateX(-50%);
+  transition:
+    width 0.3s var(--ease),
+    background-color 0.3s ease;
+}
+
+.custom-scrollbar:hover .custom-scrollbar__track::before,
+.custom-scrollbar.is-dragging .custom-scrollbar__track::before {
+  width: 4px;
+  background: rgba(17, 19, 15, 0.16);
+}
+
+.custom-scrollbar__thumb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 44px;
+  background: var(--lime);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 1px rgba(244, 241, 232, 0.55),
+    0 2px 0 rgba(17, 19, 15, 0.16);
+  transform: translate(-50%, 0);
+  cursor: grab;
+  transition:
+    width 0.25s var(--ease),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.custom-scrollbar:hover .custom-scrollbar__thumb {
+  width: 10px;
+}
+
+.custom-scrollbar.is-dragging .custom-scrollbar__thumb {
+  width: 10px;
+  background: var(--ink);
+  border-color: var(--lime);
+  box-shadow:
+    0 0 0 3px rgba(200, 242, 90, 0.26),
+    0 4px 12px rgba(17, 19, 15, 0.3);
+  cursor: grabbing;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-scrollbar {
+    pointer-events: none;
   }
 }
 
@@ -220,14 +423,17 @@ li {
 
 .reveal {
   opacity: 0;
-  transform: translateY(26px);
+  filter: blur(6px);
+  transform: translateY(32px) scale(0.985);
   transition:
-    opacity 0.75s var(--ease) var(--reveal-delay, 0ms),
-    transform 0.85s var(--ease) var(--reveal-delay, 0ms);
+    opacity 0.85s var(--ease) var(--reveal-delay, 0ms),
+    transform 0.95s var(--ease) var(--reveal-delay, 0ms),
+    filter 0.85s var(--ease) var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible {
   opacity: 1;
+  filter: blur(0);
   transform: none;
 }
 
@@ -288,12 +494,13 @@ li {
     transition-duration: 0.01ms !important;
   }
 
-  .cursor-glow {
+  .site-cursor {
     display: none;
   }
 
   .reveal {
     opacity: 1;
+    filter: none;
     transform: none;
   }
 

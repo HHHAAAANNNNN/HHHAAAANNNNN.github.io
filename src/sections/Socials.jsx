@@ -86,7 +86,7 @@ export default function Socials() {
 
             <div className="socials__content">
               <span className="socials__eyebrow">
-                <span aria-hidden="true">04</span> Kontak
+                <span aria-hidden="true">05</span> Kontak
               </span>
 
               <h2 className="socials__title" id="socials-title">

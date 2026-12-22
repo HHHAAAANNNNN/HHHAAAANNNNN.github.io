@@ -1,25 +1,51 @@
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Mail, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  Mail,
+  Menu,
+  MousePointer2,
+  MousePointer2Off,
+  X,
+} from "lucide-react";
 import { profile } from "../data/profile";
+import { startSmoothScroll, stopSmoothScroll } from "../lib/smoothScroll";
 
 const navItems = [
   { id: "about", label: "Tentang", href: "#about" },
+  { id: "experience", label: "Pengalaman", href: "#experience" },
   { id: "tech", label: "Tech Stack", href: "#tech" },
   { id: "projects", label: "Projects", href: "#projects" },
   { id: "socials", label: "Kontak", href: "#socials" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ cursorEnabled = true, onToggleCursor }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const headerRef = useRef(null);
 
-  // Efek latar navbar saat halaman digulir.
+  // Efek latar navbar + indikator progres scroll saat halaman digulir.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      headerRef.current?.style.setProperty(
+        "--scroll-progress",
+        progress.toFixed(4),
+      );
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   // Scroll-spy: tandai link sesuai section yang sedang terlihat.
@@ -60,24 +86,35 @@ export default function Navbar() {
     };
 
     document.body.style.overflow = "hidden";
+    stopSmoothScroll();
     document.addEventListener("keydown", onKeyDown);
     desktop.addEventListener("change", onViewportChange);
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      startSmoothScroll();
       document.removeEventListener("keydown", onKeyDown);
       desktop.removeEventListener("change", onViewportChange);
     };
   }, [open]);
 
-  const closeMenu = () => setOpen(false);
+  const closeMenu = () => {
+    startSmoothScroll();
+    setOpen(false);
+  };
+  const cursorLabel = cursorEnabled
+    ? "Matikan kursor kustom"
+    : "Aktifkan kursor kustom";
 
   return (
     <header
+      ref={headerRef}
       className={`navbar ${scrolled ? "is-scrolled" : ""} ${
         open ? "is-open" : ""
       }`}
     >
+      <span className="navbar__progress" aria-hidden="true" />
+
       <div className="container navbar__inner">
         <a
           className="navbar__logo"
@@ -106,6 +143,21 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
+          <button
+            type="button"
+            className={`cursor-toggle ${cursorEnabled ? "is-on" : ""}`}
+            aria-pressed={cursorEnabled}
+            aria-label={cursorLabel}
+            title={cursorLabel}
+            onClick={onToggleCursor}
+          >
+            {cursorEnabled ? (
+              <MousePointer2 size={17} strokeWidth={2} aria-hidden="true" />
+            ) : (
+              <MousePointer2Off size={17} strokeWidth={2} aria-hidden="true" />
+            )}
+          </button>
+
           <a className="btn btn--dark btn--sm navbar__cta" href="#socials">
             Mari ngobrol
             <ArrowUpRight size={16} aria-hidden="true" />

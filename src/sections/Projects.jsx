@@ -65,7 +65,7 @@ export default function Projects() {
           <SectionHeading
             id="projects-title"
             tone="dark"
-            index="03"
+            index="04"
             eyebrow="Projects"
             title="Kode terbuka,"
             accent="karya nyata."

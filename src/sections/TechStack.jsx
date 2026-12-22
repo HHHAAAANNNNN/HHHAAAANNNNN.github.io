@@ -17,7 +17,7 @@ export default function TechStack() {
         <Reveal>
           <SectionHeading
             id="tech-title"
-            index="02"
+            index="03"
             eyebrow="Tech stack"
             title="Perangkat yang saya pakai"
             accent="setiap hari."
@@ -36,7 +36,7 @@ export default function TechStack() {
                 delay={groupIndex + 1}
               >
                 <article
-                  className="tech-card"
+                  className={`tech-card tech-card--${group.id}`}
                   style={{ "--tint": group.tint }}
                 >
                   <div className="tech-card__head">

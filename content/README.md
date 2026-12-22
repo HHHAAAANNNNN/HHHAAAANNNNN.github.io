@@ -8,14 +8,16 @@ content/
 ├── socials.json          # Daftar sosial media
 ├── tech-stack.json       # Daftar tech stack per kategori
 ├── projects.json         # Repo Publik & Live Site
+├── experience.json       # Linimasa pengalaman (terlama -> terbaru)
 └── images/
     ├── profile/
     │   └── avatar.jpg    # Foto profil (diambil dari avatar GitHub)
-    └── projects/
-        ├── go-commerce.svg
-        ├── ngitung-app.svg
-        ├── food-rescue-hub.svg
-        └── moms-bakery.svg
+    ├── projects/
+    │   ├── go-commerce.svg
+    │   ├── ngitung-app.svg
+    │   ├── food-rescue-hub.svg
+    │   └── moms-bakery.svg
+    └── experience/       # Logo perusahaan & gambar dokumentasi dari LinkedIn
 ```
 
 > Jika JSON tidak valid (mis. koma berlebih atau tanda kutip hilang), Vite akan menampilkan pesan error saat `npm run dev` / `npm run build`. Perbaiki sintaks JSON-nya.
@@ -87,3 +89,50 @@ Berisi dua array:
 
 1. Ganti file di `content/images/profile/` (nama file bebas).
 2. Perbarui field `avatar` di `profile.json` agar menunjuk ke file baru.
+
+## 5. `experience.json`
+
+Berisi judul section (`eyebrow`, `title`, `accent`, `description`) dan array `items` untuk timeline pengalaman.
+
+**Urutan:** tulis `items` dari yang **paling lama ke paling baru**. Section menampilkannya terbalik lewat CSS, jadi entri terakhir (terbaru) muncul paling atas dan entri pertama (terlama) paling bawah. Garis timeline otomatis berhenti di titik teratas dan terbawah.
+
+Field tiap item:
+
+| Field | Wajib | Kegunaan |
+| --- | --- | --- |
+| `id` | ya | Kunci unik (dipakai React) |
+| `period` | ya | Teks periode di kolom kiri, mis. `"2025"` atau `"Jan 2026 — Sekarang"` |
+| `type` | ya | `work`, `education`, `project`, atau `organization` (menentukan ikon & label) |
+| `role` | ya | Posisi / peran, mis. `"Pengembang Full-Stack"` |
+| `organization` | ya | Nama perusahaan, kampus, organisasi, atau proyek |
+| `organizationUrl` | tidak | Tautan halaman LinkedIn/organisasi; nama organisasi & logo jadi bisa diklik |
+| `logo` | tidak | Path logo perusahaan relatif terhadap `content/`, mis. `images/experience/lg-sinar-mas.jpg` |
+| `employmentType` | tidak | Jenis hubungan kerja, mis. `Contract`, `Internship`, `Self-employed` |
+| `location` | tidak | Lokasi singkat |
+| `summary` | tidak | Ringkasan singkat (dibatasi 2 baris saat kartu tertutup) |
+| `highlights` | tidak | Array poin pencapaian / kontribusi (tampil setelah "Baca selengkapnya") |
+| `image` | tidak | Path gambar dokumentasi relatif terhadap `content/`, mis. `images/experience/lg-onboarding.jpg` |
+| `imageAlt` | tidak | Teks alternatif gambar dokumentasi |
+| `imageCaption` | tidak | Keterangan singkat di bawah gambar |
+| `imageUrl` | tidak | Tautan saat gambar diklik (mis. tautan postingan LinkedIn atau situs proyek) |
+| `tags` | tidak | Array skill/teknologi (tampil setelah "Baca selengkapnya") |
+| `url` | tidak | Tautan proyek/situs; jika diisi, muncul link di samping tombol baca |
+| `linkLabel` | tidak | Teks link untuk `url` (default: `Lihat proyek`) |
+| `current` | tidak | `true` untuk pengalaman yang sedang berjalan — titik timeline berwarna lime dan berdenyut, plus badge "Sekarang" |
+
+Contoh item:
+
+```json
+{
+  "id": "go-commerce",
+  "period": "2026",
+  "type": "project",
+  "role": "Pengembang Full-Stack",
+  "organization": "Go-Commerce",
+  "location": "Surabaya, Indonesia",
+  "summary": "Platform e-commerce full-stack dengan backend Go dan frontend Next.js.",
+  "highlights": ["Membangun katalog, keranjang, checkout, dan dashboard admin."],
+  "tags": ["Go", "Next.js", "TypeScript", "MySQL"],
+  "url": "https://go-commerce.web.id"
+}
+```
