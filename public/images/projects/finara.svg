@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Pratinjau dashboard keuangan Finara</title>
+  <desc id="desc">Mockup dashboard keuangan gelap dengan kartu saldo, grafik batang, dan cincin anggaran berwarna hijau limau.</desc>
+
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#c8f25a" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#c8f25a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16271f"/>
+      <stop offset="1" stop-color="#0f1b16"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="#0c1612"/>
+  <circle cx="716" cy="36" r="190" fill="url(#glow)"/>
+  <circle cx="58" cy="470" r="150" fill="url(#glow)" opacity=".5"/>
+
+  <!-- Window -->
+  <rect x="46" y="44" width="708" height="424" rx="22" fill="url(#screen)" stroke="#2a4035" stroke-width="1.5"/>
+
+  <!-- Sidebar -->
+  <path d="M68 44h84a22 22 0 0 1 0 44v336a22 22 0 0 1-22 44H68a22 22 0 0 1-22-22V66a22 22 0 0 1 22-22z" fill="#0e1a15"/>
+  <path d="M141 44h11v424h-11z" fill="#0e1a15"/>
+  <line x1="178" y1="44" x2="178" y2="468" stroke="#243a30" stroke-width="1.5"/>
+
+  <!-- Logo -->
+  <text x="68" y="90" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="-.6" fill="#f4f1e8">finara</text>
+  <circle cx="131" cy="84" r="4" fill="#c8f25a"/>
+
+  <!-- Sidebar nav -->
+  <rect x="62" y="118" width="102" height="32" rx="10" fill="#c8f25a"/>
+  <circle cx="76" cy="134" r="4" fill="#0f1b16"/>
+  <text x="87" y="138" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#0f1b16">Ringkasan</text>
+  <g fill="#93a99b" font-family="Arial, Helvetica, sans-serif" font-size="10">
+    <circle cx="76" cy="172" r="3.5" fill="none" stroke="#93a99b" stroke-width="1.5"/>
+    <text x="87" y="176">Transaksi</text>
+    <circle cx="76" cy="202" r="3.5" fill="none" stroke="#93a99b" stroke-width="1.5"/>
+    <text x="87" y="206">Anggaran</text>
+    <circle cx="76" cy="232" r="3.5" fill="none" stroke="#93a99b" stroke-width="1.5"/>
+    <text x="87" y="236">Tabungan</text>
+  </g>
+  <circle cx="78" cy="424" r="13" fill="#2c493a"/>
+  <circle cx="78" cy="421" r="5" fill="#c8f25a"/>
+  <path d="M67 437c3-7 19-7 22 0z" fill="#c8f25a"/>
+  <text x="99" y="428" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#f4f1e8">Hann</text>
+
+  <!-- Main header -->
+  <text x="200" y="88" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#f4f1e8">Ringkasan</text>
+  <text x="200" y="106" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#8ea394">Desember 2026 · semua akun</text>
+  <circle cx="702" cy="80" r="14" fill="#1c3026" stroke="#2c4638"/>
+  <path d="M696 82c2-1 4-3 4-6 0-2 4-2 4 0 0 3 2 5 4 6z" fill="#c8f25a"/>
+  <circle cx="732" cy="80" r="14" fill="#1c3026" stroke="#2c4638"/>
+  <circle cx="732" cy="76" r="4" fill="#f4f1e8"/>
+  <path d="M724 88c2-5 14-5 16 0z" fill="#f4f1e8"/>
+
+  <!-- Balance card -->
+  <rect x="200" y="126" width="262" height="120" rx="16" fill="#1c3328" stroke="#2d4c3c"/>
+  <text x="220" y="154" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#9db3a5">Total saldo</text>
+  <text x="220" y="190" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="-.5" fill="#f4f1e8">Rp 84.520.000</text>
+  <rect x="220" y="206" width="118" height="24" rx="12" fill="#c8f25a" fill-opacity=".14"/>
+  <path d="M231 221l4-5 4 5m-4-5v8" fill="none" stroke="#c8f25a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="246" y="222" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#c8f25a">+12,4% bulan ini</text>
+
+  <!-- Stat cards -->
+  <rect x="474" y="126" width="132" height="58" rx="14" fill="#172a21" stroke="#263e32"/>
+  <circle cx="492" cy="148" r="4" fill="#c8f25a"/>
+  <text x="502" y="151" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#93aa9b">Pemasukan</text>
+  <text x="488" y="171" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#f4f1e8">Rp 18,2 jt</text>
+
+  <rect x="618" y="126" width="108" height="58" rx="14" fill="#172a21" stroke="#263e32"/>
+  <circle cx="636" cy="148" r="4" fill="#ff6b3d"/>
+  <text x="646" y="151" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#93aa9b">Keluar</text>
+  <text x="632" y="171" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#f4f1e8">Rp 7,4 jt</text>
+
+  <!-- Chart card -->
+  <rect x="200" y="264" width="392" height="182" rx="16" fill="#172a21" stroke="#263e32"/>
+  <text x="220" y="292" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#f4f1e8">Arus kas</text>
+  <text x="220" y="307" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#8da294">6 bulan terakhir</text>
+  <circle cx="540" cy="290" r="3.5" fill="#c8f25a"/>
+  <text x="548" y="293" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#8da294">Masuk</text>
+
+  <g stroke="#f4f1e8" stroke-opacity=".07" stroke-width="1">
+    <line x1="220" y1="334" x2="572" y2="334"/>
+    <line x1="220" y1="362" x2="572" y2="362"/>
+    <line x1="220" y1="390" x2="572" y2="390"/>
+  </g>
+
+  <!-- Bars -->
+  <g>
+    <rect x="232" y="378" width="24" height="40" rx="6" fill="#2f4d3d"/>
+    <rect x="278" y="364" width="24" height="54" rx="6" fill="#2f4d3d"/>
+    <rect x="324" y="374" width="24" height="44" rx="6" fill="#2f4d3d"/>
+    <rect x="370" y="354" width="24" height="64" rx="6" fill="#2f4d3d"/>
+    <rect x="416" y="366" width="24" height="52" rx="6" fill="#2f4d3d"/>
+    <rect x="462" y="342" width="24" height="76" rx="6" fill="#c8f25a"/>
+    <rect x="508" y="350" width="24" height="68" rx="6" fill="#3d6450"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#7f9587" text-anchor="middle">
+    <text x="244" y="434">Jul</text>
+    <text x="290" y="434">Agu</text>
+    <text x="336" y="434">Sep</text>
+    <text x="382" y="434">Okt</text>
+    <text x="428" y="434">Nov</text>
+    <text x="474" y="434">Des</text>
+    <text x="520" y="434">Jan</text>
+  </g>
+
+  <!-- Budget donut card -->
+  <rect x="608" y="264" width="118" height="182" rx="16" fill="#172a21" stroke="#263e32"/>
+  <text x="626" y="292" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#f4f1e8">Anggaran</text>
+  <circle cx="667" cy="350" r="34" fill="none" stroke="#294437" stroke-width="12"/>
+  <circle cx="667" cy="350" r="34" fill="none" stroke="#c8f25a" stroke-width="12" stroke-linecap="round" stroke-dasharray="145 214" transform="rotate(-90 667 350)"/>
+  <text x="667" y="355" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#f4f1e8">68%</text>
+  <text x="667" y="408" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#8da294">terpakai</text>
+  <rect x="626" y="420" width="82" height="6" rx="3" fill="#22382d"/>
+  <rect x="626" y="420" width="56" height="6" rx="3" fill="#ff6b3d"/>
+</svg>
