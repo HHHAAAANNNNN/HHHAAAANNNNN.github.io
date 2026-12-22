@@ -100,7 +100,7 @@ export default function Hero() {
               <a
                 className="hero__namecard-arrow"
                 href="#about"
-                aria-label="Kenali Hann lebih dekat"
+                aria-label={`Kenali ${profile.name} lebih dekat`}
               >
                 <ArrowDownRight size={20} aria-hidden="true" />
               </a>

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "frontend",
+    "title": "Frontend & Mobile",
+    "description": "Antarmuka web dan aplikasi mobile yang cepat, responsif, dan aksesibel.",
+    "icon": "layout",
+    "tint": "#FF6B3D",
+    "items": [
+      { "name": "Flutter", "icon": "flutter", "note": "Mobile UI", "color": "#02569B" },
+      { "name": "React Native", "icon": "reactnative", "note": "Mobile app", "color": "#149ECA" },
+      { "name": "React", "icon": "react", "note": "Library UI", "color": "#149ECA" },
+      { "name": "Next.js", "icon": "nextjs", "note": "Framework", "color": "#11130F" },
+      { "name": "Vue.js", "icon": "vue", "note": "Framework", "color": "#42B883" },
+      { "name": "TypeScript", "icon": "typescript", "note": "Bahasa", "color": "#3178C6" },
+      { "name": "Bootstrap", "icon": "bootstrap", "note": "CSS framework", "color": "#7952B3" },
+      { "name": "Tailwind CSS", "icon": "tailwind", "note": "Styling", "color": "#06B6D4" }
+    ]
+  },
+  {
+    "id": "backend",
+    "title": "Backend & Data",
+    "description": "API, logika bisnis, dan basis data yang rapi serta siap berkembang.",
+    "icon": "server",
+    "tint": "#C8F25A",
+    "items": [
+      { "name": "Laravel", "icon": "laravel", "note": "Framework PHP", "color": "#FF2D20" },
+      { "name": "PHP", "icon": "php", "note": "Bahasa", "color": "#777BB4" },
+      { "name": "Go", "icon": "go", "note": "Bahasa", "color": "#00ADD8" },
+      { "name": "Node.js", "icon": "node", "note": "Runtime", "color": "#5FA04E" },
+      { "name": "Express", "icon": "express", "note": "Framework", "color": "#11130F" },
+      { "name": "MySQL", "icon": "mysql", "note": "Database", "color": "#4479A1" },
+      { "name": "PostgreSQL", "icon": "postgresql", "note": "Database", "color": "#4169E1" },
+      { "name": "SQLite", "icon": "sqlite", "note": "Database", "color": "#003B57" }
+    ]
+  },
+  {
+    "id": "tools",
+    "title": "Tools & Design",
+    "description": "Alat pendukung untuk merancang, membangun, dan merilis karya.",
+    "icon": "wrench",
+    "tint": "#9BB8FF",
+    "items": [
+      { "name": "Git", "icon": "git", "note": "Version control", "color": "#F05032" },
+      { "name": "GitHub Actions", "icon": "actions", "note": "CI/CD", "color": "#2088FF" },
+      { "name": "Figma", "icon": "figma", "note": "Desain", "color": "#F24E1E" },
+      { "name": "Docker", "icon": "docker", "note": "Container", "color": "#2496ED" },
+      { "name": "Vite", "icon": "vite", "note": "Build tool", "color": "#646CFF" },
+      { "name": "Vercel", "icon": "vercel", "note": "Deploy", "color": "#11130F" }
+    ]
+  }
+]

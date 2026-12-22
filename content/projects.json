@@ -1,0 +1,145 @@
+{
+  "repoProjects": [
+    {
+      "id": "go-commerce",
+      "name": "go-commerce",
+      "description": "Platform e-commerce full-stack dengan backend Go dan frontend Next.js — katalog produk, keranjang, checkout, voucher, ulasan, hingga dashboard admin.",
+      "url": "https://github.com/HHHAAAANNNNN/go-commerce",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["go", "next.js", "typescript", "mysql"]
+    },
+    {
+      "id": "ngitung-app",
+      "name": "ngitung-app",
+      "description": "Aplikasi React Native untuk membantu pemilik usaha kecil menghitung biaya pokok produksi (BPP), harga jual, margin profit, dan analisis break-even.",
+      "url": "https://github.com/HHHAAAANNNNN/ngitung-app",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["react-native", "expo", "umkm", "break-even-analysis"]
+    },
+    {
+      "id": "ts-library-management",
+      "name": "ts-library-management",
+      "description": "Sistem manajemen perpustakaan full-stack dengan TypeScript: autentikasi JWT, CRUD buku dan kategori, pencarian, serta dashboard admin.",
+      "url": "https://github.com/HHHAAAANNNNN/ts-library-management",
+      "language": "TypeScript",
+      "languageColor": "#3178C6",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["typescript", "react", "express", "mysql"]
+    },
+    {
+      "id": "food-rescue-hub",
+      "name": "Food-Rescue-Hub",
+      "description": "Dashboard Vue 3 untuk komunitas Lingkar Pangan: mengelola inventaris surplus makanan, jadwal penjemputan, dan distribusi kepada masyarakat.",
+      "url": "https://github.com/HHHAAAANNNNN/Food-Rescue-Hub",
+      "language": "Vue",
+      "languageColor": "#41B883",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["vue", "pinia", "vite", "chart.js"]
+    },
+    {
+      "id": "aitunanetra",
+      "name": "AItunanetra",
+      "description": "Aplikasi mobile Flutter untuk siswa low vision: deteksi objek berbasis YOLO dan navigasi suara, diuji bersama SLB-A YPAB Gebang Putih Surabaya.",
+      "url": "https://github.com/HHHAAAANNNNN/AItunanetra",
+      "language": "Dart",
+      "languageColor": "#00B4AB",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["flutter", "dart", "yolo", "computer-vision"]
+    },
+    {
+      "id": "momsbakerypage",
+      "name": "momsbakerypage",
+      "description": "Landing page responsif untuk Mom's Bakery — katalog produk, testimoni pelanggan, dan lokasi toko. Dibangun dengan Vue 3 dan di-deploy lewat GitHub Actions.",
+      "url": "https://github.com/HHHAAAANNNNN/momsbakerypage",
+      "language": "Vue",
+      "languageColor": "#41B883",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["vue", "vite", "pinia", "github-pages"]
+    },
+    {
+      "id": "reactprojects",
+      "name": "ReactProjects",
+      "description": "Kumpulan aplikasi React berisi notes app, weather app, dan proyek latihan lain untuk mendalami hooks serta pengelolaan state.",
+      "url": "https://github.com/HHHAAAANNNNN/ReactProjects",
+      "language": "JavaScript",
+      "languageColor": "#F1E05A",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["react", "javascript", "css"]
+    },
+    {
+      "id": "hann-personal-porto",
+      "name": "hann-personal-porto",
+      "description": "Portofolio pribadi dengan React + Vite: beranda editorial, tech stack, katalog project, dan konten yang dikelola lewat file JSON di folder content.",
+      "url": "https://github.com/HHHAAAANNNNN/hann-personal-porto",
+      "language": "CSS",
+      "languageColor": "#563D7C",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["react", "vite", "portfolio", "css"]
+    },
+    {
+      "id": "graphical-computer",
+      "name": "Graphical-Computer",
+      "description": "Arsip jawaban kuis mata kuliah Graphical Computer yang ditulis dengan Java.",
+      "url": "https://github.com/HHHAAAANNNNN/Graphical-Computer",
+      "language": "Java",
+      "languageColor": "#B07219",
+      "stars": 0,
+      "forks": 0,
+      "topics": ["java", "coursework"]
+    }
+  ],
+  "liveProjects": [
+    {
+      "id": "go-commerce",
+      "title": "Go-Commerce",
+      "description": "Platform e-commerce full-stack dengan backend Go dan frontend Next.js: katalog, keranjang, checkout, voucher, dan dashboard admin.",
+      "url": "https://go-commerce.web.id",
+      "image": "images/projects/go-commerce.svg",
+      "imageAlt": "Pratinjau storefront Go-Commerce",
+      "tags": ["Go", "Next.js", "TypeScript", "MySQL"],
+      "year": "2026"
+    },
+    {
+      "id": "ngitung-app",
+      "title": "NGITUNG",
+      "description": "Aplikasi mobile untuk menghitung biaya produksi (BPP), harga jual, margin profit, dan break-even — dibuat untuk pemilik usaha kecil.",
+      "url": "https://ngitung-app.vercel.app/",
+      "image": "images/projects/ngitung-app.svg",
+      "imageAlt": "Pratinjau aplikasi mobile NGITUNG",
+      "tags": ["React Native", "Expo", "TypeScript"],
+      "year": "2026"
+    },
+    {
+      "id": "food-rescue-hub",
+      "title": "Food Rescue Hub",
+      "description": "Dashboard komunitas Lingkar Pangan untuk mengelola surplus makanan, menjadwalkan penjemputan, dan memantau distribusi.",
+      "url": "https://hhhaaaannnnn.github.io/Food-Rescue-Hub/",
+      "image": "images/projects/food-rescue-hub.svg",
+      "imageAlt": "Pratinjau dashboard Food Rescue Hub",
+      "tags": ["Vue 3", "Vite", "Pinia", "Chart.js"],
+      "year": "2026"
+    },
+    {
+      "id": "moms-bakery",
+      "title": "Mom's Bakery",
+      "description": "Landing page untuk Mom's Bakery (Aroma Wangi Brownies Tape): showcase produk, testimoni pelanggan, dan lokasi toko.",
+      "url": "https://hhhaaaannnnn.github.io/momsbakerypage/#/",
+      "image": "images/projects/moms-bakery.svg",
+      "imageAlt": "Pratinjau landing page Mom's Bakery",
+      "tags": ["Vue 3", "Vite", "Pinia"],
+      "year": "2025"
+    }
+  ]
+}

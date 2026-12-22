@@ -1,22 +1,25 @@
 import {
+  SiBootstrap,
   SiDocker,
   SiExpress,
   SiFigma,
-  SiFramer,
+  SiFlutter,
   SiGit,
   SiGithubactions,
-  SiGraphql,
+  SiGo,
+  SiLaravel,
+  SiMysql,
   SiNextdotjs,
   SiNodedotjs,
+  SiPhp,
   SiPostgresql,
-  SiPrisma,
   SiReact,
-  SiSupabase,
+  SiSqlite,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
   SiVite,
-  SiVitest,
+  SiVuedotjs,
 } from "react-icons/si";
 import {
   FaGithub,
@@ -26,29 +29,33 @@ import {
 } from "react-icons/fa6";
 import { Globe } from "lucide-react";
 
-// Mapping key dari data/techStack.js -> komponen ikon.
+// Mapping key dari content/tech-stack.json -> komponen ikon.
 const techIconMap = {
+  flutter: SiFlutter,
+  reactnative: SiReact,
   react: SiReact,
   nextjs: SiNextdotjs,
+  vue: SiVuedotjs,
   typescript: SiTypescript,
+  bootstrap: SiBootstrap,
   tailwind: SiTailwindcss,
-  vite: SiVite,
-  framer: SiFramer,
+  laravel: SiLaravel,
+  php: SiPhp,
+  go: SiGo,
   node: SiNodedotjs,
   express: SiExpress,
+  mysql: SiMysql,
   postgresql: SiPostgresql,
-  prisma: SiPrisma,
-  supabase: SiSupabase,
-  graphql: SiGraphql,
+  sqlite: SiSqlite,
   git: SiGit,
   actions: SiGithubactions,
-  docker: SiDocker,
   figma: SiFigma,
-  vitest: SiVitest,
+  docker: SiDocker,
+  vite: SiVite,
   vercel: SiVercel,
 };
 
-// Mapping key dari data/profile.js -> komponen ikon.
+// Mapping key dari content/socials.json -> komponen ikon.
 const socialIconMap = {
   github: FaGithub,
   linkedin: FaLinkedinIn,

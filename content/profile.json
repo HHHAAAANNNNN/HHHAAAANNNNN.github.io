@@ -1,0 +1,40 @@
+{
+  "name": "Farhan Nugraha",
+  "logo": "hann",
+  "role": "Software Engineering Student & Developer",
+  "availability": "Terbuka untuk magang, proyek & kolaborasi",
+  "location": "Surabaya, Indonesia · GMT+7",
+  "avatar": "images/profile/avatar.jpg",
+  "avatarAlt": "Foto Farhan Nugraha",
+  "email": "farhannugrahasp@gmail.com",
+  "hero": {
+    "greeting": "Hai, saya",
+    "headline": "Mahasiswa yang membangun",
+    "accent": "web & mobile",
+    "headlineTail": "yang berguna.",
+    "description": "Saya Farhan, mahasiswa tingkat akhir Software Engineering di Telkom University Surabaya. Saya menikmati proses mengubah masalah nyata menjadi aplikasi web dan mobile yang rapi, aksesibel, dan benar-benar dipakai.",
+    "primaryCta": { "label": "Lihat project", "href": "#projects" },
+    "secondaryCta": { "label": "Ngobrol yuk", "href": "#socials" }
+  },
+  "about": {
+    "title": "Mahasiswa yang terus",
+    "accent": "membangun & belajar.",
+    "lead": "Saya percaya produk digital yang baik lahir dari pemahaman masalah, bukan sekadar menumpuk fitur.",
+    "paragraphs": [
+      "Halo! Saya Farhan, mahasiswa tingkat akhir Software Engineering di Telkom University Surabaya. Saya terbiasa mengerjakan proyek dari perancangan di Figma sampai implementasi dan deploy — mulai dari aplikasi React Native untuk pemilik usaha kecil, e-commerce full-stack dengan backend Go, hingga dashboard komunitas pengelola surplus makanan.",
+      "Saat ini saya banyak mengeksplorasi React, React Native, Vue.js, dan Next.js untuk memperdalam kemampuan full-stack. Bagi saya, kode yang rapi, dokumentasi yang jelas, dan pengalaman pengguna yang nyaman adalah satu paket yang tidak terpisah."
+    ],
+    "quote": "Teknologi yang baik bukan yang paling rumit, melainkan yang paling membantu orang menyelesaikan pekerjaannya.",
+    "principles": [
+      "Pahami masalahnya dulu, baru menulis kode.",
+      "Aksesibilitas dan kejelasan adalah kebutuhan, bukan tambahan.",
+      "Dokumentasi yang rapi membuat proyek mudah dilanjutkan."
+    ],
+    "facts": [
+      { "label": "Lokasi", "value": "Surabaya, Indonesia" },
+      { "label": "Pendidikan", "value": "Telkom University Surabaya" },
+      { "label": "Fokus", "value": "Web & Mobile Development" },
+      { "label": "Status", "value": "Terbuka untuk kolaborasi" }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Pratinjau landing page Mom's Bakery</title>
+  <desc id="desc">Desain hangat berwarna krem dengan judul serif cokelat, ilustrasi brownies tape di atas piring, dan kartu produk bakery.</desc>
+
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#5a3624" opacity=".1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="#fff7ec"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <circle cx="612" cy="262" r="208" fill="#f8dfc4"/>
+  <circle cx="612" cy="262" r="244" fill="none" stroke="#5a3624" stroke-width="1.5" stroke-dasharray="3 10" opacity=".35"/>
+
+  <!-- Top nav -->
+  <text x="48" y="58" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" font-style="italic" fill="#5a3624">Mom's</text>
+  <text x="116" y="58" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" fill="#c76a3a">BAKERY</text>
+  <text x="752" y="56" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" letter-spacing="1.8" fill="#7a5947">PRODUK   ·   TESTIMONI   ·   LOKASI</text>
+  <path d="M48 78h704" stroke="#e9d3bd" stroke-width="1.5"/>
+
+  <!-- Copy -->
+  <rect x="48" y="108" width="184" height="24" rx="12" fill="#fbe6cf"/>
+  <circle cx="62" cy="120" r="4" fill="#c76a3a"/>
+  <text x="74" y="124" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.6" fill="#8a4b25">AROMA WANGI BROWNIES TAPE</text>
+
+  <text x="46" y="206" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="700" letter-spacing="-2.5" fill="#5a3624">Brownies</text>
+  <text x="46" y="272" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-style="italic" font-weight="700" letter-spacing="-2.5" fill="#c76a3a">panggang</text>
+  <text x="46" y="338" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="700" letter-spacing="-2.5" fill="#5a3624">rumahan.</text>
+
+  <text x="50" y="372" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#7a5947">Brownies tape, roti artisan, dan pastry hangat —</text>
+  <text x="50" y="390" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#7a5947">dibuat setiap hari di dapur Mom's Bakery.</text>
+
+  <rect x="48" y="416" width="128" height="38" rx="19" fill="#5a3624"/>
+  <text x="112" y="440" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#fff7ec">LIHAT PRODUK</text>
+  <g transform="translate(190 436)">
+    <circle cx="0" cy="0" r="12" fill="#c76a3a"/>
+    <path d="M-4 0h8m-3-3 3 3-3 3" fill="none" stroke="#fff7ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Plate + brownies -->
+  <ellipse cx="606" cy="366" rx="164" ry="36" fill="#e9c9a6"/>
+  <ellipse cx="606" cy="356" rx="150" ry="30" fill="#fdf3e5" stroke="#e3c5a3" stroke-width="2"/>
+
+  <!-- Brownie stack -->
+  <g>
+    <rect x="512" y="302" width="174" height="42" rx="12" fill="#4a2a19"/>
+    <rect x="512" y="296" width="174" height="28" rx="12" fill="#5f3721"/>
+    <path d="M536 302c8-6 20-6 28 0M604 302c10-7 24-7 34 0M658 304c6-4 14-4 20 0" fill="none" stroke="#7d4c2f" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+
+    <rect x="530" y="260" width="140" height="44" rx="12" fill="#4a2a19"/>
+    <rect x="530" y="254" width="140" height="28" rx="12" fill="#6a3d25"/>
+    <path d="M552 260c8-6 18-6 26 0M610 260c8-6 20-6 28 0" fill="none" stroke="#8a5635" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <g fill="#f3d7b0">
+      <rect x="574" y="268" width="9" height="6" rx="2" transform="rotate(-18 578 271)"/>
+      <rect x="622" y="270" width="9" height="6" rx="2" transform="rotate(22 626 273)"/>
+      <rect x="596" y="286" width="8" height="5" rx="2" transform="rotate(10 600 288)"/>
+    </g>
+  </g>
+
+  <!-- Steam -->
+  <g fill="none" stroke="#c76a3a" stroke-width="4" stroke-linecap="round" opacity=".5">
+    <path d="M582 236c-8-14 8-24 0-40"/>
+    <path d="M606 230c-8-15 8-26 0-44"/>
+    <path d="M630 236c-8-14 8-24 0-40"/>
+  </g>
+
+  <!-- Floating price tag -->
+  <g>
+    <rect x="652" y="158" width="112" height="50" rx="14" fill="#5a3624"/>
+    <text x="708" y="180" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing="1.4" fill="#f3d7b0">BROWNIES TAPE</text>
+    <text x="708" y="196" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#fff7ec">Rp 45.000</text>
+  </g>
+
+  <!-- Rating chip -->
+  <g>
+    <rect x="676" y="388" width="122" height="44" rx="14" fill="#fff7ec" stroke="#e3c5a3"/>
+    <g fill="#f0a23c">
+      <circle cx="692" cy="405" r="3.4"/>
+      <circle cx="704" cy="405" r="3.4"/>
+      <circle cx="716" cy="405" r="3.4"/>
+      <circle cx="728" cy="405" r="3.4"/>
+      <circle cx="740" cy="405" r="3.4"/>
+    </g>
+    <text x="737" y="421" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#7a5947">4.9 · 120+ ulasan</text>
+  </g>
+
+  <path d="M736 96l7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#ff6b3d" opacity=".85"/>
+</svg>
