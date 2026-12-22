@@ -18,14 +18,20 @@ export const contact = {
     emailPlaceholder: "you@example.com",
     messagePlaceholder: "A few lines about what you have in mind…",
     submit: "Submit Now",
-    sending: "Sending…",
-    sent: "Sent",
+    sent: "Ready to send",
     requiredMark: "*",
   },
+  mailto: {
+    subjectPrefix: "Portfolio enquiry",
+    bodyIntro: "New message from the Porto contact form:",
+    openDraftAgain: "Open Email Draft Again",
+    sendAnother: "Edit Message",
+  },
   honeypotLabel: "Leave this field empty",
-  success: "Message received. Thanks for reaching out — I'll get back to you soon.",
+  success:
+    "Your email app has opened with the message ready to send — just hit send. If nothing opened, use the button below or email me directly.",
   error:
-    "Something got in the way of sending that message. Please try again, or email me directly.",
+    "Your browser could not open an email draft. Please email me directly using the address below, or try again.",
   info: [
     {
       label: "Follow Me",

@@ -9,7 +9,7 @@ Dark editorial personal portfolio built with Next.js (App Router, static export)
 | `/` | Long-scroll portfolio: hero, approach carousel, clients marquee, selected work, about, services, quote gallery, experience, image marquee, tools, CTA |
 | `/work` | Index of all six case studies |
 | `/work/[slug]` | Six statically generated case studies with problem → experience → solution → conclusion blocks, project meta, next-work cards, CTA |
-| `/contact` | Contact intro, Formspree-backed lead form, info grid |
+| `/contact` | Contact intro, email-draft lead form (`mailto:`), info grid |
 | `404` | Static not-found page |
 
 ## Getting started
@@ -24,9 +24,6 @@ npm run dev        # http://localhost:3000
 Optional: copy `.env.example` to `.env.local` and set:
 
 ```bash
-# Public Formspree form ID, e.g. xkgwabcd
-NEXT_PUBLIC_FORMSPREE_FORM_ID=
-
 # Only for GitHub Pages project sites, e.g. /hann-personal-porto
 NEXT_PUBLIC_BASE_PATH=
 
@@ -34,7 +31,7 @@ NEXT_PUBLIC_BASE_PATH=
 NEXT_PUBLIC_SITE_URL=
 ```
 
-The contact form shows an inline error if `NEXT_PUBLIC_FORMSPREE_FORM_ID` is not configured.
+The contact form needs no service or API key: on submit it opens the visitor's email app with a pre-filled draft addressed to the email in `src/content/site.ts`.
 
 ## Scripts
 
@@ -60,7 +57,7 @@ All copy lives in typed modules under `src/content/`. Components read from these
 | `src/content/experience.ts` | Six experience timeline entries |
 | `src/content/services.ts` | Six services, six tools with proficiency, about copy |
 | `src/content/story.ts` | Quote, gallery collage, image marquee items |
-| `src/content/contact.ts` | Contact page intro, form labels/states, info grid |
+| `src/content/contact.ts` | Contact page intro, form labels/states, mailto copy, info grid |
 
 ### Adding or editing a case study
 
@@ -78,13 +75,11 @@ Case-study cover ratio is `960 / 459`. Current work covers and diagrams are plac
 - `public/fonts/` — Clash Display woff2 (weights 400/500/600/700), self-hosted through `next/font/local`.
 - `public/resume.pdf` — target of the `Download Resume` link; add your real resume file here (or change `site.resumeUrl` to a Google Drive link).
 
-### Contact form (Formspree)
+### Contact form (no backend)
 
-1. Create a form at [formspree.io](https://formspree.io).
-2. Copy the form ID from the endpoint `https://formspree.io/f/<ID>`.
-3. Set `NEXT_PUBLIC_FORMSPREE_FORM_ID` locally and in your deployment environment.
+The form validates required Name/Email/Message fields (HTML5), includes a hidden `_gotcha` honeypot, and on submit builds a `mailto:` draft (subject + body with name, email, and message) addressed to `site.email`, then opens the visitor's default email app. A confirmation panel appears with the draft link, a direct email link, and an "Edit Message" reset. Because the static site has no server, delivery happens from the visitor's own email client — no third-party form service is used.
 
-The form validates required Name/Email/Message fields, includes a hidden `_gotcha` honeypot, posts JSON to Formspree, and renders idle / submitting / success / error states.
+To change the destination inbox, update `site.email` in `src/content/site.ts`.
 
 ## Deployment (GitHub Pages)
 
@@ -92,7 +87,7 @@ The form validates required Name/Email/Message fields, includes a hidden `_gotch
 
 - In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 - For a project site (`https://<user>.github.io/<repo>/`), the workflow automatically sets `NEXT_PUBLIC_BASE_PATH=/<repo>`.
-- Add `NEXT_PUBLIC_FORMSPREE_FORM_ID` (and optionally `NEXT_PUBLIC_SITE_URL`) as repository **Actions secrets** (or variables and adjust the workflow) so production builds receive them.
+- Add `NEXT_PUBLIC_SITE_URL` as a repository **variable** if you want absolute Open Graph URLs to use a specific origin (defaults to `https://hhhaaaannnnn.github.io`).
 - For local production preview of a subpath build, set `NEXT_PUBLIC_BASE_PATH=/<repo>` in `.env.local` before `npm run build`.
 
 ## Project structure
