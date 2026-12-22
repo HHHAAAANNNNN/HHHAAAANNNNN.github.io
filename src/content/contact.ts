@@ -1,4 +1,5 @@
 import type { ContactInfoItem } from "../types";
+import { site } from "./site";
 
 export const contact = {
   metaTitle: "Contact",
@@ -25,11 +26,12 @@ export const contact = {
     subjectPrefix: "Portfolio enquiry",
     bodyIntro: "New message from the Porto contact form:",
     openDraftAgain: "Open Email Draft Again",
+    useMailApp: "Use my email app instead",
     sendAnother: "Edit Message",
   },
   honeypotLabel: "Leave this field empty",
   success:
-    "Your email app has opened with the message ready to send — just hit send. If nothing opened, use the button below or email me directly.",
+    "A new tab has opened with your message ready to send — just hit send. If nothing opened, allow pop-ups, use the button below, or email me directly.",
   error:
     "Your browser could not open an email draft. Please email me directly using the address below, or try again.",
   info: [
@@ -42,9 +44,9 @@ export const contact = {
       lines: ["Jakarta", "Indonesia"],
     },
     {
-      label: "Phone",
-      lines: ["+62 81238474150"],
-      href: "tel:+6281238474150",
+      label: "WhatsApp",
+      lines: ["Contact Me on Whatsapp"],
+      href: site.whatsappUrl,
     },
     {
       label: "Email",

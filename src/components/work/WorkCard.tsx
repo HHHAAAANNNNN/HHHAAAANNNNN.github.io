@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "iconoir-react";
 import type { Work } from "@/types";
 import { asset } from "@/lib/asset";
+import CoverVideo from "./CoverVideo";
+import { works } from "@/content/works";
 
 type WorkCardProps = {
   work: Work;
@@ -22,13 +24,24 @@ export default function WorkCard({
       className="group block"
     >
       <div className="relative aspect-[960/459] overflow-hidden border border-line bg-surface">
-        <Image
-          src={asset(work.cover)}
-          alt={work.coverAlt}
-          fill
-          sizes={sizes}
-          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-        />
+        {work.coverVideo ? (
+          <CoverVideo
+            video={work.coverVideo}
+            index={String(works.indexOf(work) + 1).padStart(2, "0")}
+            total={String(works.length).padStart(2, "0")}
+            category={work.category}
+            ariaLabel={work.coverAlt}
+            className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          />
+        ) : (
+          <Image
+            src={asset(work.cover)}
+            alt={work.coverAlt}
+            fill
+            sizes={sizes}
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          />
+        )}
       </div>
 
       <div className="mt-4 flex items-start justify-between gap-5 border-t border-line pt-3.5">

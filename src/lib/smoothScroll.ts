@@ -58,3 +58,11 @@ export function scrollToElement(
 
   return top;
 }
+
+export function scrollToTop(duration = 1) {
+  if (lenisInstance) {
+    lenisInstance.scrollTo(0, { duration, force: true });
+    return;
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}

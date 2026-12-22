@@ -19,7 +19,7 @@ export default function Footer() {
 
         <div className="mt-6 flex flex-col gap-5 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <a
-            href={site.xUrl}
+            href={site.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="section-label link-underline w-fit text-muted hover:text-white"

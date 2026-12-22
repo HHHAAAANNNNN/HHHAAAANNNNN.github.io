@@ -4,13 +4,34 @@ import Parallax from "@/components/ui/Parallax";
 import { workIndex } from "@/content/works";
 import type { Work } from "@/types";
 import { asset } from "@/lib/asset";
+import CoverVideo from "./CoverVideo";
+import { works } from "@/content/works";
 
 export default function CaseStudyHeader({ work }: { work: Work }) {
   const isSvg = work.cover.toLowerCase().endsWith(".svg");
 
   return (
-    <header className="pt-8 sm:pt-12">
-      <div className="container-page">
+    <header className="relative pt-8 sm:pt-12">
+      {work.coverVideo ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[560px] overflow-hidden"
+        >
+          <div className="absolute inset-0 opacity-30">
+            <CoverVideo
+              video={work.coverVideo}
+              index=""
+              total=""
+              category=""
+              ariaLabel=""
+              playing
+              overlay={false}
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+        </div>
+      ) : null}
+      <div className="container-page relative">
         <div className="micro flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
           <span>
             {workIndex.datePrefix} {work.date}
@@ -26,24 +47,48 @@ export default function CaseStudyHeader({ work }: { work: Work }) {
           </div>
           <div className="flex flex-col items-start gap-5 lg:col-span-4">
             <p className="body-copy">{work.summary}</p>
-            {work.livePreview ? (
-              <a
-                href={work.livePreview}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-pill btn-pill--solid"
-              >
-                {workIndex.livePreviewLabel}
-                <ArrowUpRight width={16} height={16} aria-hidden="true" />
-              </a>
+            {work.livePreview || work.links?.length ? (
+              <div className="flex flex-wrap gap-3">
+                {work.livePreview ? (
+                  <a
+                    href={work.livePreview}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-pill btn-pill--solid"
+                  >
+                    {work.livePreviewLabel ?? workIndex.livePreviewLabel}
+                    <ArrowUpRight width={16} height={16} aria-hidden="true" />
+                  </a>
+                ) : null}
+                {work.links?.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-pill"
+                  >
+                    {link.label}
+                    <ArrowUpRight width={16} height={16} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             ) : null}
           </div>
         </div>
       </div>
 
-      <figure className="container-page mt-10 sm:mt-14">
+      <figure className="container-page relative mt-10 sm:mt-14">
         <div className="relative aspect-[960/459] overflow-hidden border border-line bg-[#080808]">
-          {isSvg ? (
+          {work.coverVideo ? (
+            <CoverVideo
+              video={work.coverVideo}
+              index={String(works.indexOf(work) + 1).padStart(2, "0")}
+              total={String(works.length).padStart(2, "0")}
+              category={work.category}
+              ariaLabel={work.coverAlt}
+            />
+          ) : isSvg ? (
             <Image
               src={asset(work.cover)}
               alt={work.coverAlt}

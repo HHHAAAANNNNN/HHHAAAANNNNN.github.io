@@ -23,23 +23,23 @@
   <g>
       <rect x="48" y="176" width="144" height="104" fill="#101010" stroke="#ffffff" stroke-opacity="0.22"/>
       <text x="62" y="202" class="cap" style="fill:#3B82F6">01</text>
-      <text x="62" y="238" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Chat</text>
-      <text x="62" y="258" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">entry</text>
+      <text x="62" y="238" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">/register</text>
+      <text x="62" y="258" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">whitelist</text>
     </g><g>
       <rect x="288" y="176" width="144" height="104" fill="#101010" stroke="#ffffff" stroke-opacity="0.22"/>
       <text x="302" y="202" class="cap" style="fill:#3B82F6">02</text>
-      <text x="302" y="238" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Intent</text>
-      <text x="302" y="258" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">parser</text>
+      <text x="302" y="238" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Keyword</text>
+      <text x="302" y="258" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">trigger</text>
     </g><g>
       <rect x="528" y="176" width="144" height="104" fill="#101010" stroke="#ffffff" stroke-opacity="0.22"/>
       <text x="542" y="202" class="cap" style="fill:#3B82F6">03</text>
-      <text x="542" y="238" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Ledger</text>
-      <text x="542" y="258" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff"></text>
+      <text x="542" y="238" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Fonnte to</text>
+      <text x="542" y="258" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Vercel API</text>
     </g><g>
       <rect x="768" y="176" width="144" height="104" fill="#101010" stroke="#ffffff" stroke-opacity="0.22"/>
       <text x="782" y="202" class="cap" style="fill:#3B82F6">04</text>
-      <text x="782" y="238" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Weekly</text>
-      <text x="782" y="258" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">recap</text>
+      <text x="782" y="238" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Google</text>
+      <text x="782" y="258" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Sheet</text>
     </g>
   <path d="M200 228h80" stroke="#ffffff" stroke-opacity="0.28" marker-end="url(#arrow)"/><path d="M440 228h80" stroke="#ffffff" stroke-opacity="0.28" marker-end="url(#arrow)"/><path d="M680 228h80" stroke="#ffffff" stroke-opacity="0.28" marker-end="url(#arrow)"/>
   <path d="M120 330v44h720v-44" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-dasharray="4 6"/>

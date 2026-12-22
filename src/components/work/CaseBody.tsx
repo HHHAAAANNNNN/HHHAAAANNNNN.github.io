@@ -2,6 +2,7 @@ import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
 import Parallax from "@/components/ui/Parallax";
 import type { CaseBlock } from "@/types";
+import ChatDemo from "./ChatDemo";
 import { asset } from "@/lib/asset";
 
 type CaseBodyProps = {
@@ -41,6 +42,14 @@ export default function CaseBody({ blocks }: CaseBodyProps) {
                   </p>
                 </div>
               </section>
+            </Reveal>
+          );
+        }
+
+        if (block.type === "demo") {
+          return (
+            <Reveal key={`${block.type}-${index}`}>
+              <ChatDemo apiUrl={block.apiUrl} sheetUrl={block.sheetUrl || undefined} />
             </Reveal>
           );
         }

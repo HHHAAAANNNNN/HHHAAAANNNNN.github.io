@@ -15,7 +15,7 @@ export default function ContactInfoGrid() {
           <div
             key={item.label}
             className={cn(
-              "flex min-w-0 flex-col overflow-hidden border-r border-b border-line p-6",
+              "flex min-w-0 flex-col overflow-hidden border-r border-b border-line p-5 sm:p-6",
               isFullWidth ? "sm:col-span-2 lg:col-span-1 xl:col-span-2" : "",
             )}
           >
@@ -55,6 +55,9 @@ export default function ContactInfoGrid() {
               ) : item.href ? (
                 <a
                   href={item.href}
+                  {...(item.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                   className="group flex w-full min-w-0 items-center justify-between gap-3 text-[15px] leading-snug font-medium text-white"
                 >
                   <span className="grid min-w-0 gap-1">
@@ -63,8 +66,8 @@ export default function ContactInfoGrid() {
                         key={line}
                         className={cn(
                           "link-underline w-fit max-w-full",
-                          item.label.toLowerCase() === "phone"
-                            ? "whitespace-nowrap tabular-nums"
+                          item.label.toLowerCase() === "email"
+                            ? "text-[clamp(12px,3.7vw,15px)] whitespace-nowrap"
                             : "[overflow-wrap:anywhere]",
                         )}
                       >

@@ -1,42 +1,47 @@
 [
   {
     "slug": "yolo-v4-plothole-detection",
-    "title": "YOLOv4-model Plothole Detection Mobile App for Visually Impaired People",
+    "title": "YOLOv4-model Plothole Detection Mobile App for Visually Impaired People (VIP)",
     "category": "MOBILE & APP DESIGN",
     "date": "November 2025",
     "year": "2025",
     "client": "Telkom University — Capstone",
-    "duration": "4 Weeks",
-    "summary": "An offline-first mobile assistant that helps low-vision students recognise road hazards and move through campus with more confidence.",
+    "duration": "10 Months (Mar 2025 — Jan 2026)",
+    "summary": "An offline Android app that turns the phone camera into spoken road-hazard guidance for blind and low-vision users in Indonesia. The APK is available from the AI TunaNetra web app.",
     "cover": "/images/works/yolo-v4-plothole-detection-cover.svg",
-    "coverAlt": "Dark editorial cover for the YOLOv4 plothole detection mobile app",
+    "coverAlt": "AITUNANETRA background video frame with project title",
     "body": [
       {
         "type": "prose",
         "heading": "Defining the Problem",
-        "text": "Low-vision students navigate unfamiliar streets and campus paths with very little real-time information about surface hazards. Visual signage does not help when the obstacle is below knee level and the warning arrives too late. The project needed to turn a camera feed into timely, non-visual guidance without depending on a stable network connection."
+        "text": "Blind and low-vision people in Indonesia often walk roads where potholes, vehicles, and other obstacles appear with no warning, and a stable internet connection is not always available. AI TunaNetra was built to give them timely, non-visual guidance on the device itself. It grew out of Project Innovillage 2024 and continued as a 2025–2026 final project by a team of four students under two supervisors."
       },
       {
         "type": "prose",
         "heading": "Designing the Experience",
-        "text": "We worked with low-vision users and campus guides to understand how they already move through space. The interface was redesigned around sound and short spoken cues rather than visual alerts, while the detection loop was tuned to run locally on modest mobile hardware so a dropped signal never becomes a dropped warning."
+        "text": "The app is free, about 130 MB, and works fully offline. It follows three steps. First it sees: the camera scans the path ahead and a YOLO-based detector spots potholes, vehicles, and other obstacles. Then it processes on the device: TensorFlow Lite runs everything locally, so no data leaves the phone and no connection is needed. Finally it speaks: guidance is announced in Indonesian speech instead of simple beeps."
       },
       {
         "type": "image",
         "src": "/images/works/yolo-v4-plothole-detection-map.svg",
-        "alt": "System map showing camera feed, YOLOv4 model, voice alert, and safe route",
+        "alt": "System map showing camera feed, detection model, voice alert, and safe route",
         "caption": "From camera input to a single spoken cue."
       },
       {
         "type": "prose",
         "heading": "Refining the Solution",
-        "text": "The app runs a YOLOv4 detector on the camera stream, filters results for nearby potholes, and pairs each confirmed hazard with a clear audio cue. Controls are large, contrast-rich, and compatible with screen readers. The experience stays intentionally quiet until there is something worth saying."
+        "text": "The detector reaches roughly 70% accuracy in testing. The app was tried with students at a special-needs school and with a blind community in Surabaya, and it scored 79.6% on the QUIM usability measure, rated Good. The companion web app is built for screen readers, supports large text, and includes a short questionnaire so users can send feedback."
       },
       {
         "type": "image",
         "src": "/images/editorial/field-demo.jpg",
         "alt": "AI TunaNetra field demonstration preview",
         "caption": "Testing the assistive flow with students and teachers."
+      },
+      {
+        "type": "prose",
+        "heading": "Get the App",
+        "text": "The Android APK can be downloaded from the AI TunaNetra web app at aitunanetra.web.app, which also shows a QR code for quick installation. The roadmap is to move from a working prototype (TKT 3) to wider field tests in 2026 (TKT 6) and production readiness in 2027 (TKT 7)."
       },
       {
         "type": "prose",
@@ -51,13 +56,23 @@
       }
     ],
     "tags": [
+      "Android",
       "Flutter",
+      "TensorFlow Lite",
       "YOLOv4",
       "Computer Vision",
       "Accessibility",
       "Offline-first"
     ],
-    "featured": true
+    "featured": true,
+    "livePreview": "https://aitunanetra.web.app/",
+    "livePreviewLabel": "Visit Web App",
+    "coverVideo": {
+      "src": "https://aitunanetra.web.app/assets/hero-1.mp4",
+      "frame": 3,
+      "title": "AITUNANETRA",
+      "label": "THESIS / CASE STUDY / 2024"
+    }
   },
   {
     "slug": "kominfo-meeting-room",
@@ -65,9 +80,9 @@
     "category": "WEB & APP DESIGN",
     "date": "October 2025",
     "year": "2025",
-    "client": "Diskominfo Probolinggo",
-    "duration": "4 Months",
-    "summary": "A centralised room-booking platform that replaced manual scheduling, prevented double bookings, and made facility verification traceable.",
+    "client": "Diskominfo Probolinggo — Internship",
+    "duration": "7 Months",
+    "summary": "An internship project: a centralised room-booking platform that replaced manual scheduling, prevented double bookings, and made facility verification traceable.",
     "cover": "/images/works/kominfo-meeting-room-cover.svg",
     "coverAlt": "Dark editorial cover for the Kominfo meeting room reservation system",
     "body": [
@@ -97,6 +112,11 @@
         "src": "/images/works/kominfo-meeting-room-photo.jpg",
         "alt": "Kominfo internship project presentation",
         "caption": "Presenting the reservation workflow to the Diskominfo team."
+      },
+      {
+        "type": "prose",
+        "heading": "Confidential Project",
+        "text": "This system was built during an internship at a government agency. Because it is a government project, it is confidential and cannot be demonstrated: neither the Git repository nor the website is publicly available."
       },
       {
         "type": "prose",
@@ -247,9 +267,9 @@
     "category": "WEBSITE DESIGN",
     "date": "October 2025",
     "year": "2025",
-    "client": "Lingkar Pangan — ASEAN Impact Challenge",
+    "client": "ASEAN Impact Challenge 2025 — International Competition",
     "duration": "5 Weeks",
-    "summary": "A community platform that helps surplus food move quickly from donors to the people who need it, with less waste and more visibility.",
+    "summary": "A community platform built for an international competition, helping surplus food move quickly from donors to the people who need it. It won 2nd place against teams from across ASEAN.",
     "cover": "/images/works/nourish-hub-cover.svg",
     "coverAlt": "Dark editorial cover for the NOURISH-HUB zero-waste food platform",
     "body": [
@@ -283,7 +303,7 @@
       {
         "type": "prose",
         "heading": "CONCLUSION",
-        "text": "Nourish Hub was selected as Runner-Up at the ASEAN Impact Challenge 2025. More importantly, the design keeps the human handoff at the centre: every screen should help a volunteer make one good decision faster."
+        "text": "Nourish Hub was built for the ASEAN Impact Challenge 2025, an international competition. It was presented at NTU in front of the judges, competing against teams from across ASEAN, and won 2nd place (Runner-Up). The story has also been covered in an article, linked at the top of this page. More importantly, the design keeps the human handoff at the centre: every screen should help a volunteer make one good decision faster."
       },
       {
         "type": "image",
@@ -299,7 +319,13 @@
       "Chart.js",
       "Social Innovation"
     ],
-    "featured": true
+    "featured": true,
+    "links": [
+      {
+        "label": "Read the Article",
+        "url": "https://share.google/TdhRXGkcayOoKbVQC"
+      }
+    ]
   },
   {
     "slug": "whatsapp-financial-tracker",
@@ -307,43 +333,47 @@
     "category": "SYSTEM DESIGN",
     "date": "August 2025",
     "year": "2025",
-    "client": "Independent Project",
+    "client": "Personal Project",
     "duration": "3 Weeks",
-    "summary": "A conversational finance tracker that turns short WhatsApp messages into a searchable ledger, weekly summaries, and calmer money habits.",
+    "summary": "A WhatsApp bot that logs expenses straight into the user's own Google Sheet, so there is no extra app to install and the dashboard stays informative and responsive.",
     "cover": "/images/works/whatsapp-financial-tracker-cover.svg",
     "coverAlt": "Dark editorial cover for the WhatsApp financial tracker bot",
     "body": [
       {
         "type": "prose",
         "heading": "Defining the Problem",
-        "text": "Budgeting apps ask people to change their habits before they get any value. Most spending already gets discussed in chat. The challenge was to capture a transaction in a few natural words and return a reliable record, without building a chatbot that guesses its way through ambiguity."
+        "text": "Tracking expenses usually means installing yet another mobile app, which costs phone storage and one more habit to build. WhatsApp is already the primary social app for most people, so opening a chat is muscle memory. The goal was to let people record spending where they already are, without installing anything."
       },
       {
         "type": "prose",
         "heading": "Designing the Experience",
-        "text": "The design started with message examples: a quick lunch, a split bill, a recurring subscription. Each message needed a predictable path from free text to amount, category, account, and note. When the bot is unsure, it asks one focused follow-up question instead of silently inventing a category."
+        "text": "The flow is short. A user sends /register to the WhatsApp Business contact of the bot so that their number is whitelisted. The bot then replies with a brief usage guide and the keywords that trigger it. When the bot receives one of those keywords, the message is forwarded through the Fonnte API to an API on Vercel, which passes it on to the Google Sheets API of the sheet the user created."
       },
       {
         "type": "image",
         "src": "/images/works/whatsapp-financial-tracker-map.svg",
-        "alt": "System map showing chat entry, intent parser, ledger, and weekly recap",
-        "caption": "Free-text message in, structured ledger entry out."
+        "alt": "System map showing register, keyword trigger, Fonnte and Vercel API, and Google Sheet",
+        "caption": "Register, keyword, Fonnte to Vercel, then Google Sheet."
       },
       {
         "type": "prose",
         "heading": "Refining the Solution",
-        "text": "The system separates message handling, intent parsing, and ledger storage. Every confirmed entry is stored as a structured record, corrections are appended rather than overwritten, and weekly recaps are generated from the same ledger the user can query. The conversation layer stays intentionally small and replaceable."
+        "text": "Transactions stay local to the user. The bot only forwards the record to their Google Sheet, which means the dashboard can be as informative and responsive as a spreadsheet allows, instead of being squeezed into a chat window."
       },
       {
-        "type": "image",
-        "src": "/images/works/whatsapp-financial-tracker-cover.svg",
-        "alt": "WhatsApp financial tracker cover art",
-        "caption": "A tiny conversational interface over a clear ledger."
+        "type": "prose",
+        "heading": "Try the Demo",
+        "text": "The real bot runs on a personal WhatsApp Business number, so a public demo could hit WhatsApp API limits. Use the chat below instead: it mimics a WhatsApp chatroom and the bot's replies, sends the request to the demo API on Vercel, and the demo Google Sheet shows the change."
+      },
+      {
+        "type": "demo",
+        "apiUrl": "https://wa-expense-bot-eight.vercel.app/",
+        "sheetUrl": ""
       },
       {
         "type": "prose",
         "heading": "CONCLUSION",
-        "text": "The bot works because it does not try to become a full finance dashboard inside a chat window. Recording a transaction takes seconds, and the structured ledger makes it easy to understand where the month actually went."
+        "text": "The bot works because it does not try to become a full finance dashboard inside a chat window. Recording a transaction takes seconds, and the spreadsheet behind it makes it easy to understand where the month actually went."
       },
       {
         "type": "image",
@@ -354,10 +384,10 @@
     ],
     "tags": [
       "System Design",
-      "Chatbot",
-      "NLP",
-      "Ledger",
-      "Node.js"
+      "WhatsApp Bot",
+      "Fonnte API",
+      "Vercel",
+      "Google Sheets"
     ],
     "featured": true
   }

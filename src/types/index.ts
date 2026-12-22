@@ -11,7 +11,26 @@ export type ImageBlock = {
   caption?: string;
 };
 
-export type CaseBlock = ProseBlock | ImageBlock;
+export type DemoBlock = {
+  type: "demo";
+  apiUrl: string;
+  sheetUrl?: string;
+};
+
+export type CaseBlock = ProseBlock | ImageBlock | DemoBlock;
+
+export type CoverVideo = {
+  src: string;
+  /** Second of the video used as the still preview frame. */
+  frame: number;
+  title: string;
+  label: string;
+};
+
+export type WorkLink = {
+  label: string;
+  url: string;
+};
 
 export type WorkCategory =
   | "MOBILE & APP DESIGN"
@@ -29,6 +48,9 @@ export type Work = {
   duration: string;
   summary: string;
   livePreview?: string;
+  livePreviewLabel?: string;
+  links?: WorkLink[];
+  coverVideo?: CoverVideo;
   cover: string;
   coverAlt: string;
   body: CaseBlock[];

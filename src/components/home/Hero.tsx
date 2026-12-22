@@ -38,10 +38,10 @@ export default function Hero() {
       }
       taglineRow={
         <div className="grid gap-5 border-t border-line pt-5 sm:pt-6 lg:grid-cols-12 lg:items-end">
-          <p className="text-[clamp(22px,2.9vw,42px)] leading-[1.05] font-semibold tracking-[-0.025em] text-white lg:col-span-7">
+          <p className="text-[clamp(20px,2.9vw,42px)] leading-[1.05] font-semibold tracking-[-0.025em] text-white lg:col-span-8 lg:text-[clamp(18px,2.05vw,28px)] lg:whitespace-nowrap">
             {site.tagline}
           </p>
-          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+          <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
             <a href="#work" className="btn-pill btn-pill--solid">
               {hero.workCta}
               <ArrowDown width={16} height={16} aria-hidden="true" />

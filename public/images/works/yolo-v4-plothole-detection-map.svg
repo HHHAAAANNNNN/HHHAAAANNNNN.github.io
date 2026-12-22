@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="459" viewBox="0 0 960 459" role="img" aria-label="System map for PLOTHOLE DETECTION">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="459" viewBox="0 0 960 459" role="img" aria-label="System map for AITUNANETRA">
   
   <defs>
     <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
@@ -43,6 +43,6 @@
     </g>
   <path d="M200 228h80" stroke="#ffffff" stroke-opacity="0.28" marker-end="url(#arrow)"/><path d="M440 228h80" stroke="#ffffff" stroke-opacity="0.28" marker-end="url(#arrow)"/><path d="M680 228h80" stroke="#ffffff" stroke-opacity="0.28" marker-end="url(#arrow)"/>
   <path d="M120 330v44h720v-44" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-dasharray="4 6"/>
-  <text x="480" y="394" text-anchor="middle" class="cap">FEEDBACK LOOP / PLOTHOLE DETECTION</text>
+  <text x="480" y="394" text-anchor="middle" class="cap">FEEDBACK LOOP / AITUNANETRA</text>
   <circle cx="852" cy="94" r="4" fill="#22C55E"/>
 </svg>

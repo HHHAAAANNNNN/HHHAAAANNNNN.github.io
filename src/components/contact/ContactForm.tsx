@@ -10,6 +10,28 @@ type Status = "idle" | "ready" | "error";
 const inputClasses =
   "w-full rounded-[10px] border border-line bg-surface px-4 py-3.5 text-[16px] leading-snug text-white transition-colors duration-200 placeholder:text-dim focus:border-white focus:outline-none";
 
+function buildComposeUrl(name: string, email: string, message: string): string {
+  const subject = `${contact.mailto.subjectPrefix} — ${name}`;
+  const body = [
+    contact.mailto.bodyIntro,
+    "",
+    `${contact.fields.name}: ${name}`,
+    `${contact.fields.email}: ${email}`,
+    "",
+    `${contact.fields.message}:`,
+    message,
+  ].join("\n");
+
+  const params = new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: site.email,
+    su: subject,
+    body,
+  });
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
 function buildMailto(name: string, email: string, message: string): string {
   const subject = `${contact.mailto.subjectPrefix} — ${name}`;
   const body = [
@@ -28,6 +50,7 @@ function buildMailto(name: string, email: string, message: string): string {
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [draftHref, setDraftHref] = useState("");
+  const [mailtoHref, setMailtoHref] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,10 +70,11 @@ export default function ContactForm() {
     const message = String(data.get("message") ?? "").trim();
 
     try {
-      const href = buildMailto(name, email, message);
+      const href = buildComposeUrl(name, email, message);
       setDraftHref(href);
+      setMailtoHref(buildMailto(name, email, message));
       setStatus("ready");
-      window.location.href = href;
+      window.open(href, "_blank", "noopener,noreferrer");
     } catch {
       setDraftHref("");
       setStatus("error");
@@ -174,7 +198,12 @@ export default function ContactForm() {
             {contact.success}
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a href={draftHref} className="btn-pill btn-pill--compact">
+            <a
+              href={draftHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-pill btn-pill--compact"
+            >
               {contact.mailto.openDraftAgain}
               <ArrowUpRight width={15} height={15} aria-hidden="true" />
             </a>
@@ -185,6 +214,9 @@ export default function ContactForm() {
             >
               {contact.mailto.sendAnother}
             </button>
+            <a href={mailtoHref} className="link-arrow text-[12px]">
+              {contact.mailto.useMailApp}
+            </a>
           </div>
           <a
             href={`mailto:${site.email}`}

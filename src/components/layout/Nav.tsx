@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Clock from "./Clock";
+import LogoLink from "./LogoLink";
 import LogoMark from "@/components/ui/LogoMark";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import { site } from "@/content/site";
@@ -15,13 +16,12 @@ export default function Nav() {
           <Clock className="section-label whitespace-nowrap" />
         </div>
 
-        <Link
-          href="/"
-          aria-label={site.nav.homeAria}
+        <LogoLink
+          ariaLabel={site.nav.homeAria}
           className="group inline-flex h-11 w-11 items-center justify-center text-white transition-transform duration-300 ease-out hover:rotate-90"
         >
           <LogoMark className="h-6 w-6" />
-        </Link>
+        </LogoLink>
 
         <div className="justify-self-end">
           <Link
