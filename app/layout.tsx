@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
+import MotionProvider from "@/components/layout/MotionProvider";
 import { site } from "@/content/site";
 import { asset } from "@/lib/asset";
 
@@ -81,12 +82,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={clashDisplay.variable}>
       <body id="top">
-        <a href="#main" className="skip-link">
-          {site.skipLink}
-        </a>
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <a href="#main" className="skip-link">
+            {site.skipLink}
+          </a>
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

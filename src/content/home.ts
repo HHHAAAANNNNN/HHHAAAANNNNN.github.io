@@ -50,6 +50,16 @@ export const aboutCopy = {
   figureCaptionLeft: "Farhan Nugraha / Portrait",
   figureCaptionRight: "Est. 2004",
   resumeLabel: "Download Resume",
+  resumePreviewLabel: "Preview Resume",
+  resumeDownloadLabel: "Download PDF",
+  resumeOpenLabel: "Open PDF",
+  resumeCloseLabel: "Close preview",
+  resumeModalTitle: "Resume / CV",
+  resumeSheetWord: "Sheet",
+  resumePrevLabel: "Previous sheet",
+  resumeNextLabel: "Next sheet",
+  resumeHint: "Use ← → keys or click Next / Prev to flip sheets",
+  resumeRequestLabel: "Request Resume",
 } as const;
 
 export const servicesCopy = {

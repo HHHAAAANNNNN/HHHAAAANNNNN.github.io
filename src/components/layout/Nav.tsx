@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Clock from "./Clock";
 import LogoMark from "@/components/ui/LogoMark";
+import ScrollProgress from "@/components/ui/ScrollProgress";
 import { site } from "@/content/site";
 
 export default function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-background">
+    <header className="sticky top-0 z-50 border-b border-line bg-background/85 backdrop-blur-md">
       <nav
         aria-label={site.nav.ariaLabel}
         className="container-page grid h-[72px] grid-cols-[1fr_auto_1fr] items-center gap-4"
@@ -31,6 +32,7 @@ export default function Nav() {
           </Link>
         </div>
       </nav>
+      <ScrollProgress />
     </header>
   );
 }

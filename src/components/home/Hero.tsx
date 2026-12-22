@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { ArrowDown, CheckCircle, Globe, MapPin } from "iconoir-react";
 import Wordmark from "@/components/ui/Wordmark";
+import HeroMotion from "./HeroMotion";
 import { site } from "@/content/site";
 import { hero } from "@/content/home";
 
@@ -26,20 +28,22 @@ const meta = [
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pt-6 sm:pt-10">
-      <div className="container-page">
+    <HeroMotion
+      microBar={
         <div className="micro flex items-center justify-between gap-4 border-b border-line pb-4">
           <span>{hero.microLeft}</span>
           <span className="hidden sm:inline">{hero.microCenter}</span>
           <span>{hero.microRight}</span>
         </div>
-
+      }
+      wordmark={
         <div className="pt-9 pb-2 sm:pt-14">
           <h1 aria-label={site.shortName} className="text-white">
             <Wordmark />
           </h1>
         </div>
-
+      }
+      taglineRow={
         <div className="grid gap-8 border-t border-line pt-7 sm:pt-9 lg:grid-cols-12 lg:items-end">
           <p className="text-[clamp(26px,3.6vw,46px)] leading-[1.05] font-semibold tracking-[-0.025em] text-white lg:col-span-7">
             {site.tagline}
@@ -49,12 +53,13 @@ export default function Hero() {
               {hero.workCta}
               <ArrowDown width={16} height={16} aria-hidden="true" />
             </a>
-            <a href={site.nav.contactHref} className="btn-pill">
+            <Link href={site.nav.contactHref} className="btn-pill">
               {hero.contactCta}
-            </a>
+            </Link>
           </div>
         </div>
-
+      }
+      metaGrid={
         <div className="mt-10 grid border-y border-line sm:grid-cols-3">
           {meta.map((item, index) => {
             const Icon = item.icon;
@@ -88,12 +93,13 @@ export default function Hero() {
             );
           })}
         </div>
-
+      }
+      scrollHint={
         <div className="micro flex items-center justify-between gap-4 py-5">
           <span>{hero.scrollLeft}</span>
           <span>{hero.scrollRight}</span>
         </div>
-      </div>
-    </section>
+      }
+    />
   );
 }

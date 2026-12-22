@@ -1,4 +1,5 @@
 import Reveal from "@/components/ui/Reveal";
+import ScrollShift from "@/components/ui/ScrollShift";
 import SectionHeader from "@/components/layout/SectionHeader";
 import WorkCard from "@/components/work/WorkCard";
 import { works } from "@/content/works";
@@ -24,14 +25,25 @@ export default function Portfolio() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-x-4 gap-y-12 md:grid-cols-2">
+        <div className="mt-12 grid gap-x-5 gap-y-14 md:grid-cols-2">
           {works.map((work, index) => (
-            <Reveal key={work.slug} delay={(index % 2) * 0.06}>
-              <WorkCard
-                work={work}
-                index={String(index + 1).padStart(2, "0")}
-              />
-            </Reveal>
+            <ScrollShift
+              key={work.slug}
+              className="md:will-change-transform"
+              yFrom={index % 2 === 0 ? 14 : -14}
+              yTo={index % 2 === 0 ? -14 : 14}
+            >
+              <Reveal
+                variant="scale"
+                duration={0.95}
+                delay={(index % 2) * 0.1}
+              >
+                <WorkCard
+                  work={work}
+                  index={String(index + 1).padStart(2, "0")}
+                />
+              </Reveal>
+            </ScrollShift>
           ))}
         </div>
       </div>

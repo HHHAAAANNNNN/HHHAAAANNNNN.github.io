@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
+import Parallax from "@/components/ui/Parallax";
 import type { CaseBlock } from "@/types";
 import { asset } from "@/lib/asset";
 
@@ -44,18 +45,48 @@ export default function CaseBody({ blocks }: CaseBodyProps) {
           );
         }
 
+        const isSvg = block.src.toLowerCase().endsWith(".svg");
+
         return (
-          <Reveal key={`${block.type}-${index}`}>
+          <Reveal
+            key={`${block.type}-${index}`}
+            variant={isSvg ? "fade-up" : "scale"}
+            duration={0.95}
+          >
             <figure className="container-page">
-              <div className="relative aspect-[960/540] overflow-hidden border border-line bg-surface">
-                <Image
-                  src={asset(block.src)}
-                  alt={block.alt}
-                  fill
-                  loading="lazy"
-                  sizes="(max-width: 1260px) 100vw, 1200px"
-                  className="object-cover"
-                />
+              <div
+                className={
+                  isSvg
+                    ? "relative aspect-[960/459] overflow-hidden border border-line bg-[#080808]"
+                    : "relative aspect-[960/540] overflow-hidden border border-line bg-surface"
+                }
+              >
+                {isSvg ? (
+                  <Image
+                    src={asset(block.src)}
+                    alt={block.alt}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 1260px) 100vw, 1200px"
+                    className="object-contain"
+                  />
+                ) : (
+                  <Parallax
+                    className="h-full w-full"
+                    offset={16}
+                    scaleFrom={1.2}
+                    scaleTo={1.16}
+                  >
+                    <Image
+                      src={asset(block.src)}
+                      alt={block.alt}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1260px) 100vw, 1200px"
+                      className="object-cover"
+                    />
+                  </Parallax>
+                )}
               </div>
               {block.caption ? (
                 <figcaption className="micro mt-3 flex items-start gap-3 border-l border-white pl-3 text-muted normal-case">

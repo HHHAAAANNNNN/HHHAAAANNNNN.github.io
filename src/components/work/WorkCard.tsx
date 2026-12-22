@@ -23,28 +23,29 @@ export default function WorkCard({
           alt={work.coverAlt}
           fill
           sizes={sizes}
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
         />
-        {index ? (
-          <span className="micro absolute top-4 left-4 border border-line bg-background px-2.5 py-1 text-white">
-            {index}
-          </span>
-        ) : null}
       </div>
 
-      <div className="mt-4 flex items-start justify-between gap-5 border-t border-line pt-3">
-        <div>
-          <h3 className="text-[clamp(19px,2vw,24px)] leading-[1.15] font-semibold text-white decoration-1 underline-offset-4 group-hover:underline">
-            {work.title}
+      <div className="mt-4 flex items-start justify-between gap-5 border-t border-line pt-3.5">
+        <div className="min-w-0">
+          <div className="micro mb-2 flex items-center gap-2.5">
+            {index ? <span className="text-white">{index}</span> : null}
+            {index ? <span aria-hidden="true">{"//"}</span> : null}
+            <span>{work.category}</span>
+          </div>
+          <h3 className="text-[clamp(19px,1.9vw,24px)] leading-[1.16] font-semibold text-balance text-white transition-colors duration-300 group-hover:text-white/80">
+            <span className="link-underline">{work.title}</span>
           </h3>
-          <p className="micro mt-2">{work.category}</p>
         </div>
-        <ArrowUpRight
-          width={22}
-          height={22}
-          aria-hidden="true"
-          className="mt-1 shrink-0 text-white transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1"
-        />
+        <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center border border-line text-white transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-black">
+          <ArrowUpRight
+            width={18}
+            height={18}
+            aria-hidden="true"
+            className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </span>
       </div>
     </Link>
   );

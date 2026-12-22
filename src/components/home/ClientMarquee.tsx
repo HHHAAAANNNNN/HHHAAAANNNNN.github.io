@@ -1,5 +1,6 @@
 import Marquee from "@/components/layout/Marquee";
-import { clients } from "@/content/approach";
+import ScrollShift from "@/components/ui/ScrollShift";
+import { clients } from "@/content/clients";
 import { clientsCopy } from "@/content/home";
 import type { Client } from "@/types";
 
@@ -18,13 +19,15 @@ export default function ClientMarquee() {
   return (
     <section
       aria-label={clientsCopy.ariaLabel}
-      className="relative border-y border-l border-line bg-background"
+      className="relative overflow-hidden border-y border-line bg-background"
     >
-      <Marquee
-        items={clients}
-        duration={26}
-        renderItem={(client) => <ClientTile client={client} />}
-      />
+      <ScrollShift xFrom={24} xTo={-24} className="-mx-12 w-[calc(100%+6rem)]">
+        <Marquee
+          items={clients}
+          duration={26}
+          renderItem={(client) => <ClientTile client={client} />}
+        />
+      </ScrollShift>
     </section>
   );
 }

@@ -47,7 +47,7 @@ export default function SectionHeader({
           {title}
         </h2>
         {description ? (
-          <p className="body-copy md:col-span-5">{description}</p>
+          <p className="body-copy text-balance md:col-span-5">{description}</p>
         ) : null}
       </div>
     </header>

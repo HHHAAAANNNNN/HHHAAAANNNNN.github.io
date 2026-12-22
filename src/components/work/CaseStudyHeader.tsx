@@ -1,10 +1,13 @@
 import Image from "next/image";
 import { ArrowUpRight } from "iconoir-react";
+import Parallax from "@/components/ui/Parallax";
 import { workIndex } from "@/content/works";
 import type { Work } from "@/types";
 import { asset } from "@/lib/asset";
 
 export default function CaseStudyHeader({ work }: { work: Work }) {
+  const isSvg = work.cover.toLowerCase().endsWith(".svg");
+
   return (
     <header className="pt-8 sm:pt-12">
       <div className="container-page">
@@ -39,15 +42,33 @@ export default function CaseStudyHeader({ work }: { work: Work }) {
       </div>
 
       <figure className="container-page mt-10 sm:mt-14">
-        <div className="relative aspect-[960/459] overflow-hidden border border-line bg-surface">
-          <Image
-            src={asset(work.cover)}
-            alt={work.coverAlt}
-            fill
-            priority
-            sizes="(max-width: 1260px) 100vw, 1200px"
-            className="object-cover"
-          />
+        <div className="relative aspect-[960/459] overflow-hidden border border-line bg-[#080808]">
+          {isSvg ? (
+            <Image
+              src={asset(work.cover)}
+              alt={work.coverAlt}
+              fill
+              priority
+              sizes="(max-width: 1260px) 100vw, 1200px"
+              className="object-contain"
+            />
+          ) : (
+            <Parallax
+              className="h-full w-full"
+              offset={16}
+              scaleFrom={1.18}
+              scaleTo={1.12}
+            >
+              <Image
+                src={asset(work.cover)}
+                alt={work.coverAlt}
+                fill
+                priority
+                sizes="(max-width: 1260px) 100vw, 1200px"
+                className="object-cover"
+              />
+            </Parallax>
+          )}
         </div>
         <figcaption className="micro mt-3 flex items-center justify-between gap-4">
           <span>{workIndex.coverCaption}</span>

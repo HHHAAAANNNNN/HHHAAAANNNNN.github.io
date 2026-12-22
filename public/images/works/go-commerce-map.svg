@@ -41,7 +41,7 @@
       <text x="782" y="238" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Admin</text>
       <text x="782" y="258" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff"></text>
     </g>
-  <path d="M200 228h128" stroke="#ffffff" stroke-opacity="0.28" marker-end="url(#arrow)"/><path d="M440 228h128" stroke="#ffffff" stroke-opacity="0.28" marker-end="url(#arrow)"/><path d="M680 228h128" stroke="#ffffff" stroke-opacity="0.28" marker-end="url(#arrow)"/>
+  <path d="M200 228h80" stroke="#ffffff" stroke-opacity="0.28" marker-end="url(#arrow)"/><path d="M440 228h80" stroke="#ffffff" stroke-opacity="0.28" marker-end="url(#arrow)"/><path d="M680 228h80" stroke="#ffffff" stroke-opacity="0.28" marker-end="url(#arrow)"/>
   <path d="M120 330v44h720v-44" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-dasharray="4 6"/>
   <text x="480" y="394" text-anchor="middle" class="cap">FEEDBACK LOOP / GO-COMMERCE STOREFRONT</text>
   <circle cx="852" cy="94" r="4" fill="#22C55E"/>

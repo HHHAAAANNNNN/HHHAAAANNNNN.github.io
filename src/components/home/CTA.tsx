@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "iconoir-react";
 import BrandIcon from "@/components/ui/BrandIcon";
+import Reveal from "@/components/ui/Reveal";
+import ScrollShift from "@/components/ui/ScrollShift";
 import { githubUrl, site, socials } from "@/content/site";
 import { ctaCopy } from "@/content/home";
 
@@ -20,12 +22,23 @@ export default function CTA() {
           <span>{ctaCopy.topRight}</span>
         </div>
 
-        <h2 className="mt-10 text-[clamp(50px,10.5vw,132px)] leading-[0.82] font-semibold tracking-[-0.04em] text-white uppercase">
+        <h2 className="mt-10 overflow-hidden text-[clamp(50px,10.5vw,132px)] leading-[0.84] font-semibold tracking-[-0.04em] text-white uppercase">
           {ctaCopy.titleLines.map((line, index) => (
-            <span key={line}>
-              {line}
-              {index < ctaCopy.titleLines.length - 1 ? <br /> : null}
-            </span>
+            <ScrollShift
+              key={line}
+              xFrom={index % 2 === 0 ? -24 : 24}
+              xTo={index % 2 === 0 ? 12 : -12}
+              offset={["start end", "end center"]}
+            >
+              <Reveal
+                variant="clip"
+                duration={0.95}
+                delay={index * 0.08}
+                distance={26}
+              >
+                <span className="block">{line}</span>
+              </Reveal>
+            </ScrollShift>
           ))}
         </h2>
 
@@ -45,25 +58,32 @@ export default function CTA() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-x-8 gap-y-3">
-            <p className="micro">
-              <span className="text-white">{ctaCopy.locationPrefix} </span>
-              {site.location}
-            </p>
-            <p className="micro">
-              <span className="text-white">{ctaCopy.rolePrefix} </span>
-              {site.role}
-            </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="micro text-white transition-colors hover:text-muted"
-            >
-              {site.email}
-            </a>
+        <div className="mt-12 grid gap-8 border-t border-line pt-7 lg:grid-cols-12 lg:items-end">
+          <div className="grid gap-5 sm:grid-cols-3 lg:col-span-7">
+            <div>
+              <p className="micro">{ctaCopy.locationPrefix.replace(/\s*\/\s*$/, "")}</p>
+              <p className="mt-1.5 text-[15px] leading-snug text-white">
+                {site.location}
+              </p>
+            </div>
+            <div>
+              <p className="micro">{ctaCopy.rolePrefix.replace(/\s*\/\s*$/, "")}</p>
+              <p className="mt-1.5 text-[15px] leading-snug text-white">
+                {site.role}
+              </p>
+            </div>
+            <div>
+              <p className="micro">Email</p>
+              <a
+                href={`mailto:${site.email}`}
+                className="link-underline mt-1.5 [overflow-wrap:anywhere] text-[15px] leading-snug text-white"
+              >
+                {site.email}
+              </a>
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5 lg:col-span-5 lg:justify-end">
             {ctaSocials.map((social) => (
               <a
                 key={social.label}

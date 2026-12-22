@@ -46,22 +46,24 @@ npm run format       # Prettier
 
 ## Content & assets
 
-All copy lives in typed modules under `src/content/`. Components read from these modules and do not hardcode strings.
+All dynamic lists and editable content live in typed JSON files under `src/content/data/`, re-exported with TypeScript types by thin modules under `src/content/`. Components read from these modules and do not hardcode strings.
 
-| File | Contains |
-|---|---|
-| `src/content/site.ts` | Name, role, location, contact details, resume URL, social links, footer/nav/404 copy, metadata |
-| `src/content/home.ts` | Homepage section headings, labels, CTA copy, marquee captions |
-| `src/content/approach.ts` | Three-phase approach content + client list |
-| `src/content/works.ts` | Six case studies: slug, meta, summary, cover, body blocks, tags + shared work page labels |
-| `src/content/experience.ts` | Six experience timeline entries |
-| `src/content/services.ts` | Six services, six tools with proficiency, about copy |
-| `src/content/story.ts` | Quote, gallery collage, image marquee items |
-| `src/content/contact.ts` | Contact page intro, form labels/states, mailto copy, info grid |
+| JSON file | Re-exported by | Contains |
+|---|---|---|
+| `src/content/data/site.json` | `src/content/site.ts` | Name, role, location, contact details, resume PDF & preview sheets, social links, GitHub URL |
+| `src/content/data/approach.json` | `src/content/approach.ts` | Three-phase approach content |
+| `src/content/data/clients.json` | `src/content/clients.ts` | Client marquee list |
+| `src/content/data/works.json` | `src/content/works.ts` | Six case studies: slug, meta, summary, cover, body blocks, tags |
+| `src/content/data/experience.json` | `src/content/experience.ts` | Six experience timeline entries |
+| `src/content/data/services.json` | `src/content/services.ts` | Six services and about copy |
+| `src/content/data/tools.json` | `src/content/tools.ts` | Six tools with proficiency |
+| `src/content/data/story.json` | `src/content/story.ts` | Quote, gallery collage, image marquee items |
+
+Static UI copy lives in `src/content/home.ts`, `src/content/contact.ts`, and `workIndex` inside `src/content/works.ts`.
 
 ### Adding or editing a case study
 
-1. Add/edit an entry in `src/content/works.ts`. Body blocks render in order (`prose` / `image`).
+1. Add/edit an entry in `src/content/data/works.json`. Body blocks render in order (`prose` / `image`).
 2. Put cover and body images in `public/images/works/` and reference them with absolute paths (e.g. `/images/works/my-project-cover.jpg`).
 3. The homepage grid, `/work` index, static params, metadata, and "More Works" navigation update automatically.
 
@@ -73,7 +75,7 @@ Case-study cover ratio is `960 / 459`. Current work covers and diagrams are plac
 - `public/images/editorial/` — about/quote/marquee photos; `note-*.svg` are typographic placeholder tiles.
 - `public/images/works/` — covers, process maps, outcomes, and project photos.
 - `public/fonts/` — Clash Display woff2 (weights 400/500/600/700), self-hosted through `next/font/local`.
-- `public/resume.pdf` — target of the `Download Resume` link; add your real resume file here (or change `site.resumeUrl` to a Google Drive link).
+- `public/resume.pdf` — downloadable resume file referenced by `resumeUrl` in `src/content/data/site.json`, paired with sheet preview images in `public/images/resume/page-*.png`.
 
 ### Contact form (no backend)
 

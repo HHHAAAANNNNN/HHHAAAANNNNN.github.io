@@ -97,7 +97,7 @@ export default function ApproachCarousel() {
             <button
               type="button"
               onClick={() => goTo(active - 1)}
-              className="link-arrow"
+              className="link-arrow link-arrow--back"
               aria-label={approachCopy.previousAria}
             >
               <ArrowLeft width={16} height={16} aria-hidden="true" />

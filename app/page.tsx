@@ -14,16 +14,18 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Approach />
-      <ClientMarquee />
-      <Portfolio />
-      <About />
-      <Services />
-      <QuoteGallery />
-      <Experience />
-      <ImageMarquee />
-      <Tools />
-      <CTA />
+      <div className="canvas-curtain relative z-10 border-t border-line">
+        <Approach />
+        <ClientMarquee />
+        <Portfolio />
+        <About />
+        <Services />
+        <QuoteGallery />
+        <Experience />
+        <ImageMarquee />
+        <Tools />
+        <CTA />
+      </div>
     </>
   );
 }

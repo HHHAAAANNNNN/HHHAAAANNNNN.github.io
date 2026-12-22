@@ -173,7 +173,7 @@ export default function ContactForm() {
           <p className="max-w-[54ch] text-[16px] leading-relaxed text-white">
             {contact.success}
           </p>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <a href={draftHref} className="btn-pill btn-pill--compact">
               {contact.mailto.openDraftAgain}
               <ArrowUpRight width={15} height={15} aria-hidden="true" />
@@ -185,13 +185,13 @@ export default function ContactForm() {
             >
               {contact.mailto.sendAnother}
             </button>
-            <a
-              href={`mailto:${site.email}`}
-              className="micro break-all text-white normal-case underline underline-offset-4"
-            >
-              {site.email}
-            </a>
           </div>
+          <a
+            href={`mailto:${site.email}`}
+            className="micro link-underline [overflow-wrap:anywhere] text-white normal-case"
+          >
+            {site.email}
+          </a>
         </div>
       ) : null}
 

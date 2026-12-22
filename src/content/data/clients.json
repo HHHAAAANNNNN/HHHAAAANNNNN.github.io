@@ -1,0 +1,7 @@
+[
+  { "name": "TELKOM", "sector": "Education" },
+  { "name": "PELINDO", "sector": "Logistics" },
+  { "name": "KOMINFO", "sector": "Government" },
+  { "name": "XLSMART", "sector": "Telecom" },
+  { "name": "LG SINARMAS", "sector": "Cloud & Enterprise" }
+]
