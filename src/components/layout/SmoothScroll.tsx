@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import { setLenis } from "@/lib/smoothScroll";
 
 /**
  * Inertial smooth scroll powered by Lenis for desktop wheel and anchor links.
@@ -33,8 +34,10 @@ export default function SmoothScroll() {
     });
 
     lenisRef.current = lenis;
+    setLenis(lenis);
 
     return () => {
+      setLenis(null);
       lenisRef.current = null;
       lenis.destroy();
     };

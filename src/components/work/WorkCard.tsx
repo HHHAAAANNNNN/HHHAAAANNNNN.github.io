@@ -16,7 +16,11 @@ export default function WorkCard({
   sizes = "(max-width: 810px) 100vw, 50vw",
 }: WorkCardProps) {
   return (
-    <Link href={`/work/${work.slug}`} className="group block">
+    <Link
+      href={`/work/${work.slug}`}
+      data-cursor="VIEW"
+      className="group block"
+    >
       <div className="relative aspect-[960/459] overflow-hidden border border-line bg-surface">
         <Image
           src={asset(work.cover)}

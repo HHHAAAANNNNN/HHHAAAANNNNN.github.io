@@ -29,23 +29,16 @@ const meta = [
 export default function Hero() {
   return (
     <HeroMotion
-      microBar={
-        <div className="micro flex items-center justify-between gap-4 border-b border-line pb-4">
-          <span>{hero.microLeft}</span>
-          <span className="hidden sm:inline">{hero.microCenter}</span>
-          <span>{hero.microRight}</span>
-        </div>
-      }
       wordmark={
-        <div className="pt-9 pb-2 sm:pt-14">
+        <div className="pt-2 pb-3 sm:pt-4 sm:pb-4">
           <h1 aria-label={site.shortName} className="text-white">
-            <Wordmark />
+            <Wordmark className="mx-auto max-h-[clamp(110px,31svh,290px)] w-full" />
           </h1>
         </div>
       }
       taglineRow={
-        <div className="grid gap-8 border-t border-line pt-7 sm:pt-9 lg:grid-cols-12 lg:items-end">
-          <p className="text-[clamp(26px,3.6vw,46px)] leading-[1.05] font-semibold tracking-[-0.025em] text-white lg:col-span-7">
+        <div className="grid gap-5 border-t border-line pt-5 sm:pt-6 lg:grid-cols-12 lg:items-end">
+          <p className="text-[clamp(22px,2.9vw,42px)] leading-[1.05] font-semibold tracking-[-0.025em] text-white lg:col-span-7">
             {site.tagline}
           </p>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
@@ -60,14 +53,14 @@ export default function Hero() {
         </div>
       }
       metaGrid={
-        <div className="mt-10 grid border-y border-line sm:grid-cols-3">
+        <div className="mt-5 grid border-y border-line sm:mt-7 sm:grid-cols-3">
           {meta.map((item, index) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.label}
                 className={[
-                  "flex items-start gap-4 py-6",
+                  "flex items-start gap-3.5 py-4 sm:py-5",
                   index > 0 ? "border-t border-line sm:border-t-0" : "",
                   index === 0
                     ? "sm:pr-6"
@@ -76,16 +69,16 @@ export default function Hero() {
                 ].join(" ")}
               >
                 <Icon
-                  width={24}
-                  height={24}
+                  width={22}
+                  height={22}
                   aria-hidden="true"
                   className={`mt-0.5 shrink-0 ${item.iconClass}`}
                 />
                 <div>
-                  <p className="text-[14px] font-semibold tracking-[0.04em] text-white uppercase">
+                  <p className="text-[13px] font-semibold tracking-[0.04em] text-white uppercase">
                     {item.label}
                   </p>
-                  <p className="mt-1 text-[15px] leading-snug text-muted">
+                  <p className="mt-1 text-[14px] leading-snug text-muted">
                     {item.value}
                   </p>
                 </div>
@@ -95,9 +88,10 @@ export default function Hero() {
         </div>
       }
       scrollHint={
-        <div className="micro flex items-center justify-between gap-4 py-5">
-          <span>{hero.scrollLeft}</span>
-          <span>{hero.scrollRight}</span>
+        <div className="micro flex items-center justify-between gap-4 py-3.5 sm:py-4">
+          <span>{hero.microLeft}</span>
+          <span className="hidden sm:inline">{hero.microCenter}</span>
+          <span>{hero.scrollLeft} ↓</span>
         </div>
       }
     />

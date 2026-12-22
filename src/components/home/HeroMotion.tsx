@@ -12,7 +12,6 @@ import {
 const LUXURY_EASE = [0.16, 1, 0.3, 1] as const;
 
 type HeroMotionProps = {
-  microBar: ReactNode;
   wordmark: ReactNode;
   taglineRow: ReactNode;
   metaGrid: ReactNode;
@@ -24,7 +23,6 @@ type HeroMotionProps = {
  * glides smoothly upward over it like a curtain.
  */
 export default function HeroMotion({
-  microBar,
   wordmark,
   taglineRow,
   metaGrid,
@@ -39,75 +37,70 @@ export default function HeroMotion({
     mass: 0.3,
   });
 
-  const stageScale = useTransform(smoothY, [0, 760], [1, 0.92]);
-  const stageY = useTransform(smoothY, [0, 760], [0, -28]);
-  const stageOpacity = useTransform(smoothY, [0, 680], [1, 0.08]);
-  const wordmarkY = useTransform(smoothY, [0, 760], [0, 34]);
-  const taglineY = useTransform(smoothY, [0, 760], [0, 14]);
+  const stageScale = useTransform(smoothY, [0, 720], [1, 0.94]);
+  const stageY = useTransform(smoothY, [0, 720], [0, -24]);
+  const stageOpacity = useTransform(smoothY, [0, 620], [1, 0.08]);
+  const wordmarkY = useTransform(smoothY, [0, 720], [0, -18]);
+  const taglineY = useTransform(smoothY, [0, 720], [0, -8]);
 
   if (shouldReduceMotion) {
     return (
-      <section className="relative overflow-x-clip pt-6 sm:pt-10">
-        <div className="container-page">
-          {microBar}
+      <section className="relative flex min-h-[calc(100svh-72px)] flex-col justify-between overflow-x-clip py-3 sm:py-5">
+        <div className="container-page flex flex-1 flex-col justify-between">
           {wordmark}
-          {taglineRow}
-          {metaGrid}
-          {scrollHint}
+          <div>
+            {taglineRow}
+            {metaGrid}
+            {scrollHint}
+          </div>
         </div>
       </section>
     );
   }
 
   return (
-    <section className="sticky top-[72px] z-0 overflow-x-clip pt-6 sm:pt-10">
+    <section className="sticky top-[72px] z-0 flex min-h-[calc(100svh-72px)] flex-col justify-between overflow-x-clip py-3 sm:py-5">
       <motion.div
         style={{ scale: stageScale, y: stageY, opacity: stageOpacity }}
-        className="container-page origin-top will-change-transform"
+        className="container-page flex flex-1 origin-top flex-col justify-between will-change-transform"
       >
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: LUXURY_EASE }}
-        >
-          {microBar}
-        </motion.div>
-
-        <motion.div style={{ y: wordmarkY }} className="will-change-transform">
+        <motion.div style={{ y: wordmarkY }} className="my-auto will-change-transform">
           <motion.div
-            initial={{ opacity: 0, y: 48, clipPath: "inset(0 0 100% 0)" }}
-            animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
-            transition={{ duration: 1.05, delay: 0.06, ease: LUXURY_EASE }}
+            initial={{ opacity: 0, y: 40, clipPath: "inset(-4% -4% 104% -4%)" }}
+            animate={{ opacity: 1, y: 0, clipPath: "inset(-4% -4% -4% -4%)" }}
+            transition={{ duration: 1.0, delay: 0.06, ease: LUXURY_EASE }}
           >
             {wordmark}
           </motion.div>
         </motion.div>
 
-        <motion.div style={{ y: taglineY }} className="will-change-transform">
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.22, ease: LUXURY_EASE }}
-          >
-            {taglineRow}
+        <div>
+          <motion.div style={{ y: taglineY }} className="will-change-transform">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.2, ease: LUXURY_EASE }}
+            >
+              {taglineRow}
+            </motion.div>
           </motion.div>
-        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.34, ease: LUXURY_EASE }}
-        >
-          {metaGrid}
-        </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.3, ease: LUXURY_EASE }}
+          >
+            {metaGrid}
+          </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, delay: 0.46, ease: LUXURY_EASE }}
-        >
-          {scrollHint}
-        </motion.div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.9, delay: 0.4, ease: LUXURY_EASE }}
+          >
+            {scrollHint}
+          </motion.div>
+        </div>
       </motion.div>
     </section>
   );

@@ -396,6 +396,14 @@ img {
   }
 }
 
+.leaflet-corner-peel {
+  transition: transform 0.32s var(--ease-out);
+}
+
+.group\/leaflet:hover .leaflet-corner-peel {
+  transform: scale(1.28);
+}
+
 @media (max-width: 810px) {
   body {
     font-size: 16px;
@@ -403,6 +411,23 @@ img {
 
   .marquee__track {
     animation-duration: calc(var(--marquee-duration, 28s) * 1.35);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor [role="tab"],
+  html.has-custom-cursor label {
+    cursor: none;
+  }
+
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea {
+    cursor: text;
   }
 }
 

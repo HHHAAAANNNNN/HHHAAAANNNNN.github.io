@@ -59,6 +59,8 @@ export const aboutCopy = {
   resumePrevLabel: "Previous sheet",
   resumeNextLabel: "Next sheet",
   resumeHint: "Use ← → keys or click Next / Prev to flip sheets",
+  resumeScrollCloseHint:
+    "Scroll up or down to close preview · Drag, click edge, or ← → to flip sheets",
   resumeRequestLabel: "Request Resume",
 } as const;
 
