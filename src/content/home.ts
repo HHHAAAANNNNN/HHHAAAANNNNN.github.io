@@ -38,7 +38,7 @@ export const portfolioCopy = {
   tagline: "Latest Portfolio",
   titleLines: ["Latest", "portfolio."],
   description:
-    "Six selected builds across mobile, web, and systems design — each one shaped from a real operational constraint and carried through to a working release.",
+    "Selected builds across mobile, web, and systems design — each one shaped from a real operational constraint and carried through to a working release.",
 } as const;
 
 export const aboutCopy = {
@@ -62,6 +62,7 @@ export const aboutCopy = {
   resumeScrollCloseHint:
     "Scroll up or down to close preview · Drag, click edge, or ← → to flip sheets",
   resumeRequestLabel: "Request Resume",
+  portraitPlaceholder: "Portrait coming soon",
 } as const;
 
 export const servicesCopy = {
@@ -70,7 +71,7 @@ export const servicesCopy = {
   tagline: "Fast Delivery",
   titleLines: ["Core", "Capabilities."],
   description:
-    "Six ways I help turn a rough requirement into a clear, dependable product — from the first interface sketch to the pipeline that carries it to production.",
+    "I help turn a rough requirement into a clear, dependable product — from the first interface sketch to the pipeline that carries it to production.",
 } as const;
 
 export const quoteCopy = {

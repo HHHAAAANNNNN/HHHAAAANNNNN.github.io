@@ -53,6 +53,7 @@ export type Work = {
   coverVideo?: CoverVideo;
   cover: string;
   coverAlt: string;
+  gallery: string[];
   body: CaseBlock[];
   tags: string[];
   featured: boolean;
@@ -74,6 +75,16 @@ export type Service = {
   index: string;
   title: string;
   description: string;
+};
+
+export type About = {
+  kicker: string;
+  title: string[];
+  statement: string;
+  paragraphs: string[];
+  facts: { label: string; value: string }[];
+  image: string;
+  imageAlt: string;
 };
 
 export type Tool = {

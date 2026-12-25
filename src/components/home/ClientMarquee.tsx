@@ -16,6 +16,8 @@ function ClientTile({ client }: { client: Client }) {
 }
 
 export default function ClientMarquee() {
+  if (!clients.length) return null;
+
   return (
     <section
       aria-label={clientsCopy.ariaLabel}

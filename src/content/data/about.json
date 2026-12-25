@@ -1,0 +1,32 @@
+{
+  "kicker": "More About / MY SELF©",
+  "title": [
+    "Since",
+    "2004."
+  ],
+  "statement": "I turn messy problems into calm, reliable software — and I care as much about the deployment as the design.",
+  "paragraphs": [
+    "I am Farhan Nugraha, a software engineering graduate from Telkom University Surabaya. My work sits between product engineering and cloud operations: building the interface, shaping the API, and staying close enough to production to know how it behaves when real traffic arrives.",
+    "I have built meeting-room systems for local government, workload analysis tooling for a port operator, a full-stack commerce platform, and an offline AI assistant for low-vision students. Across all of them, the most useful question has stayed the same: what is the smallest reliable system that makes someone's day easier?"
+  ],
+  "facts": [
+    {
+      "label": "Based in",
+      "value": "Jakarta, Indonesia"
+    },
+    {
+      "label": "Focus",
+      "value": "Software Engineering & DevOps"
+    },
+    {
+      "label": "Education",
+      "value": "Telkom University Surabaya"
+    },
+    {
+      "label": "Currently",
+      "value": "Software Engineer at LG Sinar Mas"
+    }
+  ],
+  "image": "/images/brand/portrait.jpg",
+  "imageAlt": "Farhan Nugraha"
+}

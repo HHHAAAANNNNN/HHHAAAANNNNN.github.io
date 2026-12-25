@@ -8,7 +8,8 @@ import CoverVideo from "./CoverVideo";
 import { works } from "@/content/works";
 
 export default function CaseStudyHeader({ work }: { work: Work }) {
-  const isSvg = work.cover.toLowerCase().endsWith(".svg");
+  const hasCover = Boolean(work.cover);
+  const isSvg = hasCover && work.cover.toLowerCase().endsWith(".svg");
 
   return (
     <header className="relative pt-8 sm:pt-12">
@@ -88,6 +89,12 @@ export default function CaseStudyHeader({ work }: { work: Work }) {
               category={work.category}
               ariaLabel={work.coverAlt}
             />
+          ) : !hasCover ? (
+            <div className="flex h-full w-full items-center justify-center px-6 text-center">
+              <span className="micro text-muted normal-case">
+                {workIndex.coverPlaceholder}
+              </span>
+            </div>
           ) : isSvg ? (
             <Image
               src={asset(work.cover)}

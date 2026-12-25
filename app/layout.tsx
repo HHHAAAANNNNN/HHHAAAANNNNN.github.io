@@ -35,7 +35,19 @@ const clashDisplay = localFont({
   fallback: ["Inter", "Arial", "sans-serif"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || site.siteUrl;
+const defaultSiteUrl = "https://hhhaaaannnnn.github.io";
+
+function resolveSiteUrl(value: string): string {
+  try {
+    return new URL(value).toString().replace(/\/$/, "");
+  } catch {
+    return defaultSiteUrl;
+  }
+}
+
+const siteUrl = resolveSiteUrl(
+  process.env.NEXT_PUBLIC_SITE_URL || site.siteUrl || defaultSiteUrl,
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

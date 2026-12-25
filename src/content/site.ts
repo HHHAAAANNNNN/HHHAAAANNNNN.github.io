@@ -3,18 +3,19 @@ import type { SocialLink } from "../types";
 
 export const site = {
   ...siteData,
-  resumePages: siteData.resumePages as readonly string[],
-  description:
-    "Porto is the personal portfolio of Farhan Nugraha — a software engineer and DevOps practitioner building reliable systems, useful interfaces, and calm deployments.",
-  metaTitle: "Farhan Nugraha — Software Engineer & DevOps",
+  resumePages: Array.isArray(siteData.resumePages)
+    ? (siteData.resumePages as readonly string[])
+    : [],
+  description: `${siteData.productName} is the personal portfolio of ${siteData.name} — a software engineer and DevOps practitioner building reliable systems, useful interfaces, and calm deployments.`,
+  metaTitle: `${siteData.name} — Software Engineer & DevOps`,
   keywords: [
-    "Farhan Nugraha",
-    "Porto",
+    siteData.name,
+    siteData.productName,
     "software engineer",
     "DevOps",
     "portfolio",
     "Telkom University",
-  ],
+  ].filter(Boolean),
   copyright: "©2027 Farhan portofolio",
   skipLink: "Skip to content",
   clock: {
@@ -23,14 +24,14 @@ export const site = {
   },
   nav: {
     ariaLabel: "Primary navigation",
-    homeAria: "Farhan Nugraha — home",
+    homeAria: `${siteData.name} — home`,
     cta: "Contact Now",
     contactHref: "/contact",
   },
   footer: {
     note: "Software Engineer / DevOps",
     backToTop: "Back To Top",
-    wordmarkLabel: "FARHAN",
+    wordmarkLabel: String(siteData.shortName || siteData.name).toUpperCase(),
   },
   notFound: {
     eyebrow: "Error 404",
@@ -49,6 +50,8 @@ export const navLinks = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-export const socials: SocialLink[] = siteData.socials as SocialLink[];
+export const socials: SocialLink[] = Array.isArray(siteData.socials)
+  ? (siteData.socials as SocialLink[])
+  : [];
 
 export const githubUrl = siteData.githubUrl;

@@ -4,7 +4,7 @@ import { ArrowUpRight } from "iconoir-react";
 import type { Work } from "@/types";
 import { asset } from "@/lib/asset";
 import CoverVideo from "./CoverVideo";
-import { works } from "@/content/works";
+import { works, workIndex } from "@/content/works";
 
 type WorkCardProps = {
   work: Work;
@@ -33,7 +33,7 @@ export default function WorkCard({
             ariaLabel={work.coverAlt}
             className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
-        ) : (
+        ) : work.cover ? (
           <Image
             src={asset(work.cover)}
             alt={work.coverAlt}
@@ -41,6 +41,12 @@ export default function WorkCard({
             sizes={sizes}
             className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center px-6 text-center">
+            <span className="micro text-muted normal-case">
+              {workIndex.coverPlaceholder}
+            </span>
+          </div>
         )}
       </div>
 

@@ -6,6 +6,8 @@ import { works } from "@/content/works";
 import { portfolioCopy } from "@/content/home";
 
 export default function Portfolio() {
+  if (!works.length) return null;
+
   return (
     <section id="work" className="section scroll-mt-20">
       <div className="container-page">

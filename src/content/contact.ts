@@ -1,6 +1,14 @@
 import type { ContactInfoItem } from "../types";
 import { site } from "./site";
 
+const locationLines = site.location
+  .split(",")
+  .map((part) => part.trim())
+  .filter(Boolean);
+const localTimeValue = [site.location, "(WIB / GMT+7)"]
+  .filter(Boolean)
+  .join(" ");
+
 export const contact = {
   metaTitle: "Contact",
   metaDescription:
@@ -41,7 +49,7 @@ export const contact = {
     },
     {
       label: "Current Location",
-      lines: ["Jakarta", "Indonesia"],
+      lines: locationLines.length ? locationLines : [site.location].filter(Boolean),
     },
     {
       label: "WhatsApp",
@@ -50,15 +58,15 @@ export const contact = {
     },
     {
       label: "Email",
-      lines: ["farhannugrahasp@gmail.com"],
-      href: "mailto:farhannugrahasp@gmail.com",
+      lines: [site.email],
+      href: site.email ? `mailto:${site.email}` : undefined,
     },
   ] satisfies ContactInfoItem[],
   sideMeta: {
-    availability: "Available Nationwide in Indonesia",
+    availability: site.availability,
     responseTime: "Usually replies within 2–3 days",
     locationLabel: "Local time",
-    locationValue: "Jakarta, Indonesia (WIB / GMT+7)",
+    locationValue: localTimeValue,
   },
   socialsTitle: "Elsewhere",
   socialsNote: "The fastest way to reach me is the form. For quicker hellos, use one of these.",

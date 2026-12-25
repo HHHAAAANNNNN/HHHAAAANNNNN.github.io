@@ -96,15 +96,17 @@ export default function CTA() {
                 {social.label}
               </a>
             ))}
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-pill btn-pill--compact"
-            >
-              <BrandIcon name="github" className="h-4 w-4" />
-              {ctaCopy.githubLabel}
-            </a>
+            {githubUrl ? (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-pill btn-pill--compact"
+              >
+                <BrandIcon name="github" className="h-4 w-4" />
+                {ctaCopy.githubLabel}
+              </a>
+            ) : null}
           </div>
         </div>
       </div>

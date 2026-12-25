@@ -9,7 +9,7 @@ import Parallax from "@/components/ui/Parallax";
 import Reveal from "@/components/ui/Reveal";
 import ScrollShift from "@/components/ui/ScrollShift";
 import ResumeLeaflet from "./ResumeLeaflet";
-import { about } from "@/content/services";
+import { about } from "@/content/about";
 import { aboutCopy } from "@/content/home";
 import { site } from "@/content/site";
 import { asset } from "@/lib/asset";
@@ -42,6 +42,7 @@ export default function AboutStage() {
   const pages = site.resumePages;
   const total = pages.length;
   const hasResume = Boolean(site.resumeUrl);
+  const hasPreview = hasResume && total > 0;
   const resumeHref = asset(site.resumeUrl);
 
   const clearArmTimer = useCallback(() => {
@@ -196,7 +197,7 @@ export default function AboutStage() {
         )}
       >
         <AnimatePresence mode="wait" initial={false}>
-          {previewOpen && hasResume ? (
+          {previewOpen && hasPreview ? (
             <motion.div
               key="cv-preview"
               initial={
@@ -239,20 +240,28 @@ export default function AboutStage() {
               <Reveal variant="scale" duration={1.0}>
                 <figure>
                   <div className="relative aspect-[4/5] overflow-hidden border border-line bg-surface">
-                    <Parallax
-                      className="h-full w-full"
-                      offset={22}
-                      scaleFrom={1.16}
-                      scaleTo={1.12}
-                    >
-                      <Image
-                        src={asset(about.image)}
-                        alt={about.imageAlt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 42vw"
-                        className="object-cover object-top grayscale transition-[filter,transform] duration-700 ease-out hover:scale-[1.02] hover:grayscale-0"
-                      />
-                    </Parallax>
+                    {about.image ? (
+                      <Parallax
+                        className="h-full w-full"
+                        offset={22}
+                        scaleFrom={1.16}
+                        scaleTo={1.12}
+                      >
+                        <Image
+                          src={asset(about.image)}
+                          alt={about.imageAlt || site.name}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 42vw"
+                          className="object-cover object-top grayscale transition-[filter,transform] duration-700 ease-out hover:scale-[1.02] hover:grayscale-0"
+                        />
+                      </Parallax>
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center px-6 text-center">
+                        <span className="micro text-muted normal-case">
+                          {aboutCopy.portraitPlaceholder}
+                        </span>
+                      </div>
+                    )}
                   </div>
                   <figcaption className="micro flex items-center justify-between gap-4 border-x border-b border-line px-4 py-3">
                     <span>{aboutCopy.figureCaptionLeft}</span>
@@ -335,7 +344,7 @@ export default function AboutStage() {
               previewOpen ? "mt-6" : "mt-10",
             )}
           >
-            {previewOpen ? (
+            {previewOpen && hasPreview ? (
               <button
                 type="button"
                 onClick={closePreview}
@@ -345,7 +354,7 @@ export default function AboutStage() {
                 {aboutCopy.resumeCloseLabel}
                 <Xmark width={15} height={15} aria-hidden="true" />
               </button>
-            ) : (
+            ) : hasPreview ? (
               <button
                 type="button"
                 onClick={openPreview}
@@ -355,7 +364,7 @@ export default function AboutStage() {
                 {aboutCopy.resumePreviewLabel}
                 <Eye width={16} height={16} aria-hidden="true" />
               </button>
-            )}
+            ) : null}
 
             <a
               href={resumeHref}

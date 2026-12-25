@@ -54,6 +54,8 @@ export default function CaseBody({ blocks }: CaseBodyProps) {
           );
         }
 
+        if (!block.src) return null;
+
         const isSvg = block.src.toLowerCase().endsWith(".svg");
 
         return (

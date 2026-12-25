@@ -41,12 +41,16 @@ export default function Experience() {
               <Reveal key={item.id} delay={index * 0.04}>
                 <li className="group grid gap-4 border-b border-line py-8 md:grid-cols-12 md:gap-6">
                   <div className="md:col-span-4">
-                    <p className="micro leading-relaxed text-white tabular-nums">
-                      {item.start} — {item.end}
-                    </p>
-                    <p className="micro mt-1 normal-case tabular-nums">
-                      {item.period}
-                    </p>
+                    {item.start || item.end ? (
+                      <p className="micro leading-relaxed text-white tabular-nums">
+                        {[item.start, item.end].filter(Boolean).join(" - ")}
+                      </p>
+                    ) : null}
+                    {item.period ? (
+                      <p className="micro mt-1 normal-case tabular-nums">
+                        {item.period}
+                      </p>
+                    ) : null}
                     {item.current ? (
                       <p className="micro mt-3 inline-flex items-center gap-2 border border-line px-2.5 py-1 text-white">
                         <span
