@@ -91,7 +91,7 @@ assets/uploads/.gitkeep
 src/content/data/*.json  # Content files pointed to by data/schema.json
 ```
 
-- **Workspace settings**: owner `HHHAAAANNNNN`, repo `hann-personal-porto`, branch `main`, live URL `https://hhhaaaannnnn.github.io/hann-personal-porto/` (or the root URL if deployed on a user site). Use a Fine-Grained PAT with **Contents** and **Actions** Read & Write scoped to this repository.
+- **Workspace settings**: owner `HHHAAAANNNNN`, repo `HHHAAAANNNNN.github.io`, branch `main`, live URL `https://hhhaaaannnnn.github.io/`. Use a Fine-Grained PAT with **Contents** and **Actions** Read & Write scoped to this repository. (If the site is ever moved to a project repository, use that repo name and `https://<user>.github.io/<repo>/`.)
 - **Schema discovery**: portoupdater reads `data/schema.json` from the repo root. Each collection points at the existing JSON file in `src/content/data/`, so there are no duplicate content files.
 - **Preserved fields**: keys not listed in the schema (for example `body`, `coverVideo`, `links`, `socials`, `resumePages`, `about.paragraphs`, `about.facts`) are not deleted by the panel when saving.
 - **Uploads**: schema media fields use Next.js folders: `resumeUrl` → `public/`, `about.image` → `public/images/brand/`, works `cover`/`gallery` → `public/images/works/`. The site strips the leading `public/` at render time.
