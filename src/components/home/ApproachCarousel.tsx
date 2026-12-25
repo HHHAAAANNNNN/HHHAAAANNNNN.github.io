@@ -13,9 +13,12 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export default function ApproachCarousel() {
   const [active, setActive] = useState(0);
   const shouldReduceMotion = useReducedMotion();
-  const phase = phases[active];
+  const phase = phases[active] ?? phases[0];
+
+  if (!phase) return null;
 
   const goTo = (index: number) => {
+    if (!phases.length) return;
     setActive((index + phases.length) % phases.length);
   };
 

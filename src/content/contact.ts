@@ -1,5 +1,5 @@
 import type { ContactInfoItem } from "../types";
-import { site } from "./site";
+import { site, socials } from "./site";
 
 const locationLines = site.location
   .split(",")
@@ -8,6 +8,28 @@ const locationLines = site.location
 const localTimeValue = [site.location, "(WIB / GMT+7)"]
   .filter(Boolean)
   .join(" ");
+
+const info: ContactInfoItem[] = [];
+if (socials.length) {
+  info.push({ label: "Follow Me", type: "socials" });
+}
+if (locationLines.length) {
+  info.push({ label: "Current Location", lines: locationLines });
+}
+if (site.whatsappUrl) {
+  info.push({
+    label: "WhatsApp",
+    lines: ["Contact Me on Whatsapp"],
+    href: site.whatsappUrl,
+  });
+}
+if (site.email) {
+  info.push({
+    label: "Email",
+    lines: [site.email],
+    href: `mailto:${site.email}`,
+  });
+}
 
 export const contact = {
   metaTitle: "Contact",
@@ -25,7 +47,7 @@ export const contact = {
     message: "Message",
     namePlaceholder: "Your name",
     emailPlaceholder: "you@example.com",
-    messagePlaceholder: "A few lines about what you have in mind…",
+    messagePlaceholder: "A few lines about what you have in mind.",
     submit: "Submit Now",
     sent: "Ready to send",
     requiredMark: "*",
@@ -42,32 +64,14 @@ export const contact = {
     "A new tab has opened with your message ready to send — just hit send. If nothing opened, allow pop-ups, use the button below, or email me directly.",
   error:
     "Your browser could not open an email draft. Please email me directly using the address below, or try again.",
-  info: [
-    {
-      label: "Follow Me",
-      type: "socials",
-    },
-    {
-      label: "Current Location",
-      lines: locationLines.length ? locationLines : [site.location].filter(Boolean),
-    },
-    {
-      label: "WhatsApp",
-      lines: ["Contact Me on Whatsapp"],
-      href: site.whatsappUrl,
-    },
-    {
-      label: "Email",
-      lines: [site.email],
-      href: site.email ? `mailto:${site.email}` : undefined,
-    },
-  ] satisfies ContactInfoItem[],
+  info,
   sideMeta: {
     availability: site.availability,
-    responseTime: "Usually replies within 2–3 days",
+    responseTime: "Usually replies within 2-3 days",
     locationLabel: "Local time",
-    locationValue: localTimeValue,
+    locationValue: localTimeValue || "WIB / GMT+7",
   },
   socialsTitle: "Elsewhere",
-  socialsNote: "The fastest way to reach me is the form. For quicker hellos, use one of these.",
+  socialsNote:
+    "The fastest way to reach me is the form. For quicker hellos, use one of these.",
 } as const;

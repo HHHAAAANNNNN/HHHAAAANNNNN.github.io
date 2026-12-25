@@ -1,30 +1,20 @@
 import aboutData from "./data/about.json";
 import type { About } from "../types";
+import { asRecord, records, text, textList } from "./normalize";
 
-type RawFact = { label?: unknown; value?: unknown };
-
-const rawFacts: unknown[] = Array.isArray(aboutData.facts)
-  ? aboutData.facts
-  : [];
-const rawParagraphs: unknown[] = Array.isArray(aboutData.paragraphs)
-  ? aboutData.paragraphs
-  : [];
-const rawTitle: unknown[] = Array.isArray(aboutData.title)
-  ? aboutData.title
-  : [];
+const raw = asRecord(aboutData);
 
 export const about: About = {
-  kicker: typeof aboutData.kicker === "string" ? aboutData.kicker : "",
-  title: rawTitle.map((line) => String(line)),
-  statement:
-    typeof aboutData.statement === "string" ? aboutData.statement : "",
-  paragraphs: rawParagraphs.map((paragraph) => String(paragraph)),
-  facts: rawFacts
-    .filter((fact): fact is RawFact => Boolean(fact && typeof fact === "object"))
+  kicker: text(raw.kicker),
+  title: textList(raw.title),
+  statement: text(raw.statement),
+  paragraphs: textList(raw.paragraphs),
+  facts: records(raw.facts)
     .map((fact) => ({
-      label: typeof fact.label === "string" ? fact.label : "",
-      value: typeof fact.value === "string" ? fact.value : "",
-    })),
-  image: typeof aboutData.image === "string" ? aboutData.image.trim() : "",
-  imageAlt: typeof aboutData.imageAlt === "string" ? aboutData.imageAlt : "",
+      label: text(fact.label),
+      value: text(fact.value),
+    }))
+    .filter((fact) => fact.label !== "" || fact.value !== ""),
+  image: text(raw.image),
+  imageAlt: text(raw.imageAlt),
 };

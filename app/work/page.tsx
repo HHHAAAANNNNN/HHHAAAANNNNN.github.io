@@ -29,16 +29,20 @@ export default function WorkIndexPage() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-x-4 gap-y-12 md:grid-cols-2">
-          {works.map((work, index) => (
-            <Reveal key={work.slug} delay={(index % 2) * 0.06}>
-              <WorkCard
-                work={work}
-                index={String(index + 1).padStart(2, "0")}
-              />
-            </Reveal>
-          ))}
-        </div>
+        {works.length ? (
+          <div className="mt-12 grid gap-x-4 gap-y-12 md:grid-cols-2">
+            {works.map((work, index) => (
+              <Reveal key={work.slug} delay={(index % 2) * 0.06}>
+                <WorkCard
+                  work={work}
+                  index={String(index + 1).padStart(2, "0")}
+                />
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          <p className="body-copy mt-12">{workIndex.emptyLabel}</p>
+        )}
       </div>
     </section>
   );

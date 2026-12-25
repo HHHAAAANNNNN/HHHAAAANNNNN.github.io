@@ -6,6 +6,8 @@ import { imageMarqueeCopy } from "@/content/home";
 import { asset } from "@/lib/asset";
 
 export default function ImageMarquee() {
+  if (!imageMarquee.length) return null;
+
   return (
     <section
       aria-label={imageMarqueeCopy.ariaLabel}
@@ -28,7 +30,7 @@ export default function ImageMarquee() {
               </div>
               <figcaption className="micro flex items-center justify-between gap-2 border-t border-line px-3 py-2.5">
                 <span>{imageMarqueeCopy.caption}</span>
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true">?</span>
               </figcaption>
             </figure>
           )}

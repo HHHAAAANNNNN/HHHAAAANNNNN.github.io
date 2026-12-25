@@ -35,7 +35,9 @@ export default function CaseStudyHeader({ work }: { work: Work }) {
       <div className="container-page relative">
         <div className="micro flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
           <span>
-            {workIndex.datePrefix} {work.date}
+            {work.date
+              ? `${workIndex.datePrefix} ${work.date}`
+              : workIndex.label}
           </span>
           <span>{work.category}</span>
         </div>
@@ -47,7 +49,7 @@ export default function CaseStudyHeader({ work }: { work: Work }) {
             </h1>
           </div>
           <div className="flex flex-col items-start gap-5 lg:col-span-4">
-            <p className="body-copy">{work.summary}</p>
+            {work.summary ? <p className="body-copy">{work.summary}</p> : null}
             {work.livePreview || work.links?.length ? (
               <div className="flex flex-wrap gap-3">
                 {work.livePreview ? (
@@ -124,7 +126,7 @@ export default function CaseStudyHeader({ work }: { work: Work }) {
         </div>
         <figcaption className="micro mt-3 flex items-center justify-between gap-4">
           <span>{workIndex.coverCaption}</span>
-          <span>{work.year}</span>
+          {work.year ? <span>{work.year}</span> : null}
         </figcaption>
       </figure>
     </header>

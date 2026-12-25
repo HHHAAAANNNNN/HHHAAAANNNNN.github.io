@@ -72,15 +72,17 @@ export default function CTA() {
                 {site.role}
               </p>
             </div>
-            <div>
-              <p className="micro">Email</p>
-              <a
-                href={`mailto:${site.email}`}
-                className="link-underline mt-1.5 [overflow-wrap:anywhere] text-[15px] leading-snug text-white"
-              >
-                {site.email}
-              </a>
-            </div>
+            {site.email ? (
+              <div>
+                <p className="micro">Email</p>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="link-underline mt-1.5 [overflow-wrap:anywhere] text-[15px] leading-snug text-white"
+                >
+                  {site.email}
+                </a>
+              </div>
+            ) : null}
           </div>
 
           <div className="flex flex-wrap gap-2.5 lg:col-span-5 lg:justify-end">

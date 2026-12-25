@@ -1,12 +1,10 @@
 import clientsData from "./data/clients.json";
 import type { Client } from "../types";
+import { records, text } from "./normalize";
 
-const rawClients: unknown[] = Array.isArray(clientsData) ? clientsData : [];
-
-export const clients: Client[] = rawClients
-  .filter((item): item is Partial<Client> => Boolean(item && typeof item === "object"))
-  .map((item) => ({
-    name: typeof item.name === "string" ? item.name.trim() : "",
-    sector: typeof item.sector === "string" ? item.sector.trim() : "",
+export const clients: Client[] = records(clientsData)
+  .map((item): Client => ({
+    name: text(item.name),
+    sector: text(item.sector),
   }))
   .filter((client) => client.name !== "");

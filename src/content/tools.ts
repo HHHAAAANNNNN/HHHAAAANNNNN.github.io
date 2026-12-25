@@ -1,36 +1,16 @@
 import toolsData from "./data/tools.json";
 import type { Tool } from "../types";
+import { clampedNumber, records, text } from "./normalize";
 
-type RawTool = {
-  id?: unknown;
-  name?: unknown;
-  category?: unknown;
-  description?: unknown;
-  proficiency?: unknown;
-};
-
-const rawTools: unknown[] = Array.isArray(toolsData) ? toolsData : [];
-
-export const tools: Tool[] = rawTools
-  .filter((item): item is RawTool => Boolean(item && typeof item === "object"))
-  .map((item, index) => {
-    const numeric =
-      typeof item.proficiency === "number"
-        ? item.proficiency
-        : Number(item.proficiency);
-    const proficiency = Number.isFinite(numeric)
-      ? Math.min(100, Math.max(0, numeric))
-      : 0;
-
-    return {
-      id:
-        typeof item.id === "string" && item.id.trim()
-          ? item.id
-          : `tool-${index + 1}`,
-      name: typeof item.name === "string" ? item.name : "",
-      category: typeof item.category === "string" ? item.category : "",
-      proficiency,
-      description:
-        typeof item.description === "string" ? item.description : "",
-    };
-  });
+export const tools: Tool[] = records(toolsData)
+  .map((item, index): Tool => ({
+    id: text(item.id, `tool-${index + 1}`),
+    name: text(item.name),
+    category: text(item.category),
+    proficiency: clampedNumber(item.proficiency, 0, 100, 0),
+    description: text(item.description),
+  }))
+  .filter(
+    (tool) =>
+      tool.name !== "" || tool.description !== "" || tool.category !== "",
+  );

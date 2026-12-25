@@ -5,6 +5,8 @@ import { approach } from "@/content/approach";
 import { approachCopy } from "@/content/home";
 
 export default function Approach() {
+  if (!approach.phases.length) return null;
+
   return (
     <section id="approach" className="section scroll-mt-20">
       <div className="container-page">

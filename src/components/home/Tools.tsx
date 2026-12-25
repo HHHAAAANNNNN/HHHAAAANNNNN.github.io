@@ -4,6 +4,8 @@ import { tools } from "@/content/tools";
 import { toolsCopy } from "@/content/home";
 
 export default function Tools() {
+  if (!tools.length) return null;
+
   return (
     <section id="tools" className="section scroll-mt-20">
       <div className="container-page">

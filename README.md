@@ -64,13 +64,16 @@ Static UI copy lives in `src/content/home.ts`, `src/content/contact.ts`, and `wo
 
 ### Optional / empty values
 
-The frontend tolerates empty fields saved by the admin panel:
+All JSON is normalized at the content boundary (`src/content/normalize.ts`) before it reaches components, so the frontend tolerates empty, missing, or wrongly typed fields saved by the admin panel:
 
-- An empty `cover` on a work renders a "Cover coming soon" placeholder instead of a broken image.
-- Empty `gallery` hides the project gallery section; gallery images are rendered on the case study page.
+- Blank list rows are skipped instead of rendering empty cards (works with no title/summary/cover/body/tags/links, experience entries with no role/company/description, services/tools/clients with no content).
+- Missing `id`/`index` values are generated, tags/gallery/deliverables/paragraphs accept arrays or newline-separated strings, and proficiency is clamped to `0–100`.
+- An empty `cover` on a work renders a "Cover coming soon" placeholder instead of a broken image; invalid `coverVideo`, body blocks, and links are dropped.
+- Empty `gallery` hides the project gallery section; gallery images are rendered on the case study page. Empty `tags` hides the tags row and empty project meta cells are omitted.
 - Empty `resumeUrl` hides the resume preview/download buttons and shows **Request Resume**; `resumePages` preview sheets are preserved in `site.json`.
-- Empty `about.image` renders a portrait placeholder.
-- Empty `tags`, `start`/`end`, `proficiency`, or newly added list items without `id`/`index` are normalized before rendering.
+- Empty `about.image` renders a portrait placeholder; empty paragraphs/facts are hidden.
+- Empty `quote` gallery/marquee/sections are hidden gracefully, and the quote gallery handles fewer than three images without crashing.
+- Empty `site.email`/`whatsappUrl`/`socials` omit their contact rows and links; invalid `timeZone` falls back to `Asia/Jakarta`.
 
 ### Adding or editing a case study
 
@@ -143,8 +146,8 @@ src/
     work/      WorkCard, CaseStudyHeader, MetaRow, CaseBody, MoreWorks
     contact/   ContactForm, ContactInfoGrid
     ui/        Reveal, Wordmark, LogoMark, BrandIcon
-  content/     typed content modules + data/*.json
-  lib/         asset(), cn()
+  content/     typed content modules, normalize.ts, data/*.json
+  lib/         asset(), cn(), smoothScroll()
   types/       shared content types
 core/
   git-cms.js   Public reader from portoupdater

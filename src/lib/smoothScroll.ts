@@ -59,7 +59,9 @@ export function scrollToElement(
   return top;
 }
 
-export function scrollToTop(duration = 1) {
+export function scrollToTop(options: number | { duration?: number } = 1) {
+  const duration =
+    typeof options === "number" ? options : (options.duration ?? 1);
   if (lenisInstance) {
     lenisInstance.scrollTo(0, { duration, force: true });
     return;

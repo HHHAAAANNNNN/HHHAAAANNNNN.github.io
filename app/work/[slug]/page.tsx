@@ -97,19 +97,21 @@ export default async function WorkPage({ params }: WorkPageProps) {
           </section>
         ) : null}
 
-        <div className="container-page mt-12 sm:mt-16">
-          <div className="mx-auto flex max-w-[880px] flex-wrap items-center gap-2 border-t border-line pt-5">
-            <span className="micro mr-1">{workIndex.tagsLabel} /</span>
-            {work.tags.map((tag) => (
-              <span
-                key={tag}
-                className="micro border border-line px-3 py-1.5 text-white normal-case"
-              >
-                {tag}
-              </span>
-            ))}
+        {work.tags.length ? (
+          <div className="container-page mt-12 sm:mt-16">
+            <div className="mx-auto flex max-w-[880px] flex-wrap items-center gap-2 border-t border-line pt-5">
+              <span className="micro mr-1">{workIndex.tagsLabel} /</span>
+              {work.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="micro border border-line px-3 py-1.5 text-white normal-case"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : null}
       </article>
 
       <MoreWorks currentSlug={work.slug} />

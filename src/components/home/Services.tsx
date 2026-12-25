@@ -4,6 +4,8 @@ import { services } from "@/content/services";
 import { servicesCopy } from "@/content/home";
 
 export default function Services() {
+  if (!services.length) return null;
+
   return (
     <section id="services" className="section scroll-mt-20 border-t border-line">
       <div className="container-page">

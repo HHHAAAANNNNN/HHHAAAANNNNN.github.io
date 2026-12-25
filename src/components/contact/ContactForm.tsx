@@ -69,6 +69,12 @@ export default function ContactForm() {
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
 
+    if (!site.email) {
+      setDraftHref("");
+      setStatus("error");
+      return;
+    }
+
     try {
       const href = buildComposeUrl(name, email, message);
       setDraftHref(href);
@@ -218,12 +224,14 @@ export default function ContactForm() {
               {contact.mailto.useMailApp}
             </a>
           </div>
-          <a
-            href={`mailto:${site.email}`}
-            className="micro link-underline [overflow-wrap:anywhere] text-white normal-case"
-          >
-            {site.email}
-          </a>
+          {site.email ? (
+            <a
+              href={`mailto:${site.email}`}
+              className="micro link-underline [overflow-wrap:anywhere] text-white normal-case"
+            >
+              {site.email}
+            </a>
+          ) : null}
         </div>
       ) : null}
 
@@ -239,13 +247,15 @@ export default function ContactForm() {
           <p className="max-w-[54ch] text-[16px] leading-relaxed text-white">
             {contact.error}
           </p>
-          <a
-            href={`mailto:${site.email}`}
-            className="link-arrow text-[12px]"
-          >
-            {site.email}
-            <ArrowUpRight width={15} height={15} aria-hidden="true" />
-          </a>
+          {site.email ? (
+            <a
+              href={`mailto:${site.email}`}
+              className="link-arrow text-[12px]"
+            >
+              {site.email}
+              <ArrowUpRight width={15} height={15} aria-hidden="true" />
+            </a>
+          ) : null}
         </div>
       ) : null}
     </div>

@@ -295,47 +295,51 @@ export default function AboutStage() {
           </Reveal>
         </ScrollShift>
 
-        <div
-          className={cn(
-            "grid border-t border-line transition-[margin,padding,gap] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-            previewOpen ? "mt-5 gap-3.5 pt-4" : "mt-8 gap-5 pt-6",
-          )}
-        >
-          {about.paragraphs.map((paragraph) => (
-            <p
-              key={paragraph}
-              className={cn(
-                "body-copy transition-[font-size,line-height] duration-500",
-                previewOpen ? "text-[14.5px] leading-[1.58]" : "",
-              )}
-            >
-              {paragraph}
-            </p>
-          ))}
-        </div>
-
-        <dl
-          className={cn(
-            "grid grid-cols-1 border-t border-line transition-[margin,padding,gap] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:grid-cols-2",
-            previewOpen
-              ? "mt-6 gap-x-6 gap-y-3 pt-4"
-              : "mt-10 gap-x-8 gap-y-5 pt-6",
-          )}
-        >
-          {about.facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="micro">{fact.label}</dt>
-              <dd
+        {about.paragraphs.length ? (
+          <div
+            className={cn(
+              "grid border-t border-line transition-[margin,padding,gap] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+              previewOpen ? "mt-5 gap-3.5 pt-4" : "mt-8 gap-5 pt-6",
+            )}
+          >
+            {about.paragraphs.map((paragraph, index) => (
+              <p
+                key={`${index}-${paragraph}`}
                 className={cn(
-                  "mt-1 leading-snug text-white transition-[font-size] duration-500",
-                  previewOpen ? "text-[14px]" : "text-[16px]",
+                  "body-copy transition-[font-size,line-height] duration-500",
+                  previewOpen ? "text-[14.5px] leading-[1.58]" : "",
                 )}
               >
-                {fact.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        ) : null}
+
+        {about.facts.length ? (
+          <dl
+            className={cn(
+              "grid grid-cols-1 border-t border-line transition-[margin,padding,gap] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:grid-cols-2",
+              previewOpen
+                ? "mt-6 gap-x-6 gap-y-3 pt-4"
+                : "mt-10 gap-x-8 gap-y-5 pt-6",
+            )}
+          >
+            {about.facts.map((fact, index) => (
+              <div key={`${index}-${fact.label}`}>
+                <dt className="micro">{fact.label}</dt>
+                <dd
+                  className={cn(
+                    "mt-1 leading-snug text-white transition-[font-size] duration-500",
+                    previewOpen ? "text-[14px]" : "text-[16px]",
+                  )}
+                >
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
 
         {hasResume ? (
           <div

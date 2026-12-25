@@ -3,6 +3,8 @@ import { experience } from "@/content/experience";
 import { experienceCopy } from "@/content/home";
 
 export default function Experience() {
+  if (!experience.length) return null;
+
   return (
     <section
       id="experience"
@@ -63,15 +65,21 @@ export default function Experience() {
                   </div>
 
                   <div className="md:col-span-8">
-                    <h3 className="text-[24px] leading-[1.1] font-semibold tracking-[-0.02em] text-white transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
-                      {item.role}
-                    </h3>
-                    <p className="mt-1.5 text-[16px] text-white/75">
-                      {item.company}
-                    </p>
-                    <p className="body-copy mt-4 text-[16px]">
-                      {item.description}
-                    </p>
+                    {item.role ? (
+                      <h3 className="text-[24px] leading-[1.1] font-semibold tracking-[-0.02em] text-white transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
+                        {item.role}
+                      </h3>
+                    ) : null}
+                    {item.company ? (
+                      <p className="mt-1.5 text-[16px] text-white/75">
+                        {item.company}
+                      </p>
+                    ) : null}
+                    {item.description ? (
+                      <p className="body-copy mt-4 text-[16px]">
+                        {item.description}
+                      </p>
+                    ) : null}
                   </div>
                 </li>
               </Reveal>

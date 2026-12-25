@@ -5,6 +5,8 @@ import { socials } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 export default function ContactInfoGrid() {
+  if (!contact.info.length) return null;
+
   return (
     <dl className="grid grid-cols-1 border-t border-l border-line bg-surface sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
       {contact.info.map((item) => {

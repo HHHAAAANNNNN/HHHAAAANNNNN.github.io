@@ -7,7 +7,9 @@ export default function MetaRow({ work }: { work: Work }) {
     { label: workIndex.metaLabels.client, value: work.client },
     { label: workIndex.metaLabels.category, value: work.category },
     { label: workIndex.metaLabels.duration, value: work.duration },
-  ];
+  ].filter((item) => item.value !== "");
+
+  if (!items.length) return null;
 
   return (
     <section aria-label={workIndex.metaAriaLabel} className="mt-10 sm:mt-14">
