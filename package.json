@@ -10,6 +10,7 @@
     "start": "npx serve out",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test": "node --test tests/",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

@@ -4,9 +4,11 @@ import { cn } from "@/lib/cn";
 type SectionHeaderProps = {
   number: string;
   label: string;
+  labelGitara?: string;
   tagline?: string;
   title: ReactNode;
   description?: string;
+  descriptionHtml?: string;
   className?: string;
   id?: string;
 };
@@ -14,9 +16,11 @@ type SectionHeaderProps = {
 export default function SectionHeader({
   number,
   label,
+  labelGitara,
   tagline,
   title,
   description,
+  descriptionHtml,
   className,
   id,
 }: SectionHeaderProps) {
@@ -26,7 +30,7 @@ export default function SectionHeader({
         <p className="section-label flex items-center gap-3">
           <span className="text-white">{number}</span>
           <span aria-hidden="true">{"//"}</span>
-          <span>{label}</span>
+          <span data-gitara={labelGitara}>{label}</span>
         </p>
         {tagline ? (
           <p className="section-label text-right">{tagline}</p>
@@ -35,18 +39,23 @@ export default function SectionHeader({
       <div
         className={cn(
           "mt-8 grid gap-6 md:gap-10",
-          description ? "md:grid-cols-12 md:items-end" : "",
+          description || descriptionHtml ? "md:grid-cols-12 md:items-end" : "",
         )}
       >
         <h2
           className={cn(
             "h2-display text-balance",
-            description ? "md:col-span-7" : "",
+            description || descriptionHtml ? "md:col-span-7" : "",
           )}
         >
           {title}
         </h2>
-        {description ? (
+        {descriptionHtml ? (
+          <div
+            className="body-copy md-content text-balance md:col-span-5"
+            dangerouslySetInnerHTML={{ __html: descriptionHtml }}
+          />
+        ) : description ? (
           <p className="body-copy text-balance md:col-span-5">{description}</p>
         ) : null}
       </div>

@@ -62,6 +62,9 @@ export const aboutCopy = {
   resumeScrollCloseHint:
     "Scroll up or down to close preview · Drag, click edge, or ← → to flip sheets",
   resumeRequestLabel: "Request Resume",
+  resumeLoadingLabel: "Preparing preview...",
+  resumeErrorLabel:
+    "Preview could not be generated. Open or download the PDF instead.",
   portraitPlaceholder: "Portrait coming soon",
 } as const;
 

@@ -43,7 +43,48 @@ type ResumeLeafletProps = {
   onChange: (nextIndex: number) => void;
   onClose: () => void;
   resumeHref: string;
+  /** Page aspect ratio from the rendered PDF; legacy preview images use the default. */
+  aspect?: number;
+  status?: "loading" | "ready" | "error";
 };
+
+type SheetImageProps = {
+  src: string;
+  alt: string;
+  className: string;
+};
+
+/**
+ * PDF.js pages are already high-resolution data URLs (rendered when the
+ * preview opens), so they use a plain lazy-decoded <img>. Legacy preview
+ * paths keep going through next/image for optimized fallback delivery.
+ */
+function SheetImage({ src, alt, className }: SheetImageProps) {
+  if (src.startsWith("data:")) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt={alt}
+        draggable={false}
+        decoding="async"
+        className={`absolute inset-0 h-full w-full select-none object-contain ${className}`}
+      />
+    );
+  }
+
+  return (
+    <Image
+      src={asset(src)}
+      alt={alt}
+      fill
+      priority
+      draggable={false}
+      sizes="(max-width: 1024px) 88vw, 44vw"
+      className={`select-none object-contain ${className}`}
+    />
+  );
+}
 
 type LeafletSheetProps = {
   page: string;
@@ -200,14 +241,10 @@ function LeafletSheet({
           }}
           className="absolute inset-0 overflow-hidden border border-black/15 bg-white shadow-[0_18px_42px_rgba(0,0,0,0.58)]"
         >
-          <Image
-            src={asset(page)}
+          <SheetImage
+            src={page}
             alt={`${site.name} resume — ${aboutCopy.resumeSheetWord} ${index + 1} of ${total}`}
-            fill
-            priority
-            draggable={false}
-            sizes="(max-width: 1024px) 88vw, 44vw"
-            className="select-none object-contain"
+            className=""
           />
 
           {/* Spine binding crease */}
@@ -272,15 +309,7 @@ function LeafletSheet({
         >
           {/* Faint reversed bleed-through of printed page */}
           <div className="absolute inset-0 -scale-x-100 opacity-[0.065] grayscale contrast-75">
-            <Image
-              src={asset(page)}
-              alt=""
-              fill
-              priority
-              draggable={false}
-              sizes="(max-width: 1024px) 88vw, 44vw"
-              className="select-none object-contain"
-            />
+            <SheetImage src={page} alt="" className="" />
           </div>
 
           {/* Paper surface directional shading */}
@@ -312,6 +341,8 @@ export default function ResumeLeaflet({
   onChange,
   onClose,
   resumeHref,
+  aspect,
+  status = "ready",
 }: ResumeLeafletProps) {
   const shouldReduceMotion = Boolean(useReducedMotion());
   const stageRef = useRef<HTMLDivElement>(null);
@@ -326,6 +357,10 @@ export default function ResumeLeaflet({
   const [hoverSide, setHoverSide] = useState<"prev" | "next" | null>(null);
 
   const total = pages.length;
+  const pageAspect =
+    aspect && Number.isFinite(aspect) && aspect > 0.2 && aspect < 2
+      ? aspect
+      : PAGE_ASPECT;
 
   const goTo = useCallback(
     (nextIndex: number) => {
@@ -360,11 +395,11 @@ export default function ResumeLeaflet({
       const maxW = availW * 0.94;
       const maxH = availH * 0.96;
 
-      let w = maxH * PAGE_ASPECT;
+      let w = maxH * pageAspect;
       let h = maxH;
       if (w > maxW) {
         w = maxW;
-        h = maxW / PAGE_ASPECT;
+        h = maxW / pageAspect;
       }
 
       setBox({ w: Math.round(w), h: Math.round(h) });
@@ -374,7 +409,7 @@ export default function ResumeLeaflet({
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [pageAspect]);
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (total <= 1 || event.button !== 0) return;
@@ -528,9 +563,17 @@ export default function ResumeLeaflet({
           <span className="text-white">{aboutCopy.resumeModalTitle}</span>
           <span aria-hidden="true">{"//"}</span>
           <span className="tabular-nums">
-            {aboutCopy.resumeSheetWord}{" "}
-            {String(active + 1).padStart(2, "0")} /{" "}
-            {String(total).padStart(2, "0")}
+            {total > 0 ? (
+              <>
+                {aboutCopy.resumeSheetWord}{" "}
+                {String(active + 1).padStart(2, "0")} /{" "}
+                {String(total).padStart(2, "0")}
+              </>
+            ) : status === "loading" ? (
+              aboutCopy.resumeLoadingLabel
+            ) : (
+              "—"
+            )}
           </span>
         </p>
 
@@ -557,6 +600,7 @@ export default function ResumeLeaflet({
       </div>
 
       {/* 3D hinged leaflet stage */}
+      {total > 0 ? (
       <div
         ref={stageRef}
         className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#080808] p-5 sm:p-7"
@@ -572,7 +616,7 @@ export default function ResumeLeaflet({
           style={{
             width: box ? `${box.w}px` : "auto",
             height: box ? `${box.h}px` : "100%",
-            aspectRatio: box ? undefined : `${2400} / ${3106}`,
+            aspectRatio: box ? undefined : `${pageAspect}`,
             perspective: "1350px",
             perspectiveOrigin: "38% 50%",
             transformStyle: "preserve-3d",
@@ -606,7 +650,7 @@ export default function ResumeLeaflet({
           {/* Double-sided 3D paper sheets (DIRECT children of perspective box!) */}
           {pages.map((page, index) => (
             <LeafletSheet
-              key={page}
+              key={`${index}-${page.slice(-64)}`}
               page={page}
               index={index}
               total={total}
@@ -660,13 +704,34 @@ export default function ResumeLeaflet({
           ) : null}
         </div>
       </div>
+      ) : (
+        <div
+          role="status"
+          aria-live="polite"
+          className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-4 bg-[#080808] p-8 text-center"
+        >
+          {status === "loading" ? (
+            <>
+              <span
+                aria-hidden="true"
+                className="h-6 w-6 rounded-full border-2 border-white/20 border-t-white motion-safe:animate-spin"
+              />
+              <p className="micro normal-case">{aboutCopy.resumeLoadingLabel}</p>
+            </>
+          ) : (
+            <p className="body-copy max-w-[38ch]">
+              {aboutCopy.resumeErrorLabel}
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Leaflet navigation bar */}
       <div className="flex shrink-0 items-center justify-between gap-3 border-t border-line bg-background/85 px-4 py-2.5">
         <button
           type="button"
           onClick={prev}
-          disabled={active === 0}
+          disabled={total === 0 || active === 0}
           className="link-arrow link-arrow--back text-[11px] disabled:cursor-not-allowed disabled:opacity-35"
           aria-label={aboutCopy.resumePrevLabel}
         >
@@ -681,7 +746,7 @@ export default function ResumeLeaflet({
         >
           {pages.map((page, index) => (
             <button
-              key={page}
+              key={`${index}-${page.slice(-64)}`}
               type="button"
               role="tab"
               aria-selected={index === active}
@@ -702,7 +767,7 @@ export default function ResumeLeaflet({
         <button
           type="button"
           onClick={next}
-          disabled={active === total - 1}
+          disabled={total === 0 || active === total - 1}
           className="link-arrow text-[11px] disabled:cursor-not-allowed disabled:opacity-35"
           aria-label={aboutCopy.resumeNextLabel}
         >

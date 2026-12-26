@@ -1,16 +1,29 @@
 # Porto - Farhan Nugraha
 
-Dark editorial personal portfolio built with Next.js (App Router, static export), TypeScript, Tailwind CSS v4, Framer Motion, iconoir-react, and self-hosted Clash Display. Content is GitCMS-compatible and can be managed from the [portoupdater.github.io](https://github.com/HHHAAAANNNNN/portoupdater.github.io) admin control panel.
+Dark editorial personal portfolio built with Next.js (App Router, static export), TypeScript, Tailwind CSS v4, Framer Motion, iconoir-react, and self-hosted Clash Display.
+
+Konten dikelola lewat **Gitara CMS** tanpa mengubah struktur JSON lama. Website tetap statically exported ke GitHub Pages dan dapat dibuka tanpa Studio.
+
+## Arsitektur & versi framework
+
+- **Next.js** `16.5.3` (App Router, `output: "export"`, `trailingSlash: true`, `images.unoptimized: true`, `basePath` dari `NEXT_PUBLIC_BASE_PATH`).
+- **Gitara CMS core**: file upstream disalin apa adanya dari [`gitaracms/gitaracms.github.io`](https://github.com/gitaracms/gitaracms.github.io) branch `main`, commit **`09d34c1e0d2180fbd9e6d1df1d18e232355c612e`** (26 Desember 2026).
+  - `core/git-cms.js` - `GitCMS` dengan alias `export { GitCMS as Gitara }`, mendukung public reader tanpa PAT.
+  - `preview.js` - official visual-editing bridge; hanya menerima pesan dari origin `https://gitaracms.github.io` dan hanya untuk iframe.
+  - `core/markdown.js` - bundel Markdown dari referensi Gitara (marked `15.0.12` + DOMPurify `3.5.2`), dipakai lewat wrapper aman `src/lib/markdown.ts`.
+- **PDF.js** `4.10.38` (legacy build) di-vendor di `public/vendor/pdfjs/` untuk merender preview CV dari satu file PDF. Tidak ada dependency Gitara dari npm.
+- **Konten**: JSON di `src/content/data/` di-import saat build melalui modul bertipe di `src/content/*.ts`. `data/schema.json` adalah kontrak field untuk Gitara Studio.
+- **Deploy**: `.github/workflows/deploy.yml` membangun `./out` dan deploy ke GitHub Pages setiap push ke `main`.
 
 ## Routes
 
-| Route | Description |
+| Route | Deskripsi |
 |---|---|
 | `/` | Long-scroll portfolio: hero, approach carousel, clients marquee, selected work, about, services, quote gallery, experience, image marquee, tools, CTA |
-| `/work` | Index of all case studies |
-| `/work/[slug]` | Statically generated case studies with problem → experience → solution → conclusion blocks, optional gallery, project meta, next-work cards, CTA |
-| `/contact` | Contact intro, email-draft lead form (`mailto:`), info grid |
-| `404` | Static not-found page |
+| `/work` | Index seluruh case studies |
+| `/work/[slug]` | Halaman case study statis (6 proyek) dengan blok prose/image/demo, meta proyek, next-work, CTA |
+| `/contact` | Contact intro, form email-draft, info kontak |
+| `404` | Halaman not-found statis |
 
 ## Getting started
 
@@ -21,146 +34,254 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-Optional: copy `.env.example` to `.env.local` and set:
+Opsional: copy `.env.example` ke `.env.local` lalu set:
 
 ```bash
-# Only for GitHub Pages project sites, e.g. /hann-personal-porto
+# Hanya untuk GitHub Pages project site, mis. /nama-repo
 NEXT_PUBLIC_BASE_PATH=
 
-# Absolute site origin used for Open Graph / metadata URLs
+# Origin absolut untuk URL Open Graph / metadata
 NEXT_PUBLIC_SITE_URL=
 ```
 
-The contact form needs no service or API key: on submit it opens the visitor's email app with a pre-filled draft addressed to the email in `src/content/data/site.json`.
+Form kontak tidak memerlukan backend atau API key: submit membuka aplikasi email pengunjung dengan draft yang sudah terisi (atau membuka compose Gmail), lalu menampilkan konfirmasi dan tautan `mailto:`.
 
 ## Scripts
 
 ```bash
 npm run dev          # start dev server
-npm run build        # static build into ./out
-npm run start        # serve ./out with `npx serve out`
+npm run build        # static build ke ./out
+npm run start        # serve ./out dengan `npx serve out`
 npm run lint         # ESLint
 npm run typecheck    # tsc --noEmit
+npm run test         # unit test Node (mock GitCMS, Markdown, schema)
 npm run format       # Prettier
 ```
 
-## Content & assets
+## Konten & schema
 
-All dynamic lists and editable content live in typed JSON files under `src/content/data/`, re-exported with TypeScript types by thin modules under `src/content/`. Components read from these modules and do not hardcode editable content.
+Semua konten editable ada di `src/content/data/` dan dibaca lewat modul di `src/content/`. Total ada **8 collection** dan **47 field** di `data/schema.json`.
 
-| JSON file | Re-exported by | Contains | Panel collection (`data/schema.json`) |
-|---|---|---|---|
-| `src/content/data/site.json` | `src/content/site.ts` | Name, role, location, contact details, resume PDF & preview sheets, social links, GitHub/WhatsApp URLs | `site` (`single`): name, shortName, productName, role, tagline, location, availability, email, resumeUrl (PDF upload), resumeFilename, siteUrl, githubUrl, whatsappUrl |
-| `src/content/data/about.json` | `src/content/about.ts` | About statement, portrait image, paragraphs, facts | `about` (`single`): statement, image (portrait upload), imageAlt |
-| `src/content/data/works.json` | `src/content/works.ts` | Case studies: slug, meta, summary, cover, optional gallery, body blocks, tags | `works` (`list`): slug, title, category, date, year, client, duration, summary, cover, gallery, tags, livePreview, livePreviewLabel |
-| `src/content/data/experience.json` | `src/content/experience.ts` | Experience timeline entries | `experience` (`list`): role, company, period, start, end, description |
-| `src/content/data/services.json` | `src/content/services.ts` | Services list (array) | `services` (`list`): title, description |
-| `src/content/data/clients.json` | `src/content/clients.ts` | Client marquee list | `clients` (`list`): name, sector |
-| `src/content/data/tools.json` | `src/content/tools.ts` | Tools with proficiency | `tools` (`list`): name, category, proficiency, description |
-| `src/content/data/approach.json` | `src/content/approach.ts` | Three-phase approach content | Not in schema (nested data; edit directly) |
-| `src/content/data/story.json` | `src/content/story.ts` | Quote, gallery collage, image marquee items | Not in schema (nested data; edit directly) |
+| Collection | Tipe | File | Jumlah field | Field yang dikelola | Preview visual |
+|---|---|---|---:|---|---|
+| `site` - Profil & Kontak | single | `src/content/data/site.json` | 14 | `name`, `shortName`, `productName`, `role`, `tagline`, `location`, `availability`, `email`, `resumeUrl` (file PDF), `resumeFilename`, `timeZone`, `siteUrl`, `githubUrl`, `whatsappUrl` | Ya |
+| `about` - About / Who Am I | single | `src/content/data/about.json` | 3 | `statement` (Markdown), `image` (image), `imageAlt` | Tidak |
+| `approach` - Approach / Cara Kerja | single | `src/content/data/approach.json` | 2 | `label`, `intro` (Markdown) | Ya |
+| `works` - Portfolio / Case Studies | list | `src/content/data/works.json` | 14 | `slug`, `title`, `category`, `date`, `year`, `client`, `duration`, `summary`, `cover`, `coverAlt`, `gallery` (gallery), `tags` (tags), `livePreview`, `livePreviewLabel` | Tidak |
+| `experience` - Pengalaman | list | `src/content/data/experience.json` | 6 | `role`, `company`, `period`, `start`, `end`, `description` (Markdown) | Tidak |
+| `services` - Layanan | list | `src/content/data/services.json` | 2 | `title`, `description` | Tidak |
+| `clients` - Clients & Collaborators | list | `src/content/data/clients.json` | 2 | `name`, `sector` | Tidak |
+| `tools` - Tools & Keahlian | list | `src/content/data/tools.json` | 4 | `name`, `category`, `proficiency` (number), `description` | Tidak |
 
-Static UI copy lives in `src/content/home.ts`, `src/content/contact.ts`, and `workIndex` inside `src/content/works.ts`.
+Field schema hanya memakai tipe yang didukung Gitara: `text`, `textarea`, `image`, `gallery`, `file`, `tags`, `number`, `markdown`, `richtext`. Field URL ditulis sebagai `text` agar tetap dalam daftar tipe yang didukung.
 
-### Optional / empty values
+### Data yang sengaja dipertahankan di luar schema
 
-All JSON is normalized at the content boundary (`src/content/normalize.ts`) before it reaches components, so the frontend tolerates empty, missing, or wrongly typed fields saved by the admin panel:
+Properti JSON lama yang bertipe nested/array objek tidak dipaksakan ke schema agar kontrak tetap valid dan tidak menghilangkan data. Gitara Studio tidak menghapus key yang tidak tercantum di schema saat menyimpan:
 
-- Blank list rows are skipped instead of rendering empty cards (works with no title/summary/cover/body/tags/links, experience entries with no role/company/description, services/tools/clients with no content).
-- Missing `id`/`index` values are generated, tags/gallery/deliverables/paragraphs accept arrays or newline-separated strings, and proficiency is clamped to `0–100`.
-- An empty `cover` on a work renders a "Cover coming soon" placeholder instead of a broken image; invalid `coverVideo`, body blocks, and links are dropped.
-- Empty `gallery` hides the project gallery section; gallery images are rendered on the case study page. Empty `tags` hides the tags row and empty project meta cells are omitted.
-- Empty `resumeUrl` hides the resume preview/download buttons and shows **Request Resume**; `resumePages` preview sheets are preserved in `site.json`.
-- Empty `about.image` renders a portrait placeholder; empty paragraphs/facts are hidden.
-- Empty `quote` gallery/marquee/sections are hidden gracefully, and the quote gallery handles fewer than three images without crashing.
-- Empty `site.email`/`whatsappUrl`/`socials` omit their contact rows and links; invalid `timeZone` falls back to `Asia/Jakarta`.
+- `site.json`: `socials` (array objek), `resumePages` (legacy preview images; fallback saja)
+- `about.json`: `kicker`, `title`, `paragraphs`, `facts`
+- `approach.json`: `title`, `phases`
+- `works.json`: `body`, `coverVideo`, `links`, `featured`
+- `experience.json`: `id`, `current`
+- `services.json`: `id`, `index`
+- `tools.json`: `id`
+- `src/content/data/story.json` (quote, gallery, imageMarquee) tidak masuk schema; edit langsung di JSON.
 
-### Adding or editing a case study
+Semua properti tetap dibaca oleh frontend dan dipertahankan saat penyimpanan lewat Studio.
 
-1. Preferred: edit/add the entry from the **Portfolio / Case Studies** collection in portoupdater, or edit `src/content/data/works.json` directly.
-2. Use a unique lowercase slug (e.g. `my-project`) — it becomes `/work/my-project/`.
-3. Upload cover/gallery images from the panel (they are written to `public/images/works/` and stored in JSON as `public/images/works/<file>`) or place files in `public/images/works/` and reference them with absolute paths like `/images/works/my-project-cover.jpg`. The `asset()` helper in `src/lib/asset.ts` strips `public/` so both formats resolve correctly after build.
-4. Body blocks (`prose` / `image` / `demo`), `coverVideo`, `links`, and `featured` are preserved by the panel when editing list items, but are edited directly in `works.json`.
-5. The homepage grid, `/work` index, static params, metadata, and "More Works" navigation update automatically. Case-study cover ratio is `960 / 459`.
+### Normalisasi & empty state
 
-## Portoupdater / GitCMS integration
+JSON dinormalisasi di `src/content/normalize.ts` sebelum mencapai komponen:
 
-This repository follows the portoupdater target structure so it can be registered as a workspace in the admin panel (one-to-many GitCMS):
+- Baris list kosong dilewati; field kosong tidak merusak render.
+- `tags`/`gallery` menerima array atau string dipisah baris baru; `proficiency` di-clamp `0-100`.
+- `cover` kosong menampilkan placeholder; `coverVideo`, blok `body`, dan `links` invalid dibuang.
+- `resumeUrl` kosong menyembunyikan preview/download dan menampilkan **Request Resume**; `resumePages` tetap disimpan sebagai fallback.
+- `about.image` kosong menampilkan placeholder portrait.
+- `site.email`/`whatsappUrl`/`socials` kosong menyembunyikan baris terkait; `timeZone` invalid fallback ke `Asia/Jakarta`.
 
-```text
-core/git-cms.js        # Public reader copied from portoupdater (no PAT needed)
-data/schema.json       # Collection + field contract read by the admin panel
-assets/uploads/.gitkeep
-src/content/data/*.json  # Content files pointed to by data/schema.json
+## Markdown
+
+Field Markdown yang dikelola dari schema:
+
+- `about.statement` - pernyataan utama di section About
+- `approach.intro` - deskripsi pembuka Approach
+- `experience[].description` - deskripsi tiap pengalaman
+
+Narasi lama lain juga dirender lewat renderer yang sama: `about.paragraphs` dan blok `prose` pada `works[].body`.
+
+Renderer `src/lib/markdown.ts`:
+
+- Memakai `marked` dari `core/markdown.js` dengan renderer kustom yang meng-escape raw HTML.
+- Hanya mengizinkan tag aman (`p`, `br`, `strong`, `em`, `del`, `code`, `pre`, `a`, `ul`, `ol`, `li`, `blockquote`, heading, tabel).
+- Link hanya diizinkan untuk `https?:`, `mailto:`, `tel:`, path same-origin (`/`, `#`, `./`, `../`), dengan `rel="noopener noreferrer"`. Skema berbahaya (`javascript:`, `data:`, `vbscript:`) dan protocol-relative `//` dibuang.
+- Gambar remote tidak dirender; hanya alt text yang di-escape.
+- Hasil akhir kembali melewati allowlist pass (defense in depth).
+- Styling `.md-content` di `app/globals.css` mengikuti tipografi dan spacing yang sudah ada tanpa mengubah layout.
+
+Tetap bisa menulis Markdown biasa: `**bold**`, `_italic_`, `` `code` ``, list, blockquote, dan link.
+
+## Visual editing (Gitara Studio preview)
+
+- Collection `site` dan `approach` memiliki `"preview": true` di `data/schema.json`.
+- Elemen yang ditandai `data-gitara="<collectionId>.<fieldKey>"`:
+  - `site.tagline`, `site.location`, `site.availability`, `site.role` (di Hero)
+  - `approach.label` (di section heading Approach)
+- `src/components/system/GitaraPreview.tsx` memanggil `enableGitaraPreview("https://gitaracms.github.io")` setelah mount.
+- Untuk pengunjung biasa (bukan iframe) script langsung keluar; tidak ada `contenteditable`, outline, atau perubahan DOM.
+- Di dalam iframe Studio, `preview.js` hanya merespons `postMessage` dengan `source === window.parent` dan `origin === "https://gitaracms.github.io"`; balasan hanya dikirim ke origin tersebut. Tidak ada token/credential yang dikirim ke iframe.
+- Hanya field bertipe `text`/`textarea` yang dipetakan Studio. Elemen Markdown dan struktur kompleks sengaja tidak ditandai.
+- Jika menambah elemen visual-editable baru: pastikan collection `single` dan `preview: true`, field bertipe `text`/`textarea`, elemen target tanpa child elemen (hanya teks), lalu tambahkan `data-gitara="collection.field"` di komponennya.
+
+## CV / Resume PDF
+
+Hanya ada satu sumber file: `site.resumeUrl` (`file` field, `accept: ".pdf,application/pdf"`, folder `public/`).
+
+- **Download**: tombol **Download PDF** memakai `href={asset(site.resumeUrl)}` dan `download={site.resumeFilename}`.
+- **Preview**: klik **Preview Resume** memicu lazy import `src/lib/pdfPreview.ts`, yang memuat PDF.js dari `public/vendor/pdfjs/` lalu merender maksimal 12 halaman ke canvas PNG (sisi terpanjang maksimal 1800px) dan menampilkan leaflet 3D dengan aspect ratio PDF asli.
+- PDF.js dan file PDF **tidak diminta sebelum** preview dibuka.
+- Hasil render di-cache di memori; buka-tutup preview tidak meminta ulang PDF.
+- **Fallback**: jika PDF gagal dimuat/di-render, preview memakai gambar lama `site.resumePages` (`public/images/resume/page-*.png`) dengan tampilan yang sama. Gambar lama tidak dihapus.
+- Jika tidak ada `resumePages` dan PDF gagal, viewer menampilkan pesan error dan tautan **Open PDF** / tombol download tetap tersedia.
+- Tidak ada field upload gambar preview manual di schema.
+
+### Mengganti CV
+
+1. Buka Gitara Studio, pilih collection **Profil & Kontak**.
+2. Upload PDF baru pada field **CV / Resume (PDF)** (`resumeUrl`). Studio menyimpan file ke `public/` (mis. `public/resume.pdf`) dan menulis path ke `site.json`.
+3. Simpan. GitHub Actions akan build ulang dan deploy otomatis.
+4. Opsional: ubah **Nama File Download Resume** (`resumeFilename`) jika nama file saat di-download perlu berbeda.
+
+Tidak perlu mengunggah gambar preview; preview dibuat otomatis dari PDF. File lama `public/resume.pdf` dan `public/images/resume/*` tidak dihapus otomatis.
+
+## Menghubungkan Gitara Studio
+
+1. Buka [Gitara Studio](https://gitaracms.github.io) dan tambahkan workspace:
+   - Owner: `HHHAAAANNNNN`
+   - Repo: `HHHAAAANNNNN.github.io`
+   - Branch: `main`
+   - Live URL: `https://hhhaaaannnnn.github.io/`
+2. Gunakan Fine-grained PAT dengan izin **Contents** dan **Actions** Read & Write hanya untuk repo tersebut. PAT disimpan di Studio, **tidak pernah** ditulis ke repo/website ini.
+3. Studio membaca `data/schema.json` dari root repo. Collection `single` menunjuk ke satu file JSON; `list` menunjuk ke array JSON.
+4. Setiap simpan = commit ke `main`; workflow GitHub Actions membangun ulang `out/` dan deploy ke Pages.
+5. Preview visual: dari form collection `site` atau `approach`, klik **Edit di situs** di Studio. Studio membuka iframe situs live dan menyinkronkan field yang ditandai `data-gitara`.
+
+## Menambah field atau collection
+
+### Field baru
+
+1. Tambahkan properti di file JSON terkait (mis. `src/content/data/site.json`).
+2. Tambahkan field di `data/schema.json` pada collection yang sesuai dengan tipe yang didukung.
+3. Pastikan field benar-benar dipakai di frontend (type di `src/types`, normalisasi di `src/content/*.ts`, lalu render di komponen).
+4. Jika field `text`/`textarea` ingin visual-editable, tambahkan marker `data-gitara` pada elemen teks sederhana dan pastikan collection `preview: true`.
+5. Jalankan `npm run typecheck`, `npm test`, dan `npm run build`.
+
+### Collection baru
+
+1. Buat JSON di `src/content/data/`.
+2. Buat modul tipenya di `src/content/` dan normalisasi bila perlu.
+3. Render datanya di komponen yang sesuai.
+4. Daftarkan collection di `data/schema.json` (`id`, `label`, `file`, `type: "single" | "list"`, `itemLabel` untuk list, `fields`). Gunakan hanya tipe field yang didukung.
+5. Pertahankan field nested/array objek di luar schema bila tidak didukung, atau normalisasi di modul konten.
+
+## Aset
+
+- `public/images/brand/` - foto profil (dikelola dari `about.image`).
+- `public/images/editorial/` - foto about/quote/marquee; `note-*.svg` adalah tile tipografi.
+- `public/images/works/` - cover, process map, hasil proyek (cover/gallery via schema works).
+- `public/images/resume/page-*.png` - fallback preview lama; jangan dihapus.
+- `public/fonts/` - Clash Display woff2 (400/500/600/700), self-hosted lewat `next/font/local`.
+- `public/resume.pdf` - PDF CV default.
+- `public/vendor/pdfjs/` - PDF.js legacy build + license (vendored, bukan CDN).
+- `assets/uploads/.gitkeep` - folder upload lama dipertahankan.
+
+Upload media dari Studio memakai folder yang ditentukan di schema (`public`, `public/images/brand`, `public/images/works`) dan menyimpan path `public/...` di JSON. Helper `asset()` menghapus prefix `public/` saat render.
+
+## Contact form
+
+Form memvalidasi Name/Email/Message (HTML5), punya honeypot `_gotcha`, dan saat submit membuka compose email (Gmail compose atau `mailto:`) ke alamat `site.email`. Karena situs statis tanpa server, pengiriman terjadi dari aplikasi email pengunjung; tidak ada layanan form pihak ketiga.
+
+## Tests
+
+```bash
+npm test
 ```
 
-- **Workspace settings**: owner `HHHAAAANNNNN`, repo `HHHAAAANNNNN.github.io`, branch `main`, live URL `https://hhhaaaannnnn.github.io/`. Use a Fine-Grained PAT with **Contents** and **Actions** Read & Write scoped to this repository. (If the site is ever moved to a project repository, use that repo name and `https://<user>.github.io/<repo>/`.)
-- **Schema discovery**: portoupdater reads `data/schema.json` from the repo root. Each collection points at the existing JSON file in `src/content/data/`, so there are no duplicate content files.
-- **Preserved fields**: keys not listed in the schema (for example `body`, `coverVideo`, `links`, `socials`, `resumePages`, `about.paragraphs`, `about.facts`) are not deleted by the panel when saving.
-- **Uploads**: schema media fields use Next.js folders: `resumeUrl` → `public/`, `about.image` → `public/images/brand/`, works `cover`/`gallery` → `public/images/works/`. The site strips the leading `public/` at render time.
-- **Saving = commit**: each save commits the JSON (and any pending uploads) to `main`; the GitHub Actions deploy workflow rebuilds and redeploys GitHub Pages automatically. The workflow also has `workflow_dispatch`, so it appears in the panel's **Deploy & Workflow** section.
-- **Preview note**: `core/git-cms.js` is the public reader from portoupdater. Next.js imports the JSON directly at build time (the documented option for static Next.js sites), so runtime fetching is not required.
+Test berjalan dengan Node built-in test runner (`tests/*.test.mjs`):
 
-### Adding another collection
+- `tests/cms.test.mjs` - memakai mock GitHub API (bukan production): CRUD add/edit/delete lewat `GitCMS`/`Gitara`, `createOnly`, public reader tanpa PAT, upload PDF ke `public/resume.pdf`, preservasi field nested, dan pengecekan tidak ada credential di source/build.
+- `tests/markdown.test.mjs` - render inline/block, escaping raw HTML, penolakan skema link berbahaya, atribut link aman, dan degradasi gambar ke alt text.
+- `tests/schema.test.mjs` - validasi tipe field, field schema benar-benar ada di JSON dan dipakai frontend, preservasi field legacy, marker visual editing, dan aturan field PDF CV.
 
-1. Add a JSON file under `src/content/data/` and import it from a module in `src/content/`.
-2. Register it in `data/schema.json` with `id`, `label`, `file` (repo-relative path), `type` (`single` or `list`), `itemLabel`, and `fields`.
-3. Keep fields flat (`text`, `textarea`, `number`, `url`, `tags`, `image`, `gallery`, `file`) — nested objects/arrays should stay out of the schema or be normalized in the corresponding `src/content/*.ts` module.
-
-### Replacing assets
-
-- `public/images/brand/avatar.jpg`, `portrait.jpg` - profile photos (or manage portrait via `about.image`).
-- `public/images/editorial/` - about/quote/marquee photos; `note-*.svg` are typographic placeholder tiles.
-- `public/images/works/` - covers, process maps, outcomes, project photos.
-- `public/fonts/` - Clash Display woff2 (weights 400/500/600/700), self-hosted through `next/font/local`.
-- `public/resume.pdf` - downloadable resume file referenced by `resumeUrl` in `src/content/data/site.json`, paired with sheet preview images in `public/images/resume/page-*.png`.
-
-### Contact form (no backend)
-
-The form validates required Name/Email/Message fields (HTML5), includes a hidden `_gotcha` honeypot, and on submit builds a `mailto:` draft (subject + body with name, email, and message) addressed to `site.email`, then opens the visitor's default email app. A confirmation panel appears with the draft link, a direct email link, and an "Edit Message" reset. Because the static site has no server, delivery happens from the visitor's own email client - no third-party form service is used.
-
-To change the destination inbox, update `email` in the **Profil & Kontak** collection from portoupdater or edit `src/content/data/site.json`.
+Pengecekan browser (Playwright) tidak di-commit karena environment browser bersifat eksternal; lakukan smoke test manual atau jalankan pengujian browser terhadap `out/` sebelum rilis bila mengubah UI.
 
 ## Deployment (GitHub Pages)
 
-`next.config.ts` uses `output: "export"` and `images.unoptimized: true`, producing a static site in `out/`. The workflow in `.github/workflows/deploy.yml` builds and deploys to GitHub Pages on pushes to `main`.
+`next.config.ts` memakai `output: "export"` dan `images.unoptimized: true`, menghasilkan situs statis di `out/`. Workflow `.github/workflows/deploy.yml` build dan deploy ke GitHub Pages pada push ke `main` (dan `workflow_dispatch`).
 
-- In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-- For a project site (`https://<user>.github.io/<repo>/`), the workflow automatically sets `NEXT_PUBLIC_BASE_PATH=/<repo>`.
-- Add `NEXT_PUBLIC_SITE_URL` as a repository **variable** if you want absolute Open Graph URLs to use a specific origin (defaults to `siteUrl` in `site.json`, then `https://hhhaaaannnnn.github.io`).
-- For local production preview of a subpath build, set `NEXT_PUBLIC_BASE_PATH=/<repo>` in `.env.local` before `npm run build`.
+- Di repo: **Settings -> Pages -> Source: GitHub Actions**.
+- Untuk project site (`https://<user>.github.io/<repo>/`), workflow otomatis set `NEXT_PUBLIC_BASE_PATH=/<repo>`.
+- Tambahkan repository variable `NEXT_PUBLIC_SITE_URL` bila ingin origin absolut untuk Open Graph (default: `siteUrl` di `site.json`, lalu `https://hhhaaaannnnn.github.io`).
+- Untuk preview lokal subpath: set `NEXT_PUBLIC_BASE_PATH=/<repo>` di `.env.local` sebelum `npm run build`.
+- Situs live: <https://hhhaaaannnnn.github.io/>.
 
-## Project structure
+## Struktur folder
 
 ```text
 app/
   layout.tsx, page.tsx, not-found.tsx, globals.css
   contact/page.tsx
   work/page.tsx, work/[slug]/page.tsx
+core/
+  git-cms.js, git-cms.d.ts        # upstream Gitara CMS core (verbatim)
+  markdown.js, markdown.d.ts      # bundled marked + DOMPurify (upstream)
+preview.js, preview.d.ts          # upstream visual editing bridge (verbatim)
+data/
+  schema.json                     # kontrak collection/field untuk Studio
+assets/uploads/.gitkeep
+public/
+  fonts/, images/, vendor/pdfjs/, resume.pdf, favicon.*, .nojekyll
 src/
   components/
-    layout/    Nav, Clock, Footer, Marquee, SectionHeader
-    home/      Hero, Approach, ApproachCarousel, ClientMarquee, Portfolio,
-               About, Services, QuoteGallery, Experience, ImageMarquee,
-               Tools, CTA
-    work/      WorkCard, CaseStudyHeader, MetaRow, CaseBody, MoreWorks
+    layout/    Nav, Clock, Footer, Marquee, SectionHeader, MotionProvider...
+    home/      Hero, HeroMotion, Approach, ApproachCarousel, ClientMarquee,
+               Portfolio, About, AboutStage, ResumeLeaflet, Services,
+               QuoteGallery, Experience, ImageMarquee, Tools, SkillBar, CTA
+    work/      WorkCard, CaseStudyHeader, MetaRow, CaseBody, MoreWorks...
     contact/   ContactForm, ContactInfoGrid
-    ui/        Reveal, Wordmark, LogoMark, BrandIcon
+    system/    GitaraPreview
+    ui/        Reveal, Parallax, ScrollShift, ScrollProgress, CustomCursor...
   content/     typed content modules, normalize.ts, data/*.json
-  lib/         asset(), cn(), smoothScroll()
+  lib/         asset(), cn(), gitara.ts, markdown.ts, pdfPreview.ts,
+               smoothScroll(), useHydratedReducedMotion.ts
   types/       shared content types
-core/
-  git-cms.js   Public reader from portoupdater
-data/
-  schema.json  GitCMS schema for portoupdater admin
-assets/uploads/
-public/
-  fonts/, images/, favicon.*, .nojekyll
+tests/         unit tests (mock CMS, Markdown, schema)
 ```
 
-## Motion & accessibility notes
+## Kompatibilitas mundur
 
-- Framer Motion reveals and the approach carousel respect `prefers-reduced-motion`; CSS disables marquee animation and smooth scrolling under reduced motion.
-- Marquees duplicate their list with `aria-hidden="true"` on the loop copy and pause on hover.
-- Fluid display type uses `clamp()`; media use fixed aspect-ratio containers to keep layout shift low.
-- Semantic landmarks, skip link, visible focus rings, labelled controls, and progress roles are included.
+- Struktur JSON lama, nama file, dan path aset lama dipertahankan; tidak ada data pengguna yang dimigrasi paksa.
+- Properti unknown/nested tidak dihapus Studio dan tetap dipakai frontend (lihat daftar di atas).
+- Field URL di schema bertipe `text` sehingga tidak bergantung pada tipe `url` lama.
+- `site.resumePages` dan gambar `public/images/resume/*` tetap ada sebagai fallback PDF preview.
+- `socials`, `coverVideo`, `body`, `links`, `paragraphs`, `facts`, `phases`, `approach`, `story` tetap berfungsi.
+- Website tidak memerlukan Studio saat runtime; jika data/Studio tidak tersedia, situs tetap statis dan berfungsi dari build terakhir.
+- Export `GitCMS` dipertahankan dan `Gitara` tersedia sebagai alias.
+
+## Troubleshooting & rollback
+
+- **Preview CV gagal**: pastikan `public/resume.pdf` ada dan valid, `public/vendor/pdfjs/` ikut ter-deploy. Jika PDF.js gagal, situs otomatis memakai `site.resumePages`. Link **Open PDF** dan **Download PDF** tetap bisa dipakai.
+- **Gambar/aset 404**: cek path di JSON (`public/...` atau `/...`) dan pastikan file ada di `public/`. Jalankan `npm run build` lalu cek `out/`.
+- **Visual editing tidak muncul**: pastikan halaman dibuka di iframe dari origin persis `https://gitaracms.github.io`, collection `preview: true`, field `text`/`textarea`, dan marker `data-gitara` ada di elemen teks tanpa child elemen.
+- **Deploy tidak terbarui**: cek tab Actions pada commit terakhir; pastikan Pages source = GitHub Actions dan PAT Studio punya izin Contents + Actions.
+- **Subpath GitHub Pages salah**: set `NEXT_PUBLIC_BASE_PATH` saat build atau biarkan workflow menghitung dari nama repo.
+- **Rollback**: `git revert <commit>` lalu push ke `main`, atau deploy ulang commit stabil sebelumnya (`e038afc` adalah commit sebelum migrasi Gitara) melalui Actions `workflow_dispatch`. Jangan mengubah repository framework Gitara.
+
+## Motion & accessibility
+
+- Framer Motion reveals, carousel, dan leaflet CV menghormati `prefers-reduced-motion`; CSS mematikan animasi marquee dan smooth scroll saat reduced motion.
+- Hook `useHydratedReducedMotion` memastikan branch SSR dan client konsisten untuk menghindari hydration mismatch.
+- Marquee menduplikasi daftar dengan `aria-hidden="true"` pada salinan loop dan berhenti saat hover.
+- Tipe display memakai `clamp()`; media memakai aspect-ratio tetap; layout tidak overflow horizontal di 320px (heading uppercase menyesuaikan di bawah 340px).
+- Semantik landmark, skip link, focus ring, kontrol berlabel, dan role progress dipertahankan.

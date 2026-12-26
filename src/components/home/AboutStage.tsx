@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 import { ArrowUpRight, Download, Eye, Xmark } from "iconoir-react";
 import Parallax from "@/components/ui/Parallax";
 import Reveal from "@/components/ui/Reveal";
@@ -15,10 +16,22 @@ import { site } from "@/content/site";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/cn";
 import { scrollToElement } from "@/lib/smoothScroll";
+import type { PdfPreview } from "@/lib/pdfPreview";
 
 const LUXURY_EASE = [0.16, 1, 0.3, 1] as const;
 const SCROLL_CLOSE_THRESHOLD = 110;
 const NAV_GAP = 12;
+
+type AboutStageProps = {
+  statementHtml: string;
+  paragraphsHtml: readonly string[];
+};
+
+type PdfPreviewState =
+  | { status: "idle" }
+  | { status: "loading" }
+  | ({ status: "ready" } & PdfPreview)
+  | { status: "error" };
 
 /**
  * Interactive About stage:
@@ -27,10 +40,16 @@ const NAV_GAP = 12;
  *   right beneath the sticky nav + opens the 3D double-sided CV leaflet viewer.
  * - Deliberately scrolling up or down closes the preview back into the portrait.
  */
-export default function AboutStage() {
+export default function AboutStage({
+  statementHtml,
+  paragraphsHtml,
+}: AboutStageProps) {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [active, setActive] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
+  const [pdfPreview, setPdfPreview] = useState<PdfPreviewState>({
+    status: "idle",
+  });
+  const shouldReduceMotion = useHydratedReducedMotion();
 
   const stageRef = useRef<HTMLDivElement>(null);
   const previewOpenRef = useRef(false);
@@ -38,12 +57,63 @@ export default function AboutStage() {
   const armedRef = useRef(false);
   const alignSeqRef = useRef(0);
   const armTimerRef = useRef<number | null>(null);
+  const pdfRequestRef = useRef(0);
+  const pdfInFlightRef = useRef(false);
+  const pdfCacheRef = useRef<PdfPreview | null>(null);
 
-  const pages = site.resumePages;
-  const total = pages.length;
+  // Legacy preview images stay on disk as a graceful fallback when PDF.js
+  // cannot render the PDF (offline, encrypted file, unsupported browser...).
+  const legacyPages = site.resumePages;
   const hasResume = Boolean(site.resumeUrl);
-  const hasPreview = hasResume && total > 0;
+  const hasPreview = hasResume;
   const resumeHref = asset(site.resumeUrl);
+
+  const readyPdf = pdfPreview.status === "ready" ? pdfPreview : null;
+  const usingLegacyFallback = pdfPreview.status === "error" && legacyPages.length > 0;
+  const previewPages: readonly string[] = readyPdf
+    ? readyPdf.pages
+    : usingLegacyFallback
+      ? legacyPages
+      : [];
+  const previewAspect = readyPdf ? readyPdf.aspect : undefined;
+  const previewStatus: "loading" | "ready" | "error" =
+    readyPdf || usingLegacyFallback
+      ? "ready"
+      : pdfPreview.status === "error"
+        ? "error"
+        : "loading";
+  const total = previewPages.length;
+
+  const startPdfPreview = useCallback(() => {
+    if (pdfCacheRef.current) {
+      setPdfPreview({ status: "ready", ...pdfCacheRef.current });
+      return;
+    }
+    if (pdfInFlightRef.current) {
+      setPdfPreview({ status: "loading" });
+      return;
+    }
+
+    const requestId = pdfRequestRef.current + 1;
+    pdfRequestRef.current = requestId;
+    pdfInFlightRef.current = true;
+    setPdfPreview({ status: "loading" });
+
+    // Lazy-load the renderer only after the visitor opens the CV preview.
+    void import("@/lib/pdfPreview")
+      .then(({ loadPdfPreview }) => loadPdfPreview(resumeHref))
+      .then((preview) => {
+        if (pdfRequestRef.current !== requestId) return;
+        pdfCacheRef.current = preview;
+        pdfInFlightRef.current = false;
+        setPdfPreview({ status: "ready", ...preview });
+      })
+      .catch(() => {
+        if (pdfRequestRef.current !== requestId) return;
+        pdfInFlightRef.current = false;
+        setPdfPreview({ status: "error" });
+      });
+  }, [resumeHref]);
 
   const clearArmTimer = useCallback(() => {
     if (armTimerRef.current !== null) {
@@ -123,12 +193,13 @@ export default function AboutStage() {
 
     setActive(0);
     setPreviewOpen(true);
+    startPdfPreview();
 
     // Wait a frame for React to commit the preview layout, then force-scroll.
     window.requestAnimationFrame(() => {
       alignToWhoAmI(seq);
     });
-  }, [alignToWhoAmI, clearArmTimer]);
+  }, [alignToWhoAmI, clearArmTimer, startPdfPreview]);
 
   const goTo = useCallback(
     (nextIndex: number) => {
@@ -214,7 +285,9 @@ export default function AboutStage() {
               transition={{ duration: 0.36, ease: LUXURY_EASE }}
             >
               <ResumeLeaflet
-                pages={pages}
+                pages={previewPages}
+                status={previewStatus}
+                aspect={previewAspect}
                 active={active}
                 onChange={goTo}
                 onClose={closePreview}
@@ -282,36 +355,34 @@ export default function AboutStage() {
       >
         <ScrollShift yFrom={previewOpen ? 0 : 20} yTo={previewOpen ? 0 : -20}>
           <Reveal variant="clip" duration={1.0}>
-            <p
+            <div
               className={cn(
-                "font-medium tracking-[-0.03em] text-balance text-white transition-[font-size,line-height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                "md-content font-medium tracking-[-0.03em] text-balance text-white transition-[font-size,line-height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
                 previewOpen
                   ? "text-[clamp(24px,2.5vw,38px)] leading-[1.08]"
                   : "text-[clamp(34px,4.9vw,64px)] leading-[0.98]",
               )}
-            >
-              {about.statement}
-            </p>
+              dangerouslySetInnerHTML={{ __html: statementHtml }}
+            />
           </Reveal>
         </ScrollShift>
 
-        {about.paragraphs.length ? (
+        {paragraphsHtml.length ? (
           <div
             className={cn(
               "grid border-t border-line transition-[margin,padding,gap] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
               previewOpen ? "mt-5 gap-3.5 pt-4" : "mt-8 gap-5 pt-6",
             )}
           >
-            {about.paragraphs.map((paragraph, index) => (
-              <p
-                key={`${index}-${paragraph}`}
+            {paragraphsHtml.map((paragraph, index) => (
+              <div
+                key={`${index}-${paragraph.slice(0, 32)}`}
                 className={cn(
-                  "body-copy transition-[font-size,line-height] duration-500",
+                  "body-copy md-content transition-[font-size,line-height] duration-500",
                   previewOpen ? "text-[14.5px] leading-[1.58]" : "",
                 )}
-              >
-                {paragraph}
-              </p>
+                dangerouslySetInnerHTML={{ __html: paragraph }}
+              />
             ))}
           </div>
         ) : null}

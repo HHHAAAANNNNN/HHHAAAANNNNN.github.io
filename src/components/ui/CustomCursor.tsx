@@ -5,9 +5,9 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
 } from "framer-motion";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 type CursorMode = "default" | "link" | "text" | "label";
 
@@ -38,7 +38,7 @@ export default function CustomCursor() {
     getFinePointerSnapshot,
     getFinePointerServerSnapshot,
   );
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
   const enabled = hasFinePointer && !shouldReduceMotion;
 
   const [visible, setVisible] = useState(false);

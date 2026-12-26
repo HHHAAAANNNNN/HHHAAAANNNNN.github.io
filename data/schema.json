@@ -6,6 +6,7 @@
       "label": "Profil & Kontak",
       "file": "src/content/data/site.json",
       "type": "single",
+      "preview": true,
       "fields": [
         { "key": "name", "label": "Nama Lengkap", "type": "text" },
         { "key": "shortName", "label": "Nama Pendek (Wordmark)", "type": "text" },
@@ -27,9 +28,10 @@
           "label": "Nama File Download Resume",
           "type": "text"
         },
-        { "key": "siteUrl", "label": "URL Website", "type": "url" },
-        { "key": "githubUrl", "label": "URL GitHub", "type": "url" },
-        { "key": "whatsappUrl", "label": "URL WhatsApp", "type": "url" }
+        { "key": "timeZone", "label": "Zona Waktu (IANA)", "type": "text" },
+        { "key": "siteUrl", "label": "URL Website", "type": "text" },
+        { "key": "githubUrl", "label": "URL GitHub", "type": "text" },
+        { "key": "whatsappUrl", "label": "URL WhatsApp", "type": "text" }
       ]
     },
     {
@@ -40,8 +42,8 @@
       "fields": [
         {
           "key": "statement",
-          "label": "Pernyataan Utama",
-          "type": "textarea"
+          "label": "Pernyataan Utama (Markdown)",
+          "type": "markdown"
         },
         {
           "key": "image",
@@ -50,6 +52,21 @@
           "folder": "public/images/brand"
         },
         { "key": "imageAlt", "label": "Alt Text Foto", "type": "text" }
+      ]
+    },
+    {
+      "id": "approach",
+      "label": "Approach / Cara Kerja",
+      "file": "src/content/data/approach.json",
+      "type": "single",
+      "preview": true,
+      "fields": [
+        { "key": "label", "label": "Label Section", "type": "text" },
+        {
+          "key": "intro",
+          "label": "Pengantar Approach (Markdown)",
+          "type": "markdown"
+        }
       ]
     },
     {
@@ -73,6 +90,7 @@
           "type": "image",
           "folder": "public/images/works"
         },
+        { "key": "coverAlt", "label": "Alt Text Cover", "type": "text" },
         {
           "key": "gallery",
           "label": "Galeri Proyek",
@@ -80,7 +98,7 @@
           "folder": "public/images/works"
         },
         { "key": "tags", "label": "Teknologi / Tags", "type": "tags" },
-        { "key": "livePreview", "label": "Link Live Preview", "type": "url" },
+        { "key": "livePreview", "label": "Link Live Preview", "type": "text" },
         {
           "key": "livePreviewLabel",
           "label": "Label Live Preview",
@@ -100,7 +118,11 @@
         { "key": "period", "label": "Periode", "type": "text" },
         { "key": "start", "label": "Tahun Mulai", "type": "text" },
         { "key": "end", "label": "Tahun Selesai", "type": "text" },
-        { "key": "description", "label": "Deskripsi", "type": "textarea" }
+        {
+          "key": "description",
+          "label": "Deskripsi (Markdown)",
+          "type": "markdown"
+        }
       ]
     },
     {

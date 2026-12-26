@@ -4,6 +4,7 @@ import Parallax from "@/components/ui/Parallax";
 import type { CaseBlock } from "@/types";
 import ChatDemo from "./ChatDemo";
 import { asset } from "@/lib/asset";
+import { renderMarkdownBlock } from "@/lib/markdown";
 
 type CaseBodyProps = {
   blocks: CaseBlock[];
@@ -37,9 +38,12 @@ export default function CaseBody({ blocks }: CaseBodyProps) {
                       {block.heading}
                     </h2>
                   </div>
-                  <p className="body-copy max-w-[68ch] text-[clamp(17px,1.6vw,20px)]">
-                    {block.text}
-                  </p>
+                  <div
+                    className="body-copy md-content max-w-[68ch] text-[clamp(17px,1.6vw,20px)]"
+                    dangerouslySetInnerHTML={{
+                      __html: renderMarkdownBlock(block.text),
+                    }}
+                  />
                 </div>
               </section>
             </Reveal>

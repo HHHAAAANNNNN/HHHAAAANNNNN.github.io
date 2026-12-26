@@ -1,6 +1,7 @@
 import Reveal from "@/components/ui/Reveal";
 import { experience } from "@/content/experience";
 import { experienceCopy } from "@/content/home";
+import { renderMarkdownBlock } from "@/lib/markdown";
 
 export default function Experience() {
   if (!experience.length) return null;
@@ -76,9 +77,12 @@ export default function Experience() {
                       </p>
                     ) : null}
                     {item.description ? (
-                      <p className="body-copy mt-4 text-[16px]">
-                        {item.description}
-                      </p>
+                      <div
+                        className="body-copy md-content text-[16px]"
+                        dangerouslySetInnerHTML={{
+                          __html: renderMarkdownBlock(item.description),
+                        }}
+                      />
                     ) : null}
                   </div>
                 </li>

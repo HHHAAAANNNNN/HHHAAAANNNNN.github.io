@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 type MarqueeProps<T> = {
@@ -31,10 +31,14 @@ export default function Marquee<T>({
     >
       <div className="marquee__track">
         <div className="marquee__group">
-          {items.map((item, index) => renderItem(item, index))}
+          {items.map((item, index) => (
+            <Fragment key={index}>{renderItem(item, index)}</Fragment>
+          ))}
         </div>
         <div className="marquee__group" aria-hidden="true">
-          {items.map((item, index) => renderItem(item, index))}
+          {items.map((item, index) => (
+            <Fragment key={index}>{renderItem(item, index)}</Fragment>
+          ))}
         </div>
       </div>
     </div>

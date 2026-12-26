@@ -1,18 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "iconoir-react";
 import { approach } from "@/content/approach";
 import { approachCopy } from "@/content/home";
 import { cn } from "@/lib/cn";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 const phases = approach.phases;
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function ApproachCarousel() {
   const [active, setActive] = useState(0);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
   const phase = phases[active] ?? phases[0];
 
   if (!phase) return null;

@@ -3,11 +3,11 @@
 import type { ReactNode } from "react";
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 const LUXURY_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -28,7 +28,7 @@ export default function HeroMotion({
   metaGrid,
   scrollHint,
 }: HeroMotionProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
   const { scrollY } = useScroll();
 
   const smoothY = useSpring(scrollY, {

@@ -4,6 +4,7 @@ import "./globals.css";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import MotionProvider from "@/components/layout/MotionProvider";
+import GitaraPreview from "@/components/system/GitaraPreview";
 import { site } from "@/content/site";
 import { asset } from "@/lib/asset";
 
@@ -102,6 +103,7 @@ export default function RootLayout({
           <Nav />
           <main id="main">{children}</main>
           <Footer />
+          <GitaraPreview />
         </MotionProvider>
       </body>
     </html>

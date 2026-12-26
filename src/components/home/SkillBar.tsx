@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 type SkillBarProps = {
   name: string;
@@ -18,7 +19,7 @@ export default function SkillBar({
   ariaSuffix,
   delay = 0,
 }: SkillBarProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
 
   return (
     <div

@@ -3,9 +3,11 @@ import SectionHeader from "@/components/layout/SectionHeader";
 import ApproachCarousel from "./ApproachCarousel";
 import { approach } from "@/content/approach";
 import { approachCopy } from "@/content/home";
+import { renderMarkdownBlock } from "@/lib/markdown";
 
 export default function Approach() {
   if (!approach.phases.length) return null;
+  const introHtml = renderMarkdownBlock(approach.intro);
 
   return (
     <section id="approach" className="section scroll-mt-20">
@@ -14,6 +16,7 @@ export default function Approach() {
           <SectionHeader
             number="01"
             label={approach.label}
+            labelGitara="approach.label"
             tagline={approachCopy.tagline}
             title={
               <>
@@ -22,7 +25,7 @@ export default function Approach() {
                 {approachCopy.titleLines[1]}
               </>
             }
-            description={approach.intro}
+            descriptionHtml={introHtml}
           />
         </Reveal>
         <Reveal delay={0.08}>

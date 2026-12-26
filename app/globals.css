@@ -224,6 +224,13 @@ img {
   text-transform: uppercase;
 }
 
+/* Keep long uppercase headings inside the 280px gutter at 320px devices. */
+@media (max-width: 340px) {
+  .h2-display {
+    font-size: clamp(40px, 12.5vw, 44px);
+  }
+}
+
 .h2-display--tight {
   line-height: 0.84;
 }
@@ -233,6 +240,63 @@ img {
   font-size: clamp(16px, 1.25vw, 18px);
   line-height: 1.56;
   color: var(--text-muted);
+}
+
+/* Safe Markdown output (marked + allowlist sanitizer) */
+.md-content > * {
+  margin: 0;
+}
+
+.md-content > * + * {
+  margin-top: 1em;
+}
+
+.md-content a {
+  color: var(--accent-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.md-content strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.md-content ul,
+.md-content ol {
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.md-content ol {
+  list-style: decimal;
+}
+
+.md-content li + li {
+  margin-top: 0.35em;
+}
+
+.md-content blockquote {
+  padding-left: 1em;
+  border-left: 1px solid var(--text-primary);
+}
+
+.md-content code {
+  padding: 0.1em 0.35em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--surface);
+}
+
+.md-content pre {
+  overflow-x: auto;
+  padding: 1em;
+  background: var(--surface);
+}
+
+.md-content pre code {
+  padding: 0;
+  background: transparent;
 }
 
 /* Pills & links

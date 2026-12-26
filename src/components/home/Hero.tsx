@@ -11,18 +11,21 @@ const meta = [
     iconClass: "text-pin",
     label: hero.metaLabels.location,
     value: site.location,
+    gitara: "site.location",
   },
   {
     icon: Globe,
     iconClass: "text-white",
     label: hero.metaLabels.availability,
     value: site.availability,
+    gitara: "site.availability",
   },
   {
     icon: CheckCircle,
     iconClass: "text-verified",
     label: hero.metaLabels.role,
     value: site.role,
+    gitara: "site.role",
   },
 ] as const;
 
@@ -38,7 +41,10 @@ export default function Hero() {
       }
       taglineRow={
         <div className="grid gap-5 border-t border-line pt-5 sm:pt-6 lg:grid-cols-12 lg:items-end">
-          <p className="text-[clamp(11px,3.9vw,30px)] leading-[1.05] font-semibold tracking-[-0.025em] whitespace-nowrap text-white lg:col-span-8 lg:text-[clamp(18px,2.05vw,28px)]">
+          <p
+            data-gitara="site.tagline"
+            className="text-[clamp(11px,3.9vw,30px)] leading-[1.05] font-semibold tracking-[-0.025em] whitespace-nowrap text-white lg:col-span-8 lg:text-[clamp(18px,2.05vw,28px)]"
+          >
             {site.tagline}
           </p>
           <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
@@ -78,7 +84,10 @@ export default function Hero() {
                   <p className="text-[13px] font-semibold tracking-[0.04em] text-white uppercase">
                     {item.label}
                   </p>
-                  <p className="mt-1 text-[14px] leading-snug text-muted">
+                  <p
+                    data-gitara={item.gitara}
+                    className="mt-1 text-[14px] leading-snug text-muted"
+                  >
                     {item.value}
                   </p>
                 </div>

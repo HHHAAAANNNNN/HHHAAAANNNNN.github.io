@@ -3,11 +3,11 @@
 import { useRef, type ReactNode } from "react";
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 type ScrollShiftProps = {
   children: ReactNode;
@@ -38,7 +38,7 @@ export default function ScrollShift({
   offset = ["start end", "end start"],
 }: ScrollShiftProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset,
