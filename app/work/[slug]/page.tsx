@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import CTA from "@/components/home/CTA";
+import HowItWorks from "@/components/work/HowItWorks";
+import Documentation from "@/components/work/Documentation";
+import ChatDemo from "@/components/work/ChatDemo";
 import BeforeAfterSlider from "@/components/work/BeforeAfterSlider";
 import CaseBody from "@/components/work/CaseBody";
 import CaseStudyHeader from "@/components/work/CaseStudyHeader";
@@ -74,6 +77,16 @@ export default async function WorkPage({ params }: WorkPageProps) {
         <MetaRow work={work} />
         <ProjectMetrics metrics={work.metrics} />
         <CaseBody blocks={work.body} />
+        <HowItWorks steps={work.howItWorks} />
+        <Documentation images={work.documentation} />
+        {work.demoEnabled ? (
+          <section
+            className="mt-14 sm:mt-20"
+            aria-label="Spendly interactive demo"
+          >
+            <ChatDemo />
+          </section>
+        ) : null}
         {work.caseStudy ? (
           <CaseStudyNarrative caseStudy={work.caseStudy} />
         ) : null}
