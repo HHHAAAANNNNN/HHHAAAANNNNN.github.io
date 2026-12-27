@@ -474,6 +474,10 @@ img {
   will-change: transform;
 }
 
+.marquee__track--reverse {
+  animation-direction: reverse;
+}
+
 .marquee:hover .marquee__track {
   animation-play-state: paused;
 }
@@ -545,4 +549,6 @@ img {
   .marquee__track {
     animation: none !important;
   }
+  .marquee { overflow-x: auto; }
+  .marquee__group[aria-hidden="true"] { display: none; }
 }
