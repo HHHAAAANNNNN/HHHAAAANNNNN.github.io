@@ -247,7 +247,11 @@ export default function AboutStage({
 
     // Fallback in case the browser tab was backgrounded during scroll animation.
     const fallbackArm = window.setTimeout(() => {
-      if (seq === alignSeqRef.current && previewOpenRef.current && !armedRef.current) {
+      if (
+        seq === alignSeqRef.current &&
+        previewOpenRef.current &&
+        !armedRef.current
+      ) {
         openedScrollYRef.current = window.scrollY;
         armedRef.current = true;
       }
@@ -366,7 +370,9 @@ export default function AboutStage({
                   </div>
                   <figcaption className="micro flex items-center justify-between gap-4 border-x border-b border-line px-4 py-3">
                     <span>{aboutCopy.figureCaptionLeft}</span>
-                    <span>{aboutCopy.figureCaptionRight}</span>
+                    <span>
+                      {about.imageCaption || aboutCopy.figureCaptionRight}
+                    </span>
                   </figcaption>
                 </figure>
               </Reveal>
@@ -472,10 +478,7 @@ export default function AboutStage({
             <a
               href={resumeHref}
               download={resumeDownloadName}
-              className={cn(
-                "btn-pill",
-                previewOpen ? "btn-pill--compact" : "",
-              )}
+              className={cn("btn-pill", previewOpen ? "btn-pill--compact" : "")}
             >
               {aboutCopy.resumeDownloadLabel}
               <Download

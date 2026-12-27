@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { ArrowUpRight } from "iconoir-react";
 import BrandIcon from "@/components/ui/BrandIcon";
 import Reveal from "@/components/ui/Reveal";
@@ -43,15 +45,31 @@ export default function CTA() {
         </h2>
 
         <div className="mt-10 grid gap-8 border-t border-line pt-7 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="max-w-[34ch] text-[clamp(20px,2.2vw,28px)] leading-[1.2] text-white">
-              {ctaCopy.supporting}
-            </p>
-            <p className="body-copy mt-4">{ctaCopy.supportingSecondary}</p>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center lg:col-span-7">
+            {site.profileImage ? (
+              <div className="relative aspect-[2/3] w-32 shrink-0 overflow-hidden border border-line sm:w-40">
+                <Image
+                  src={asset(site.profileImage)}
+                  alt={site.name}
+                  fill
+                  sizes="160px"
+                  className="object-cover"
+                />
+              </div>
+            ) : null}
+            <div>
+              <p className="max-w-[34ch] text-[clamp(20px,2.2vw,28px)] leading-[1.2] text-white">
+                {ctaCopy.supporting}
+              </p>
+              <p className="body-copy mt-4">{ctaCopy.supportingSecondary}</p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
-            <Link href={site.nav.contactHref} className="btn-pill btn-pill--solid">
+            <Link
+              href={site.nav.contactHref}
+              className="btn-pill btn-pill--solid"
+            >
               {ctaCopy.button}
               <ArrowUpRight width={16} height={16} aria-hidden="true" />
             </Link>
@@ -61,13 +79,17 @@ export default function CTA() {
         <div className="mt-12 grid gap-8 border-t border-line pt-7 lg:grid-cols-12 lg:items-end">
           <div className="grid gap-5 sm:grid-cols-3 lg:col-span-7">
             <div>
-              <p className="micro">{ctaCopy.locationPrefix.replace(/\s*\/\s*$/, "")}</p>
+              <p className="micro">
+                {ctaCopy.locationPrefix.replace(/\s*\/\s*$/, "")}
+              </p>
               <p className="mt-1.5 text-[15px] leading-snug text-white">
                 {site.location}
               </p>
             </div>
             <div>
-              <p className="micro">{ctaCopy.rolePrefix.replace(/\s*\/\s*$/, "")}</p>
+              <p className="micro">
+                {ctaCopy.rolePrefix.replace(/\s*\/\s*$/, "")}
+              </p>
               <p className="mt-1.5 text-[15px] leading-snug text-white">
                 {site.role}
               </p>
