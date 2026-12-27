@@ -1,214 +1,176 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowUpRight } from "iconoir-react";
+import {
+  initialSpendlyState,
+  runSpendlyCommand,
+  rupiah,
+  spendlyCommands,
+} from "@/lib/spendlyDemo";
 
 type Message = { id: number; from: "you" | "bot"; text: string };
-type Entry = { id: number; kind: "Expense" | "Income"; amount: number; note: string };
 
-type ChatDemoProps = {
-  apiUrl: string;
-  sheetUrl?: string;
-};
-
-const GUIDE = [
-  "Welcome! Quick guide:",
-  "• out 25000 lunch — record an expense",
-  "• in 5000000 salary — record income",
-  "• /help — show this guide",
-].join("\n");
-
-const rupiah = (value: number) => `Rp${value.toLocaleString("en-US")}`;
-
-/**
- * A WhatsApp-style chatroom that mimics the bot's replies locally and also
- * forwards each recorded message to the demo API, so the real bot never hits
- * WhatsApp API limits.
- */
-export default function ChatDemo({ apiUrl, sheetUrl }: ChatDemoProps) {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: 0,
-      from: "bot",
-      text: "Demo chat. Send /register to whitelist this demo number.",
-    },
-  ]);
-  const [entries, setEntries] = useState<Entry[]>([]);
-  const [registered, setRegistered] = useState(false);
+export default function ChatDemo() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [state, setState] = useState(initialSpendlyState);
   const [draft, setDraft] = useState("");
-  const idRef = useRef(1);
   const logRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const el = logRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages]);
 
-  function forward(message: string) {
-    // Fire-and-forget: the demo API forwards to the demo Google Sheet.
-    void fetch(apiUrl, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ sender: "demo", name: "Demo", message }),
-    }).catch(() => {});
-  }
-
-  function reply(text: string) {
-    const id = idRef.current++;
-    window.setTimeout(
-      () => setMessages((prev) => [...prev, { id, from: "bot", text }]),
-      450,
-    );
-  }
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const text = draft.trim();
+  function send(command: string) {
+    const text = command.trim();
     if (!text) return;
     setDraft("");
-    setMessages((prev) => [...prev, { id: idRef.current++, from: "you", text }]);
-
-    const lower = text.toLowerCase();
-
-    if (lower === "/register") {
-      setRegistered(true);
-      reply(`Your number is whitelisted.\n\n${GUIDE}`);
-      return;
-    }
-    if (!registered) {
-      reply("This number is not registered yet. Send /register first.");
-      return;
-    }
-    if (lower === "/help") {
-      reply(GUIDE);
-      return;
-    }
-
-    const match = text.match(/^(out|in)\s+(\d+)\s*(.*)$/i);
-    if (!match) {
-      reply("I did not understand that. Send /help to see the keywords.");
-      return;
-    }
-
-    const kind = match[1].toLowerCase() === "out" ? "Expense" : "Income";
-    const amount = Number(match[2]);
-    const note = match[3] || "-";
-    setEntries((prev) => [...prev, { id: idRef.current++, kind, amount, note }]);
-    forward(text);
-    reply(
-      `Recorded: ${kind} ${rupiah(amount)} (${note}).\nSent to your Google Sheet.`,
-    );
+    const result = runSpendlyCommand(state, text);
+    setState(result.state);
+    setMessages((prev) => [
+      ...prev,
+      { id: prev.length, from: "you", text },
+      ...(result.reply
+        ? [{ id: prev.length + 1, from: "bot" as const, text: result.reply }]
+        : []),
+    ]);
   }
-
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    send(draft);
+  }
+  const total = state.entries.reduce((sum, entry) => sum + entry.amount, 0);
   return (
     <div className="container-page">
-      <div className="mx-auto grid max-w-[1100px] gap-5 lg:grid-cols-2">
-        <div className="flex h-[480px] flex-col overflow-hidden border border-line bg-surface">
-          <div className="flex items-center gap-3 border-b border-line bg-[#111] px-4 py-3">
-            <span
-              aria-hidden="true"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#22C55E] text-[13px] font-bold text-black"
-            >
-              $
-            </span>
-            <div>
-              <p className="text-[14px] font-semibold text-white">
-                Financial Tracker Bot
-              </p>
-              <p className="text-[11px] text-dim">demo chat / mimics WhatsApp</p>
+      <div className="mx-auto max-w-[1100px]">
+        <h2 className="border-b border-line pb-4 text-[clamp(30px,4.4vw,48px)] font-semibold tracking-[-0.025em] text-white">
+          Interactive Demo
+        </h2>
+        <p className="body-copy mt-4">
+          Type /register to start. This is a local simulation; nothing is sent
+          to WhatsApp or Google Sheets. Reload to reset.
+        </p>
+        <div className="mt-6 grid gap-5 lg:grid-cols-2">
+          <div className="flex h-[610px] flex-col overflow-hidden border border-line bg-surface">
+            <div className="flex items-center gap-3 border-b border-line bg-[#111] px-4 py-3">
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#22c55e] text-sm font-bold text-black"
+              >
+                $
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-white">SPENDLY</p>
+                <p className="text-[11px] text-dim">
+                  Financial Tracker Bot · Simulation
+                </p>
+              </div>
             </div>
-          </div>
-
-          <div
-            ref={logRef}
-            className="flex flex-1 flex-col gap-2 overflow-y-auto bg-[#0b0b0b] p-4"
-            aria-live="polite"
-          >
-            {messages.map((m) => (
-              <p
-                key={m.id}
-                className={
-                  m.from === "you"
-                    ? "max-w-[82%] self-end rounded-[10px] rounded-tr-none bg-[#0f5132] px-3 py-2 text-[14px] leading-snug whitespace-pre-line text-white"
-                    : "max-w-[82%] self-start rounded-[10px] rounded-tl-none bg-[#1f1f1f] px-3 py-2 text-[14px] leading-snug whitespace-pre-line text-white"
-                }
+            <div
+              ref={logRef}
+              className="flex flex-1 flex-col gap-3 overflow-y-auto bg-[#0b0b0b] p-4"
+              aria-live="polite"
+              role="log"
+            >
+              {messages.length === 0 ? (
+                <p className="m-auto text-center text-sm text-muted">
+                  Type /register to begin.
+                </p>
+              ) : null}
+              {messages.map((message) => (
+                <p
+                  key={message.id}
+                  className={`max-w-[90%] rounded-lg px-3 py-2 text-sm leading-snug whitespace-pre-line text-white ${message.from === "you" ? "self-end bg-[#0f5132]" : "self-start bg-[#1f1f1f]"}`}
+                >
+                  {message.text}
+                </p>
+              ))}
+            </div>
+            {state.registered ? (
+              <div
+                className="flex flex-wrap gap-2 border-t border-line p-3"
+                aria-label="Suggested commands"
               >
-                {m.text}
-              </p>
-            ))}
-          </div>
-
-          <form
-            onSubmit={handleSubmit}
-            className="flex items-center gap-2 border-t border-line bg-[#111] p-3"
-          >
-            <label htmlFor="chat-demo-input" className="sr-only">
-              Message
-            </label>
-            <input
-              id="chat-demo-input"
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              autoComplete="off"
-              placeholder="Type a message, e.g. /register"
-              className="min-w-0 flex-1 rounded-full border border-line bg-surface px-4 py-2.5 text-[14px] text-white placeholder:text-dim focus:border-white focus:outline-none"
-            />
-            <button type="submit" className="btn-pill btn-pill--compact">
-              Send
-            </button>
-          </form>
-        </div>
-
-        <div className="flex h-[480px] flex-col overflow-hidden border border-line bg-surface">
-          <div className="flex items-center justify-between border-b border-line px-4 py-3">
-            <p className="micro">Demo Google Sheet</p>
-            {sheetUrl ? (
-              <a
-                href={sheetUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-arrow text-[12px]"
-              >
-                Open
-                <ArrowUpRight width={14} height={14} aria-hidden="true" />
-              </a>
+                {spendlyCommands.map((command) => (
+                  <button
+                    key={command}
+                    type="button"
+                    className="btn-pill btn-pill--compact normal-case"
+                    onClick={() => send(command)}
+                  >
+                    {command}
+                  </button>
+                ))}
+              </div>
             ) : null}
+            <form
+              onSubmit={handleSubmit}
+              className="flex gap-2 border-t border-line bg-[#111] p-3"
+            >
+              <label htmlFor="chat-demo-input" className="sr-only">
+                Message
+              </label>
+              <input
+                id="chat-demo-input"
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                autoComplete="off"
+                placeholder={
+                  state.registered ? "Enter a command" : "Type /register"
+                }
+                className="min-w-0 flex-1 rounded-full border border-line bg-surface px-4 py-2.5 text-sm text-white placeholder:text-dim focus:border-white focus:outline-none"
+              />
+              <button type="submit" className="btn-pill btn-pill--compact">
+                Send
+              </button>
+            </form>
           </div>
-          {sheetUrl ? (
-            <iframe
-              title="Demo Google Sheet"
-              src={sheetUrl}
-              className="h-full w-full flex-1 bg-white"
-              loading="lazy"
-            />
-          ) : (
+          <div className="flex min-h-[350px] flex-col overflow-hidden border border-line bg-surface lg:h-[610px]">
+            <div className="border-b border-line px-4 py-3">
+              <p className="micro">Demo Dashboard</p>
+            </div>
+            <div className="grid grid-cols-2 gap-px border-b border-line bg-line">
+              <div className="bg-surface p-4">
+                <p className="micro">Total expenses</p>
+                <p className="mt-2 text-xl font-semibold text-white">
+                  {rupiah(total)}
+                </p>
+              </div>
+              <div className="bg-surface p-4">
+                <p className="micro">Transactions</p>
+                <p className="mt-2 text-xl font-semibold text-white">
+                  {state.entries.length}
+                </p>
+              </div>
+            </div>
             <div className="flex-1 overflow-auto p-4">
-              <table className="w-full text-left text-[13px] text-white">
+              <table className="w-full text-left text-sm text-white">
                 <thead className="micro">
                   <tr>
-                    <th className="pb-2 font-medium">Type</th>
-                    <th className="pb-2 font-medium">Amount</th>
-                    <th className="pb-2 font-medium">Note</th>
+                    <th className="pb-3">Category</th>
+                    <th className="pb-3">Amount</th>
+                    <th className="pb-3">Method</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {entries.map((e) => (
-                    <tr key={e.id} className="border-t border-line">
-                      <td className="py-2">{e.kind}</td>
-                      <td className="py-2 tabular-nums">{rupiah(e.amount)}</td>
-                      <td className="py-2">{e.note}</td>
+                  {state.entries.map((entry, i) => (
+                    <tr key={i} className="border-t border-line">
+                      <td className="py-3">{entry.category}</td>
+                      <td className="py-3 tabular-nums">
+                        {rupiah(entry.amount)}
+                      </td>
+                      <td className="py-3">{entry.method}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              {entries.length === 0 ? (
-                <p className="mt-4 text-[13px] text-dim">
-                  Records sent from the chat show up here.
-                </p>
+              {!state.entries.length ? (
+                <p className="mt-4 text-sm text-dim">No transactions yet.</p>
               ) : null}
             </div>
-          )}
+            <p className="border-t border-line px-4 py-3 text-xs text-muted">
+              Local demo · {state.quota}/15 requests remaining
+            </p>
+          </div>
         </div>
       </div>
     </div>

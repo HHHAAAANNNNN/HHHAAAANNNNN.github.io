@@ -24,7 +24,7 @@ export default function WorkCard({
       className="group block"
     >
       <div className="relative aspect-[960/459] overflow-hidden border border-line bg-surface">
-        {work.coverVideo ? (
+        {work.coverVideo && !work.headerImages.length ? (
           <CoverVideo
             video={work.coverVideo}
             index={String(works.indexOf(work) + 1).padStart(2, "0")}
@@ -39,7 +39,7 @@ export default function WorkCard({
             alt={work.coverAlt}
             fill
             sizes={sizes}
-            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+            className={`${work.demoEnabled ? "object-contain" : "object-cover"} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]`}
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center px-6 text-center">

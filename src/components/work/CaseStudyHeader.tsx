@@ -88,54 +88,89 @@ export default function CaseStudyHeader({ work }: { work: Work }) {
         </div>
       </div>
 
-      <figure className="container-page relative mt-10 sm:mt-14">
-        <div className="relative aspect-[960/459] overflow-hidden border border-line bg-[#080808]">
-          {work.coverVideo ? (
-            <CoverVideo
-              video={work.coverVideo}
-              index={String(works.indexOf(work) + 1).padStart(2, "0")}
-              total={String(works.length).padStart(2, "0")}
-              category={work.category}
-              ariaLabel={work.coverAlt}
-            />
-          ) : !hasCover ? (
-            <div className="flex h-full w-full items-center justify-center px-6 text-center">
-              <span className="micro text-muted normal-case">
-                {workIndex.coverPlaceholder}
-              </span>
-            </div>
-          ) : isSvg ? (
-            <Image
-              src={asset(work.cover)}
-              alt={work.coverAlt}
-              fill
-              priority
-              sizes="(max-width: 1260px) 100vw, 1200px"
-              className="object-contain"
-            />
-          ) : (
-            <Parallax
-              className="h-full w-full"
-              offset={16}
-              scaleFrom={1.18}
-              scaleTo={1.12}
+      {work.headerImages.length ? (
+        <div
+          className={`container-page relative mt-10 grid gap-5 sm:mt-14 ${work.headerImages.length > 1 ? "sm:grid-cols-2" : ""}`}
+        >
+          {work.headerImages.map((image) => (
+            <figure
+              key={image.src}
+              className={work.demoEnabled ? "mx-auto w-full max-w-[360px]" : ""}
             >
+              <div
+                className={`relative overflow-hidden border border-line bg-[#080808] ${work.demoEnabled ? "aspect-[1080/2340]" : "aspect-video"}`}
+              >
+                <Image
+                  src={asset(image.src)}
+                  alt={image.alt}
+                  fill
+                  priority
+                  sizes={
+                    work.demoEnabled
+                      ? "(max-width: 640px) 100vw, 360px"
+                      : "(max-width: 1260px) 100vw, 1200px"
+                  }
+                  className="object-contain"
+                />
+              </div>
+              {image.caption ? (
+                <figcaption className="micro mt-3 normal-case">
+                  {image.caption}
+                </figcaption>
+              ) : null}
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <figure className="container-page relative mt-10 sm:mt-14">
+          <div className="relative aspect-[960/459] overflow-hidden border border-line bg-[#080808]">
+            {work.coverVideo ? (
+              <CoverVideo
+                video={work.coverVideo}
+                index={String(works.indexOf(work) + 1).padStart(2, "0")}
+                total={String(works.length).padStart(2, "0")}
+                category={work.category}
+                ariaLabel={work.coverAlt}
+              />
+            ) : !hasCover ? (
+              <div className="flex h-full w-full items-center justify-center px-6 text-center">
+                <span className="micro text-muted normal-case">
+                  {workIndex.coverPlaceholder}
+                </span>
+              </div>
+            ) : isSvg ? (
               <Image
                 src={asset(work.cover)}
                 alt={work.coverAlt}
                 fill
                 priority
                 sizes="(max-width: 1260px) 100vw, 1200px"
-                className="object-cover"
+                className="object-contain"
               />
-            </Parallax>
-          )}
-        </div>
-        <figcaption className="micro mt-3 flex items-center justify-between gap-4">
-          <span>{workIndex.coverCaption}</span>
-          {work.year ? <span>{work.year}</span> : null}
-        </figcaption>
-      </figure>
+            ) : (
+              <Parallax
+                className="h-full w-full"
+                offset={16}
+                scaleFrom={1.18}
+                scaleTo={1.12}
+              >
+                <Image
+                  src={asset(work.cover)}
+                  alt={work.coverAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1260px) 100vw, 1200px"
+                  className="object-cover"
+                />
+              </Parallax>
+            )}
+          </div>
+          <figcaption className="micro mt-3 flex items-center justify-between gap-4">
+            <span>{workIndex.coverCaption}</span>
+            {work.year ? <span>{work.year}</span> : null}
+          </figcaption>
+        </figure>
+      )}
     </header>
   );
 }

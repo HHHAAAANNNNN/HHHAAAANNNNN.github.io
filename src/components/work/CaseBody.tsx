@@ -53,7 +53,7 @@ export default function CaseBody({ blocks }: CaseBodyProps) {
         if (block.type === "demo") {
           return (
             <Reveal key={`${block.type}-${index}`}>
-              <ChatDemo apiUrl={block.apiUrl} sheetUrl={block.sheetUrl || undefined} />
+              <ChatDemo />
             </Reveal>
           );
         }
