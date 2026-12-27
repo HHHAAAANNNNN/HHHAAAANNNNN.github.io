@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { CoverVideo as CoverVideoData } from "@/types";
+import { asset } from "@/lib/asset";
 
 type CoverVideoProps = {
   video: CoverVideoData;
@@ -37,7 +38,9 @@ export default function CoverVideo({
     const el = ref.current;
     if (!el) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     if (playing && !reduce) {
       el.play().catch(() => {});
@@ -65,7 +68,7 @@ export default function CoverVideo({
     >
       <video
         ref={ref}
-        src={video.src}
+        src={asset(video.src)}
         muted
         loop
         playsInline

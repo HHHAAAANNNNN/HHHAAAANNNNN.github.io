@@ -17,4 +17,5 @@ export const about: About = {
     .filter((fact) => fact.label !== "" || fact.value !== ""),
   image: text(raw.image),
   imageAlt: text(raw.imageAlt),
+  imageCaption: text(raw.imageCaption),
 };

@@ -6,6 +6,7 @@ import Experience from "@/components/home/Experience";
 import Hero from "@/components/home/Hero";
 import ImageMarquee from "@/components/home/ImageMarquee";
 import Portfolio from "@/components/home/Portfolio";
+import ProfilePhoto from "@/components/home/ProfilePhoto";
 import QuoteGallery from "@/components/home/QuoteGallery";
 import Recognition from "@/components/home/Recognition";
 import Services from "@/components/home/Services";
@@ -16,6 +17,7 @@ export default function HomePage() {
     <>
       <Hero />
       <div className="canvas-curtain relative z-10 border-t border-line">
+        <ProfilePhoto />
         <Approach />
         <ClientMarquee />
         <Portfolio />

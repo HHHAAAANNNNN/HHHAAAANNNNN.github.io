@@ -6,7 +6,7 @@
     "date": "November 2025",
     "year": "2025",
     "client": "Telkom University — Capstone",
-    "duration": "10 Months (Mar 2025 — Jan 2026)",
+    "duration": "Mar 2025 – Jan 2026",
     "summary": "An offline Android app that turns the phone camera into spoken road-hazard guidance for blind and low-vision users in Indonesia. The APK is available from the AI TunaNetra web app.",
     "cover": "/images/works/yolo-v4-plothole-detection-cover.svg",
     "coverAlt": "AITUNANETRA background video frame with project title",
@@ -22,21 +22,9 @@
         "text": "The app is free, about 130 MB, and works fully offline. It follows three steps. First it sees: the camera scans the path ahead and a YOLO-based detector spots potholes, vehicles, and other obstacles. Then it processes on the device: TensorFlow Lite runs everything locally, so no data leaves the phone and no connection is needed. Finally it speaks: guidance is announced in Indonesian speech instead of simple beeps."
       },
       {
-        "type": "image",
-        "src": "/images/works/yolo-v4-plothole-detection-map.svg",
-        "alt": "System map showing camera feed, detection model, voice alert, and safe route",
-        "caption": "From camera input to a single spoken cue."
-      },
-      {
         "type": "prose",
         "heading": "Refining the Solution",
         "text": "The detector reaches roughly 70% accuracy in testing. The app was tried with students at a special-needs school and with a blind community in Surabaya, and it scored 79.6% on the QUIM usability measure, rated Good. The companion web app is built for screen readers, supports large text, and includes a short questionnaire so users can send feedback."
-      },
-      {
-        "type": "image",
-        "src": "/images/editorial/field-demo.jpg",
-        "alt": "AI TunaNetra field demonstration preview",
-        "caption": "Testing the assistive flow with students and teachers."
       },
       {
         "type": "prose",
@@ -47,12 +35,6 @@
         "type": "prose",
         "heading": "CONCLUSION",
         "text": "Accessibility is not a final polish pass; it shapes the architecture. Designing the voice layer and the model latency together made the app useful in the moment, not just impressive in a demo."
-      },
-      {
-        "type": "image",
-        "src": "/images/works/yolo-v4-plothole-detection-outcome.svg",
-        "alt": "Outcome card reading on-device guidance for low vision",
-        "caption": "On-device guidance, built for low-vision users."
       }
     ],
     "tags": [
@@ -72,7 +54,25 @@
       "frame": 3,
       "title": "AITUNANETRA",
       "label": "THESIS / CASE STUDY / 2024"
-    }
+    },
+    "howItWorks": [
+      "Open the camera page in the app.",
+      "The YOLOv4 model detects potholes using training data from 2,000+ images.",
+      "Voice and haptic alerts communicate how far the user is from a pothole.",
+      "The user receives feedback to choose a safer route."
+    ],
+    "documentation": [
+      {
+        "src": "/images/revision-v2/guiding.webp",
+        "alt": "Farhan guiding VIPs about the app usability / 2025",
+        "caption": "Farhan guiding VIPs about the app usability / 2025"
+      },
+      {
+        "src": "/images/revision-v2/aitunanetra.webp",
+        "alt": "Farhan and team with VIPs and their teacher / 2025",
+        "caption": "Farhan and team with VIPs and their teacher / 2025"
+      }
+    ]
   },
   {
     "slug": "kominfo-meeting-room",
@@ -81,10 +81,10 @@
     "date": "October 2025",
     "year": "2025",
     "client": "Diskominfo Probolinggo — Internship",
-    "duration": "7 Months",
+    "duration": "Apr – Nov 2025",
     "summary": "An internship project: a centralised room-booking platform that replaced manual scheduling, prevented double bookings, and made facility verification traceable.",
-    "cover": "/images/works/kominfo-meeting-room-cover.svg",
-    "coverAlt": "Dark editorial cover for the Kominfo meeting room reservation system",
+    "cover": "/images/revision-v2/kominfo-preview.webp",
+    "coverAlt": "KOMINFO project preview",
     "body": [
       {
         "type": "prose",
@@ -97,48 +97,63 @@
         "text": "I mapped the booking journey with government staff, then translated the manual rules into a small set of states: requested, approved, checked-in, completed, and released. The interface uses a calendar as the primary navigation, keeps the next action close to the booking, and exposes role-based controls only when they are relevant."
       },
       {
-        "type": "image",
-        "src": "/images/works/kominfo-meeting-room-map.svg",
-        "alt": "System map for the meeting room reservation flow",
-        "caption": "Request, smart validation, RBAC, and QR check-in."
-      },
-      {
         "type": "prose",
         "heading": "Refining the Solution",
-        "text": "The Laravel and MySQL backend adds smart validation to reject overlapping slots before they are written. Email OTP handles sign-in, RBAC separates employees, room owners, and administrators, and QR-based check-in closes the loop between a reservation and actual room use. Bootstrap 5 keeps the interface fast on the office network."
-      },
-      {
-        "type": "image",
-        "src": "/images/works/kominfo-meeting-room-photo.jpg",
-        "alt": "Kominfo internship project presentation",
-        "caption": "Presenting the reservation workflow to the Diskominfo team."
-      },
-      {
-        "type": "prose",
-        "heading": "Confidential Project",
-        "text": "This system was built during an internship at a government agency. Because it is a government project, it is confidential and cannot be demonstrated: neither the Git repository nor the website is publicly available."
+        "text": "React 18, Vite and Tailwind CSS v4 power the interface, with Chart.js (react-chartjs-2) and FullCalendar 6 for visualizing bookings. The Go backend uses chi, pgx and PostgreSQL 16 to validate room availability. Headless Chromium generates PDFs, while Bun, Docker Compose and nginx support packaging and deployment."
       },
       {
         "type": "prose",
         "heading": "CONCLUSION",
         "text": "The most useful part of the system is not the calendar; it is the confidence that a confirmed booking will still be there when the meeting starts. Automating the rules removed the daily coordination tax on the IT team."
-      },
-      {
-        "type": "image",
-        "src": "/images/works/kominfo-meeting-room-outcome.svg",
-        "alt": "Outcome card reading zero double bookings",
-        "caption": "One source of truth for every room."
       }
     ],
     "tags": [
-      "Laravel",
-      "MySQL",
-      "Bootstrap 5",
-      "RBAC",
-      "QR Check-in",
-      "SDLC"
+      "React 18",
+      "Vite",
+      "Tailwind CSS v4",
+      "Chart.js (react-chartjs-2)",
+      "FullCalendar 6",
+      "Go (chi router, pgx)",
+      "PostgreSQL 16",
+      "Headless Chromium (--print-to-pdf)",
+      "Bun",
+      "Docker Compose",
+      "nginx"
     ],
-    "featured": true
+    "featured": true,
+    "howItWorks": [
+      "User requests a room for a specific time and number of seats.",
+      "Admin checks the schedule and approves a suitable request.",
+      "User receives access and sends QR codes for each registration.",
+      "After use, the user receives an optional feedback form."
+    ],
+    "documentation": [
+      {
+        "src": "/images/revision-v2/kominfo-sprint.webp",
+        "alt": "Weekly Sprint Check / 2025",
+        "caption": "Weekly Sprint Check / 2025"
+      },
+      {
+        "src": "/images/revision-v2/kominfo-final.webp",
+        "alt": "Final Internship Presentation / 2025",
+        "caption": "Final Internship Presentation / 2025"
+      }
+    ],
+    "headerImages": [
+      {
+        "src": "/images/revision-v2/kominfo-top.webp",
+        "alt": "KOMINFO / 2025",
+        "caption": "KOMINFO / 2025"
+      }
+    ],
+    "coverVideo": {
+      "src": "/videos/kominfo-video.mp4",
+      "frame": 3,
+      "title": "KOMINFO",
+      "label": "CASE STUDY / 2025"
+    },
+    "livePreview": "https://meetingroom-reservation-one.vercel.app/",
+    "livePreviewLabel": "Demo Preview"
   },
   {
     "slug": "pelindo-workload-priority-time",
@@ -206,11 +221,11 @@
     "date": "January 2026",
     "year": "2026",
     "client": "Independent Product",
-    "duration": "6 Weeks",
+    "duration": "Feb – Mar 2026",
     "summary": "A full-stack commerce platform with a Go REST API and a Next.js storefront, covering everything from catalog browsing to checkout and administration.",
     "livePreview": "https://go-commerce.web.id",
-    "cover": "/images/works/go-commerce-cover.svg",
-    "coverAlt": "Dark editorial cover for the Go-Commerce e-commerce platform",
+    "cover": "/images/revision-v2/go-preview.webp",
+    "coverAlt": "GO-COMMERCE project preview",
     "body": [
       {
         "type": "prose",
@@ -223,32 +238,14 @@
         "text": "The work began with the data model rather than the landing page. Products, variants, vouchers, orders, and inventory needed clean relationships before any screen could be trusted. On the front end, the shop was designed around a short path from discovery to cart, with product cards that carry price and stock information at a glance."
       },
       {
-        "type": "image",
-        "src": "/images/works/go-commerce-map.svg",
-        "alt": "System map showing catalog, cart, checkout, and admin",
-        "caption": "Catalog, cart, checkout, and administration in one flow."
-      },
-      {
         "type": "prose",
         "heading": "Refining the Solution",
         "text": "The backend exposes a typed REST API written in Go with a clean architecture split: handlers, services, repositories, and database migrations. The storefront uses Next.js, TypeScript, and Tailwind CSS. Authentication, cart persistence, voucher rules, and order status transitions are handled server-side so the UI never becomes the source of truth."
       },
       {
-        "type": "image",
-        "src": "/images/works/go-commerce-cover.svg",
-        "alt": "Go-Commerce storefront cover art",
-        "caption": "A compact storefront backed by a typed API."
-      },
-      {
         "type": "prose",
         "heading": "CONCLUSION",
         "text": "Building both ends made the contract between frontend and backend impossible to hand-wave. The result is a storefront that feels light to use and a codebase that is straightforward to extend with new payment or shipping steps."
-      },
-      {
-        "type": "image",
-        "src": "/images/works/go-commerce-outcome.svg",
-        "alt": "Outcome card reading full-stack by design end to end",
-        "caption": "Full-stack by design, end to end."
       }
     ],
     "tags": [
@@ -259,7 +256,27 @@
       "Tailwind CSS",
       "MySQL"
     ],
-    "featured": true
+    "featured": true,
+    "howItWorks": [
+      "Customers add desired products to their cart.",
+      "Customers proceed to payment.",
+      "Admin reviews the products and payment.",
+      "Admin sends the products to the customer’s location."
+    ],
+    "documentation": [],
+    "headerImages": [
+      {
+        "src": "/images/revision-v2/go-top.webp",
+        "alt": "GO-COMMERCE / 2026",
+        "caption": "GO-COMMERCE / 2026"
+      }
+    ],
+    "coverVideo": {
+      "src": "/videos/go-video.mp4",
+      "frame": 3,
+      "title": "GO-COMMERCE",
+      "label": "CASE STUDY / 2026"
+    }
   },
   {
     "slug": "nourish-hub",
@@ -268,10 +285,10 @@
     "date": "October 2025",
     "year": "2025",
     "client": "ASEAN Impact Challenge 2025 — International Competition",
-    "duration": "5 Weeks",
+    "duration": "Oct – Nov 2025",
     "summary": "A community platform built for an international competition, helping surplus food move quickly from donors to the people who need it. It won 2nd place against teams from across ASEAN.",
-    "cover": "/images/works/nourish-hub-cover.svg",
-    "coverAlt": "Dark editorial cover for the NOURISH-HUB zero-waste food platform",
+    "cover": "/images/revision-v2/nourish-preview.webp",
+    "coverAlt": "NOURISHHUB project preview",
     "body": [
       {
         "type": "prose",
@@ -284,60 +301,73 @@
         "text": "The platform was designed around the urgency of the item, not the complexity of the database. Intake captures quantity, freshness window, and pickup constraints in plain language. The dashboard then groups actions by what needs attention next: pickups waiting for a volunteer, deliveries due soon, and items that must be redistributed now."
       },
       {
-        "type": "image",
-        "src": "/images/works/nourish-hub-map.svg",
-        "alt": "System map for surplus intake, pickup route, community share, and impact log",
-        "caption": "A short loop from surplus food to a shared meal."
-      },
-      {
         "type": "prose",
         "heading": "Refining the Solution",
         "text": "A Vue 3 and Vite dashboard uses Pinia for predictable state and Chart.js to make impact visible without turning the workspace into an analytics maze. Each food listing carries a clear status from intake to handover, while simple summaries show how much was rescued and where it went."
       },
       {
-        "type": "image",
-        "src": "/images/works/nourish-hub-photo.jpg",
-        "alt": "Preview of the NOURISH-HUB dashboard",
-        "caption": "A community dashboard for food rescue operations."
-      },
-      {
         "type": "prose",
         "heading": "CONCLUSION",
         "text": "Nourish Hub was built for the ASEAN Impact Challenge 2025, an international competition. It was presented at NTU in front of the judges, competing against teams from across ASEAN, and won 2nd place (Runner-Up). The story has also been covered in an article, linked at the top of this page. More importantly, the design keeps the human handoff at the centre: every screen should help a volunteer make one good decision faster."
-      },
-      {
-        "type": "image",
-        "src": "/images/works/nourish-hub-outcome.svg",
-        "alt": "Outcome card reading good food keeps moving",
-        "caption": "Good food keeps moving."
       }
     ],
-    "tags": [
-      "Vue 3",
-      "Vite",
-      "Pinia",
-      "Chart.js",
-      "Social Innovation"
-    ],
+    "tags": ["Vue 3", "Vite", "Pinia", "Chart.js", "Social Innovation"],
     "featured": true,
     "links": [
       {
         "label": "Read the Article",
         "url": "https://share.google/TdhRXGkcayOoKbVQC"
       }
-    ]
+    ],
+    "howItWorks": [
+      "Volunteers compile a list of RT/RW units willing to participate.",
+      "The village head gets access to enter food surplus sharing activity data.",
+      "A graph appears in the dashboard based on the submitted data."
+    ],
+    "documentation": [
+      {
+        "src": "/images/revision-v2/nourish-menu.webp",
+        "alt": "Main Menu / 2025",
+        "caption": "Main Menu / 2025"
+      },
+      {
+        "src": "/images/revision-v2/ntu.webp",
+        "alt": "Final Presentation / 2025",
+        "caption": "Final Presentation / 2025"
+      },
+      {
+        "src": "/images/revision-v2/nourish-preview.webp",
+        "alt": "Awarding / 2025",
+        "caption": "Awarding / 2025"
+      }
+    ],
+    "headerImages": [
+      {
+        "src": "/images/revision-v2/nourish-top.webp",
+        "alt": "NOURISHHUB / 2025",
+        "caption": "NOURISHHUB / 2025"
+      }
+    ],
+    "coverVideo": {
+      "src": "/videos/nourish-video.mp4",
+      "frame": 3,
+      "title": "NOURISHHUB",
+      "label": "CASE STUDY / 2025"
+    },
+    "livePreview": "https://nourishhub.vercel.app",
+    "livePreviewLabel": "Demo Preview"
   },
   {
     "slug": "whatsapp-financial-tracker",
-    "title": "Whatsapp Financial Tracker bot",
+    "title": "Financial Tracker Bot “SPENDLY”",
     "category": "SYSTEM DESIGN",
     "date": "August 2025",
-    "year": "2025",
+    "year": "2027",
     "client": "Personal Project",
-    "duration": "3 Weeks",
+    "duration": "Dec 2027",
     "summary": "A WhatsApp bot that logs expenses straight into the user's own Google Sheet, so there is no extra app to install and the dashboard stays informative and responsive.",
-    "cover": "/images/works/whatsapp-financial-tracker-cover.svg",
-    "coverAlt": "Dark editorial cover for the WhatsApp financial tracker bot",
+    "cover": "/images/revision-v2/spendly-usage.webp",
+    "coverAlt": "Spendly financial tracker chat demo",
     "body": [
       {
         "type": "prose",
@@ -350,36 +380,14 @@
         "text": "The flow is short. A user sends /register to the WhatsApp Business contact of the bot so that their number is whitelisted. The bot then replies with a brief usage guide and the keywords that trigger it. When the bot receives one of those keywords, the message is forwarded through the Fonnte API to an API on Vercel, which passes it on to the Google Sheets API of the sheet the user created."
       },
       {
-        "type": "image",
-        "src": "/images/works/whatsapp-financial-tracker-map.svg",
-        "alt": "System map showing register, keyword trigger, Fonnte and Vercel API, and Google Sheet",
-        "caption": "Register, keyword, Fonnte to Vercel, then Google Sheet."
-      },
-      {
         "type": "prose",
         "heading": "Refining the Solution",
         "text": "Transactions stay local to the user. The bot only forwards the record to their Google Sheet, which means the dashboard can be as informative and responsive as a spreadsheet allows, instead of being squeezed into a chat window."
       },
       {
         "type": "prose",
-        "heading": "Try the Demo",
-        "text": "The real bot runs on a personal WhatsApp Business number, so a public demo could hit WhatsApp API limits. Use the chat below instead: it mimics a WhatsApp chatroom and the bot's replies, sends the request to the demo API on Vercel, and the demo Google Sheet shows the change."
-      },
-      {
-        "type": "demo",
-        "apiUrl": "https://wa-expense-bot-eight.vercel.app/",
-        "sheetUrl": ""
-      },
-      {
-        "type": "prose",
         "heading": "CONCLUSION",
         "text": "The bot works because it does not try to become a full finance dashboard inside a chat window. Recording a transaction takes seconds, and the spreadsheet behind it makes it easy to understand where the month actually went."
-      },
-      {
-        "type": "image",
-        "src": "/images/works/whatsapp-financial-tracker-outcome.svg",
-        "alt": "Outcome card reading money tracked in plain chat",
-        "caption": "Money tracked in plain chat."
       }
     ],
     "tags": [
@@ -389,6 +397,25 @@
       "Vercel",
       "Google Sheets"
     ],
-    "featured": true
+    "featured": true,
+    "howItWorks": [
+      "A new user sends /register so the bot whitelists the corresponding MSISDN.",
+      "The user follows the instructions to connect a Google Sheet to the bot.",
+      "The user starts using the supported keywords, within the daily request limit."
+    ],
+    "documentation": [],
+    "headerImages": [
+      {
+        "src": "/images/revision-v2/spendly-register.webp",
+        "alt": "Registration / 2027",
+        "caption": "Registration / 2027"
+      },
+      {
+        "src": "/images/revision-v2/spendly-usage.webp",
+        "alt": "Main usage / 2027",
+        "caption": "Main usage / 2027"
+      }
+    ],
+    "demoEnabled": true
   }
 ]

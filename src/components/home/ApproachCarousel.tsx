@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "iconoir-react";
 import { approach } from "@/content/approach";
 import { approachCopy } from "@/content/home";
@@ -9,7 +9,6 @@ import { cn } from "@/lib/cn";
 import { useHydratedReducedMotion } from "@/lib/useHydratedReducedMotion";
 
 const phases = approach.phases;
-const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function ApproachCarousel() {
   const [active, setActive] = useState(0);
@@ -63,38 +62,39 @@ export default function ApproachCarousel() {
           className="flex flex-col justify-between p-7 sm:p-9 lg:p-12"
           aria-live="polite"
         >
-          <div>
-            <ul className="flex flex-wrap gap-2">
-              {phase.deliverables.map((deliverable) => (
-                <li
-                  key={deliverable}
-                  className="micro border border-line px-3 py-1.5 text-white normal-case"
-                >
-                  {deliverable}
-                </li>
-              ))}
-            </ul>
-
-            {shouldReduceMotion ? (
-              <div className="mt-10">
-                <PhaseTitle title={phase.title} />
-                <p className="body-copy mt-4">{phase.description}</p>
-              </div>
-            ) : (
-              <AnimatePresence mode="wait" initial={false}>
+          {/* Render the three panels in one grid cell so the tallest phase
+              reserves the same space even when the active phase changes. */}
+          <div className="grid">
+            {phases.map((item, index) => (
+              <div
+                key={item.id}
+                className={cn(
+                  "col-start-1 row-start-1",
+                  index !== active && "invisible",
+                )}
+                aria-hidden={index !== active}
+              >
+                <ul className="flex flex-wrap gap-2">
+                  {item.deliverables.map((deliverable) => (
+                    <li
+                      key={deliverable}
+                      className="micro border border-line px-3 py-1.5 text-white normal-case"
+                    >
+                      {deliverable}
+                    </li>
+                  ))}
+                </ul>
                 <motion.div
-                  key={phase.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.35, ease }}
                   className="mt-10"
+                  initial={false}
+                  animate={{ opacity: index === active ? 1 : 0 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
                 >
-                  <PhaseTitle title={phase.title} />
-                  <p className="body-copy mt-4">{phase.description}</p>
+                  <PhaseTitle title={item.title} />
+                  <p className="body-copy mt-4">{item.description}</p>
                 </motion.div>
-              </AnimatePresence>
-            )}
+              </div>
+            ))}
           </div>
 
           <div className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-5">

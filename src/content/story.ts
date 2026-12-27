@@ -8,6 +8,7 @@ export type GalleryImage = {
   src: string;
   alt: string;
   ratio: string;
+  caption: string;
 };
 
 export type MarqueeImage = {
@@ -29,6 +30,7 @@ export const gallery: GalleryImage[] = records(raw.gallery)
     src: text(item.src),
     alt: text(item.alt, "Portfolio gallery image"),
     ratio: text(item.ratio, "landscape"),
+    caption: text(item.caption, text(item.alt)),
   }))
   .filter((item) => item.src !== "");
 

@@ -9,10 +9,7 @@
   "email": "farhannugrahasp@gmail.com",
   "resumeUrl": "/resume.pdf",
   "resumeFilename": "ATS_Farhan_Nugraha_Software_Engineer.pdf",
-  "resumePages": [
-    "/images/resume/page-1.png",
-    "/images/resume/page-2.png"
-  ],
+  "resumePages": ["/images/resume/page-1.png", "/images/resume/page-2.png"],
   "timeZone": "Asia/Jakarta",
   "siteUrl": "https://hhhaaaannnnn.github.io",
   "githubUrl": "https://github.com/HHHAAAANNNNN",
@@ -30,5 +27,7 @@
       "icon": "linkedin"
     }
   ],
-  "whatsappUrl": "https://wa.me/6281238474150?text=Hi%21%20I%27ve%20noticed%20your%20Track%20Records%20based%20on%20your%20Portofolio%20you%20shared.%20Can%20we%20talk%20more%20about%20it%3F"
+  "whatsappUrl": "https://wa.me/6281238474150?text=Hi%21%20I%27ve%20noticed%20your%20Track%20Records%20based%20on%20your%20Portofolio%20you%20shared.%20Can%20we%20talk%20more%20about%20it%3F",
+  "profileImage": "/images/revision-v2/profile.webp",
+  "inspirationUrl": "https://haikalasad.framer.website"
 }

@@ -7,7 +7,7 @@
       "id": "scope",
       "number": "01",
       "title": "Scoping the Problem",
-      "description": "Before writing a line of code, I map who is blocked, what the current workaround costs, and which constraint is actually non-negotiable. The output is a narrow problem statement and a short list of success signals we can verify.",
+      "description": "I map who is blocked, what the current workaround costs, and which constraints matter. Then I define a narrow problem statement and clear, verifiable success signals.",
       "deliverables": [
         "Problem framing",
         "Success signals",

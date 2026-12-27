@@ -11,11 +11,7 @@ export type ImageBlock = {
   caption?: string;
 };
 
-export type DemoBlock = {
-  type: "demo";
-  apiUrl: string;
-  sheetUrl?: string;
-};
+export type DemoBlock = { type: "demo" };
 
 export type CaseBlock = ProseBlock | ImageBlock | DemoBlock;
 
@@ -70,6 +66,8 @@ export type CaseStudyNarrative = {
   lessonsLearned: string;
 };
 
+export type CaptionedImage = { src: string; alt: string; caption: string };
+
 export type Work = {
   slug: string;
   title: string;
@@ -86,6 +84,10 @@ export type Work = {
   cover: string;
   coverAlt: string;
   gallery: string[];
+  headerImages: CaptionedImage[];
+  howItWorks: string[];
+  documentation: CaptionedImage[];
+  demoEnabled: boolean;
   body: CaseBlock[];
   tags: string[];
   featured: boolean;
@@ -123,6 +125,7 @@ export type About = {
   facts: { label: string; value: string }[];
   image: string;
   imageAlt: string;
+  imageCaption: string;
 };
 
 export type Tool = {
@@ -147,12 +150,7 @@ export type ApproachPhase = {
 };
 
 export type SocialIcon =
-  | "instagram"
-  | "linkedin"
-  | "x"
-  | "github"
-  | "website"
-  | (string & {});
+  "instagram" | "linkedin" | "x" | "github" | "website" | (string & {});
 
 export type SocialLink = {
   label: string;
@@ -185,6 +183,7 @@ export type Certificate = {
   title: string;
   issuer: string;
   issueDate: string;
+  year: string;
   expiryDate: string;
   credentialUrl: string;
   image: string;

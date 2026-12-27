@@ -3,14 +3,14 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "Porto — dark editorial portfolio of Farhan Nugraha, built with Next.js, Tailwind CSS v4, and Framer Motion.",
+  "description": "Porto \u2014 dark editorial portfolio of Farhan Nugraha, built with Next.js, Tailwind CSS v4, and Framer Motion.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

@@ -21,13 +21,41 @@
       "type": "single",
       "preview": true,
       "fields": [
-        { "key": "name", "label": "Nama Lengkap", "type": "text" },
-        { "key": "shortName", "label": "Nama Pendek (Wordmark)", "type": "text" },
-        { "key": "productName", "label": "Nama Produk / Brand", "type": "text" },
-        { "key": "role", "label": "Role / Posisi", "type": "text" },
-        { "key": "tagline", "label": "Tagline", "type": "text" },
-        { "key": "location", "label": "Lokasi", "type": "text" },
-        { "key": "availability", "label": "Ketersediaan", "type": "text" },
+        {
+          "key": "name",
+          "label": "Nama Lengkap",
+          "type": "text"
+        },
+        {
+          "key": "shortName",
+          "label": "Nama Pendek (Wordmark)",
+          "type": "text"
+        },
+        {
+          "key": "productName",
+          "label": "Nama Produk / Brand",
+          "type": "text"
+        },
+        {
+          "key": "role",
+          "label": "Role / Posisi",
+          "type": "text"
+        },
+        {
+          "key": "tagline",
+          "label": "Tagline",
+          "type": "text"
+        },
+        {
+          "key": "location",
+          "label": "Lokasi",
+          "type": "text"
+        },
+        {
+          "key": "availability",
+          "label": "Ketersediaan",
+          "type": "text"
+        },
         {
           "key": "availabilityStatus",
           "label": "Status Ketersediaan",
@@ -40,7 +68,11 @@
           ],
           "section": "Status"
         },
-        { "key": "email", "label": "Email", "type": "text" },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "text"
+        },
         {
           "key": "resumeUrl",
           "label": "CV / Resume Utama (PDF)",
@@ -67,7 +99,11 @@
           "type": "repeater",
           "section": "CV",
           "fields": [
-            { "key": "label", "label": "Label (bahasa / posisi)", "type": "text" },
+            {
+              "key": "label",
+              "label": "Label (bahasa / posisi)",
+              "type": "text"
+            },
             {
               "key": "file",
               "label": "File CV (PDF)",
@@ -75,7 +111,11 @@
               "accept": ".pdf,application/pdf",
               "folder": "public"
             },
-            { "key": "filename", "label": "Nama File Download", "type": "text" }
+            {
+              "key": "filename",
+              "label": "Nama File Download",
+              "type": "text"
+            }
           ]
         },
         {
@@ -84,9 +124,21 @@
           "type": "repeater",
           "section": "Sosial",
           "fields": [
-            { "key": "label", "label": "Platform", "type": "text" },
-            { "key": "handle", "label": "Akun", "type": "text" },
-            { "key": "url", "label": "URL", "type": "text" },
+            {
+              "key": "label",
+              "label": "Platform",
+              "type": "text"
+            },
+            {
+              "key": "handle",
+              "label": "Akun",
+              "type": "text"
+            },
+            {
+              "key": "url",
+              "label": "URL",
+              "type": "text"
+            },
             {
               "key": "icon",
               "label": "Ikon",
@@ -95,10 +147,37 @@
             }
           ]
         },
-        { "key": "timeZone", "label": "Zona Waktu (IANA)", "type": "text" },
-        { "key": "siteUrl", "label": "URL Website", "type": "text" },
-        { "key": "githubUrl", "label": "URL GitHub", "type": "text" },
-        { "key": "whatsappUrl", "label": "URL WhatsApp", "type": "text" }
+        {
+          "key": "timeZone",
+          "label": "Zona Waktu (IANA)",
+          "type": "text"
+        },
+        {
+          "key": "siteUrl",
+          "label": "URL Website",
+          "type": "text"
+        },
+        {
+          "key": "githubUrl",
+          "label": "URL GitHub",
+          "type": "text"
+        },
+        {
+          "key": "whatsappUrl",
+          "label": "URL WhatsApp",
+          "type": "text"
+        },
+        {
+          "key": "profileImage",
+          "label": "Foto Profil / Next Step",
+          "type": "image",
+          "folder": "public/images/revision-v2"
+        },
+        {
+          "key": "inspirationUrl",
+          "label": "URL Inspirasi UI/UX",
+          "type": "text"
+        }
       ]
     },
     {
@@ -118,7 +197,16 @@
           "type": "image",
           "folder": "public/images/brand"
         },
-        { "key": "imageAlt", "label": "Alt Text Foto", "type": "text" }
+        {
+          "key": "imageAlt",
+          "label": "Alt Text Foto",
+          "type": "text"
+        },
+        {
+          "key": "imageCaption",
+          "label": "Caption Foto",
+          "type": "text"
+        }
       ]
     },
     {
@@ -128,7 +216,11 @@
       "type": "single",
       "preview": true,
       "fields": [
-        { "key": "label", "label": "Label Section", "type": "text" },
+        {
+          "key": "label",
+          "label": "Label Section",
+          "type": "text"
+        },
         {
           "key": "intro",
           "label": "Pengantar Approach (Markdown)",
@@ -143,29 +235,73 @@
       "type": "list",
       "itemLabel": "title",
       "fields": [
-        { "key": "slug", "label": "Slug (URL)", "type": "text" },
-        { "key": "title", "label": "Judul Proyek", "type": "text" },
-        { "key": "category", "label": "Kategori", "type": "text" },
-        { "key": "date", "label": "Tanggal Publikasi", "type": "text" },
-        { "key": "year", "label": "Tahun", "type": "text" },
-        { "key": "client", "label": "Client", "type": "text" },
-        { "key": "duration", "label": "Durasi Proyek", "type": "text" },
-        { "key": "summary", "label": "Ringkasan", "type": "richtext" },
+        {
+          "key": "slug",
+          "label": "Slug (URL)",
+          "type": "text"
+        },
+        {
+          "key": "title",
+          "label": "Judul Proyek",
+          "type": "text"
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "type": "text"
+        },
+        {
+          "key": "date",
+          "label": "Tanggal Publikasi",
+          "type": "text"
+        },
+        {
+          "key": "year",
+          "label": "Tahun",
+          "type": "text"
+        },
+        {
+          "key": "client",
+          "label": "Client",
+          "type": "text"
+        },
+        {
+          "key": "duration",
+          "label": "Durasi Proyek",
+          "type": "text"
+        },
+        {
+          "key": "summary",
+          "label": "Ringkasan",
+          "type": "richtext"
+        },
         {
           "key": "cover",
           "label": "Gambar Cover",
           "type": "image",
           "folder": "public/images/works"
         },
-        { "key": "coverAlt", "label": "Alt Text Cover", "type": "text" },
+        {
+          "key": "coverAlt",
+          "label": "Alt Text Cover",
+          "type": "text"
+        },
         {
           "key": "gallery",
           "label": "Galeri Proyek",
           "type": "gallery",
           "folder": "public/images/works"
         },
-        { "key": "tags", "label": "Teknologi / Tags", "type": "tags" },
-        { "key": "livePreview", "label": "Link Live Preview", "type": "text" },
+        {
+          "key": "tags",
+          "label": "Teknologi / Tags",
+          "type": "tags"
+        },
+        {
+          "key": "livePreview",
+          "label": "Link Live Preview",
+          "type": "text"
+        },
         {
           "key": "livePreviewLabel",
           "label": "Label Live Preview",
@@ -177,10 +313,26 @@
           "type": "repeater",
           "section": "Hasil",
           "fields": [
-            { "key": "label", "label": "Label", "type": "text" },
-            { "key": "value", "label": "Nilai", "type": "text" },
-            { "key": "unit", "label": "Satuan (opsional)", "type": "text" },
-            { "key": "description", "label": "Deskripsi (opsional)", "type": "text" }
+            {
+              "key": "label",
+              "label": "Label",
+              "type": "text"
+            },
+            {
+              "key": "value",
+              "label": "Nilai",
+              "type": "text"
+            },
+            {
+              "key": "unit",
+              "label": "Satuan (opsional)",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "label": "Deskripsi (opsional)",
+              "type": "text"
+            }
           ]
         },
         {
@@ -230,9 +382,21 @@
           "type": "repeater",
           "section": "Timeline",
           "fields": [
-            { "key": "date", "label": "Tanggal", "type": "text" },
-            { "key": "title", "label": "Judul", "type": "text" },
-            { "key": "description", "label": "Deskripsi", "type": "richtext" },
+            {
+              "key": "date",
+              "label": "Tanggal",
+              "type": "text"
+            },
+            {
+              "key": "title",
+              "label": "Judul",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "label": "Deskripsi",
+              "type": "richtext"
+            },
             {
               "key": "image",
               "label": "Gambar (opsional)",
@@ -292,6 +456,62 @@
           "type": "boolean",
           "section": "GitHub",
           "when": "repoUrl!=''"
+        },
+        {
+          "key": "headerImages",
+          "label": "Gambar Bagian Atas",
+          "type": "repeater",
+          "fields": [
+            {
+              "key": "src",
+              "label": "Gambar",
+              "type": "image",
+              "folder": "public/images/revision-v2"
+            },
+            {
+              "key": "alt",
+              "label": "Alt Text",
+              "type": "text"
+            },
+            {
+              "key": "caption",
+              "label": "Caption",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "howItWorks",
+          "label": "How It Works (Urutan Langkah)",
+          "type": "tags"
+        },
+        {
+          "key": "documentation",
+          "label": "Dokumentasi",
+          "type": "repeater",
+          "fields": [
+            {
+              "key": "src",
+              "label": "Gambar",
+              "type": "image",
+              "folder": "public/images/revision-v2"
+            },
+            {
+              "key": "alt",
+              "label": "Alt Text",
+              "type": "text"
+            },
+            {
+              "key": "caption",
+              "label": "Caption",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "demoEnabled",
+          "label": "Aktifkan Demo Spendly Lokal",
+          "type": "boolean"
         }
       ]
     },
@@ -302,11 +522,31 @@
       "type": "list",
       "itemLabel": "role",
       "fields": [
-        { "key": "role", "label": "Posisi", "type": "text" },
-        { "key": "company", "label": "Perusahaan", "type": "text" },
-        { "key": "period", "label": "Periode", "type": "text" },
-        { "key": "start", "label": "Tahun Mulai", "type": "text" },
-        { "key": "end", "label": "Tahun Selesai", "type": "text" },
+        {
+          "key": "role",
+          "label": "Posisi",
+          "type": "text"
+        },
+        {
+          "key": "company",
+          "label": "Perusahaan",
+          "type": "text"
+        },
+        {
+          "key": "period",
+          "label": "Periode",
+          "type": "text"
+        },
+        {
+          "key": "start",
+          "label": "Tahun Mulai",
+          "type": "text"
+        },
+        {
+          "key": "end",
+          "label": "Tahun Selesai",
+          "type": "text"
+        },
         {
           "key": "description",
           "label": "Deskripsi (Markdown)",
@@ -321,8 +561,16 @@
       "type": "list",
       "itemLabel": "title",
       "fields": [
-        { "key": "title", "label": "Judul Layanan", "type": "text" },
-        { "key": "description", "label": "Deskripsi", "type": "richtext" }
+        {
+          "key": "title",
+          "label": "Judul Layanan",
+          "type": "text"
+        },
+        {
+          "key": "description",
+          "label": "Deskripsi",
+          "type": "richtext"
+        }
       ]
     },
     {
@@ -332,8 +580,16 @@
       "type": "list",
       "itemLabel": "name",
       "fields": [
-        { "key": "name", "label": "Nama Client", "type": "text" },
-        { "key": "sector", "label": "Sektor", "type": "text" }
+        {
+          "key": "name",
+          "label": "Nama Client",
+          "type": "text"
+        },
+        {
+          "key": "sector",
+          "label": "Sektor",
+          "type": "text"
+        }
       ]
     },
     {
@@ -343,10 +599,26 @@
       "type": "list",
       "itemLabel": "name",
       "fields": [
-        { "key": "name", "label": "Nama Tool", "type": "text" },
-        { "key": "category", "label": "Kategori", "type": "text" },
-        { "key": "proficiency", "label": "Proficiency (%)", "type": "number" },
-        { "key": "description", "label": "Deskripsi", "type": "richtext" }
+        {
+          "key": "name",
+          "label": "Nama Tool",
+          "type": "text"
+        },
+        {
+          "key": "category",
+          "label": "Kategori",
+          "type": "text"
+        },
+        {
+          "key": "proficiency",
+          "label": "Proficiency (%)",
+          "type": "number"
+        },
+        {
+          "key": "description",
+          "label": "Deskripsi",
+          "type": "richtext"
+        }
       ]
     },
     {
@@ -356,17 +628,39 @@
       "type": "list",
       "itemLabel": "name",
       "fields": [
-        { "key": "name", "label": "Nama", "type": "text" },
-        { "key": "role", "label": "Jabatan", "type": "text" },
-        { "key": "company", "label": "Perusahaan", "type": "text" },
+        {
+          "key": "name",
+          "label": "Nama",
+          "type": "text"
+        },
+        {
+          "key": "role",
+          "label": "Jabatan",
+          "type": "text"
+        },
+        {
+          "key": "company",
+          "label": "Perusahaan",
+          "type": "text"
+        },
         {
           "key": "avatar",
           "label": "Foto",
           "type": "image",
           "folder": "public/images/testimonials"
         },
-        { "key": "testimonial", "label": "Testimoni", "type": "richtext" },
-        { "key": "rating", "label": "Rating (1-5)", "type": "rating", "min": 1, "max": 5 },
+        {
+          "key": "testimonial",
+          "label": "Testimoni",
+          "type": "richtext"
+        },
+        {
+          "key": "rating",
+          "label": "Rating (1-5)",
+          "type": "rating",
+          "min": 1,
+          "max": 5
+        },
         {
           "key": "projectSlug",
           "label": "Proyek Terkait",
@@ -375,8 +669,16 @@
           "valueKey": "slug",
           "labelKey": "title"
         },
-        { "key": "featured", "label": "Tampilkan di Beranda", "type": "boolean" },
-        { "key": "enabled", "label": "Aktif", "type": "boolean" }
+        {
+          "key": "featured",
+          "label": "Tampilkan di Beranda",
+          "type": "boolean"
+        },
+        {
+          "key": "enabled",
+          "label": "Aktif",
+          "type": "boolean"
+        }
       ]
     },
     {
@@ -386,11 +688,31 @@
       "type": "list",
       "itemLabel": "title",
       "fields": [
-        { "key": "title", "label": "Judul Sertifikat", "type": "text" },
-        { "key": "issuer", "label": "Penerbit", "type": "text" },
-        { "key": "issueDate", "label": "Tanggal Terbit", "type": "date" },
-        { "key": "expiryDate", "label": "Tanggal Kedaluwarsa", "type": "date" },
-        { "key": "credentialUrl", "label": "URL Kredensial", "type": "text" },
+        {
+          "key": "title",
+          "label": "Judul Sertifikat",
+          "type": "text"
+        },
+        {
+          "key": "issuer",
+          "label": "Penerbit",
+          "type": "text"
+        },
+        {
+          "key": "issueDate",
+          "label": "Tanggal Terbit",
+          "type": "date"
+        },
+        {
+          "key": "expiryDate",
+          "label": "Tanggal Kedaluwarsa",
+          "type": "date"
+        },
+        {
+          "key": "credentialUrl",
+          "label": "URL Kredensial",
+          "type": "text"
+        },
         {
           "key": "image",
           "label": "Gambar Sertifikat",
@@ -404,8 +726,52 @@
           "accept": ".pdf,application/pdf",
           "folder": "public"
         },
-        { "key": "featured", "label": "Tampilkan di Beranda", "type": "boolean" },
-        { "key": "enabled", "label": "Aktif", "type": "boolean" }
+        {
+          "key": "featured",
+          "label": "Tampilkan di Beranda",
+          "type": "boolean"
+        },
+        {
+          "key": "enabled",
+          "label": "Aktif",
+          "type": "boolean"
+        },
+        {
+          "key": "year",
+          "label": "Tahun Sertifikat",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "label": "Driven by Creativity",
+      "file": "src/content/data/story.json",
+      "type": "single",
+      "fields": [
+        {
+          "key": "gallery",
+          "label": "Galeri Foto Bergerak",
+          "type": "repeater",
+          "fields": [
+            {
+              "key": "src",
+              "label": "Gambar",
+              "type": "image",
+              "folder": "public/images/revision-v2"
+            },
+            {
+              "key": "alt",
+              "label": "Alt Text",
+              "type": "text"
+            },
+            {
+              "key": "caption",
+              "label": "Caption",
+              "type": "text"
+            }
+          ]
+        }
       ]
     }
   ]

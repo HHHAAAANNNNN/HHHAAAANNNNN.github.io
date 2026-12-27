@@ -43,6 +43,20 @@ export default function Footer() {
             </a>
           </div>
         </div>
+        {site.inspirationUrl ? (
+          <p className="mt-5 border-t border-line pt-4 text-[12px] text-muted">
+            UI/UX inspired by{" "}
+            <a
+              href={site.inspirationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline text-white"
+            >
+              Haikal Asad
+            </a>
+            .
+          </p>
+        ) : null}
       </div>
     </footer>
   );
