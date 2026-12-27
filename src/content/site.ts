@@ -146,6 +146,8 @@ export const site = {
   siteUrl,
   githubUrl,
   whatsappUrl,
+  profileImage: text(raw.profileImage),
+  inspirationUrl: text(raw.inspirationUrl),
   description: `${productName} is the personal portfolio of ${name} — a software engineer and DevOps practitioner building reliable systems, useful interfaces, and calm deployments.`,
   metaTitle: `${name} — Software Engineer & DevOps`,
   keywords: [

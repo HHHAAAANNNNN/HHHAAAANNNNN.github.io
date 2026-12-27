@@ -2,6 +2,7 @@ import worksData from "./data/works.json";
 import type {
   BeforeAfter,
   CaseBlock,
+  CaptionedImage,
   CaseStudyNarrative,
   CoverVideo,
   ProjectMetric,
@@ -48,18 +49,21 @@ function normalizeBlocks(value: unknown): CaseBlock[] {
     }
 
     if (type === "demo") {
-      const apiUrl = text(entry.apiUrl);
-      if (!apiUrl) continue;
-      const sheetUrl = text(entry.sheetUrl);
-      blocks.push({
-        type: "demo",
-        apiUrl,
-        ...(sheetUrl ? { sheetUrl } : {}),
-      });
+      blocks.push({ type: "demo" });
     }
   }
 
   return blocks;
+}
+
+function normalizeImages(value: unknown): CaptionedImage[] {
+  return records(value)
+    .map((entry) => ({
+      src: text(entry.src),
+      alt: text(entry.alt, text(entry.caption, "Project image")),
+      caption: text(entry.caption),
+    }))
+    .filter((image) => image.src);
 }
 
 function normalizeCoverVideo(value: unknown): CoverVideo | undefined {
@@ -111,7 +115,9 @@ function normalizeTimeline(value: unknown): ProjectTimelineEntry[] {
   return entries;
 }
 
-function normalizeBeforeAfter(item: Record<string, unknown>): BeforeAfter | undefined {
+function normalizeBeforeAfter(
+  item: Record<string, unknown>,
+): BeforeAfter | undefined {
   const beforeImage = text(item.beforeImage);
   const afterImage = text(item.afterImage);
   if (!beforeImage || !afterImage) return undefined;
@@ -232,6 +238,10 @@ for (const item of records(worksData)) {
     cover,
     coverAlt: text(item.coverAlt, title || "Project cover"),
     gallery,
+    headerImages: normalizeImages(item.headerImages),
+    howItWorks: textList(item.howItWorks),
+    documentation: normalizeImages(item.documentation),
+    demoEnabled: boolean(item.demoEnabled),
     body,
     tags,
     featured: boolean(item.featured),
@@ -263,7 +273,11 @@ export function getNextWorks(slug: string, count = 2): Work[] {
   if (!featureEnabled("works", "related")) {
     const index = works.indexOf(current);
     const sequential: Work[] = [];
-    for (let step = 1; step < works.length && sequential.length < count; step += 1) {
+    for (
+      let step = 1;
+      step < works.length && sequential.length < count;
+      step += 1
+    ) {
       sequential.push(works[(index + step) % works.length]);
     }
     return sequential;
@@ -298,7 +312,12 @@ export const workIndex = {
   description:
     "Selected builds across mobile, web, and systems design — each one shaped from a real operational constraint and carried through to a working release.",
   moreWorksLabel: "More Works",
-  moreWorksItems: ["More Works", "Case Studies", "Selected 2026", "Built to Ship"],
+  moreWorksItems: [
+    "More Works",
+    "Case Studies",
+    "Selected 2026",
+    "Built to Ship",
+  ],
   livePreviewLabel: "Live Preview",
   datePrefix: "Published",
   metaLabels: {

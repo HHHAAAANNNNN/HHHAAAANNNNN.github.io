@@ -17,6 +17,7 @@ function normalize(value: unknown): Certificate[] {
       title,
       issuer: text(entry.issuer),
       issueDate: text(entry.issueDate),
+      year: text(entry.year, text(entry.issueDate).slice(0, 4)),
       expiryDate: text(entry.expiryDate),
       credentialUrl: text(entry.credentialUrl),
       image: text(entry.image),
