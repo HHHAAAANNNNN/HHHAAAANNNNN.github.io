@@ -1,5 +1,6 @@
 import siteData from "./data/site.json";
-import type { SocialIcon, SocialLink } from "../types";
+import type { ResumeOption, SocialLink } from "../types";
+import { featureEnabled } from "./features";
 import { asRecord, records, text, textList } from "./normalize";
 
 const raw = asRecord(siteData);
@@ -16,10 +17,66 @@ const resumeUrl = text(raw.resumeUrl);
 const resumePages = textList(raw.resumePages);
 const resumeFilename =
   text(raw.resumeFilename) ||
-  (resumeUrl ? resumeUrl.split("/").pop() ?? "" : "");
+  (resumeUrl ? (resumeUrl.split("/").pop() ?? "") : "");
 const siteUrl = text(raw.siteUrl);
 const githubUrl = text(raw.githubUrl);
 const whatsappUrl = text(raw.whatsappUrl);
+
+const availabilityOptions = [
+  "Available for work",
+  "Freelance",
+  "Open to collaboration",
+  "Unavailable",
+] as const;
+
+const rawAvailabilityStatus = text(raw.availabilityStatus);
+const availabilityStatus = (availabilityOptions as readonly string[]).includes(
+  rawAvailabilityStatus,
+)
+  ? rawAvailabilityStatus
+  : "";
+
+function fileNameOf(path: string): string {
+  return path.split("/").pop() ?? "";
+}
+
+function isPdf(value: string): boolean {
+  return /\.pdf(?:$|[?#])/i.test(value);
+}
+
+/**
+ * CV list for the picker. `resumeUrl` stays the main CV, then the optional
+ * `resumes` repeater adds language or role variants. The first entry is always
+ * the main CV so the preview and download keep working with the old data.
+ */
+function buildResumeOptions(): ResumeOption[] {
+  const options: ResumeOption[] = [];
+
+  if (resumeUrl) {
+    options.push({
+      id: "primary",
+      label: text(raw.resumeLabel, "Main CV"),
+      url: resumeUrl,
+      filename: resumeFilename,
+    });
+  }
+
+  if (!featureEnabled("site", "resumes")) return options;
+
+  records(raw.resumes).forEach((entry, index) => {
+    const url = text(entry.file);
+    if (!url || !isPdf(url)) return;
+    if (options.some((option) => option.url === url)) return;
+    options.push({
+      id: `resume-${index + 1}`,
+      label: text(entry.label, `CV ${index + 1}`),
+      url,
+      filename: text(entry.filename, fileNameOf(url)),
+    });
+  });
+
+  return options;
+}
 
 function validTimeZone(value: string): string {
   if (!value) return "Asia/Jakarta";
@@ -33,37 +90,41 @@ function validTimeZone(value: string): string {
 
 const timeZone = validTimeZone(text(raw.timeZone));
 
-const socialIcons: readonly SocialIcon[] = [
+const socialIcons = [
   "instagram",
   "linkedin",
   "x",
   "github",
-];
+  "website",
+] as const;
 
-function isSocialIcon(value: unknown): value is SocialIcon {
-  return (
-    typeof value === "string" &&
-    (socialIcons as readonly string[]).includes(value)
-  );
+export interface SocialPlatform extends SocialLink {
+  icon: string;
 }
 
-export const socials: SocialLink[] = records(raw.socials)
-  .map((item): SocialLink => {
-    const label = text(item.label);
-    const icon: SocialIcon = isSocialIcon(item.icon)
-      ? item.icon
-      : isSocialIcon(label.toLowerCase())
-        ? (label.toLowerCase() as SocialIcon)
-        : "github";
+/** Repeater-driven social links; the order in JSON is the display order. */
+export const socials: SocialPlatform[] = featureEnabled("site", "socials")
+  ? records(raw.socials)
+      .map((item): SocialPlatform => {
+        const label = text(item.label);
+        const rawIcon = text(item.icon).toLowerCase();
+        const icon = (socialIcons as readonly string[]).includes(rawIcon)
+          ? rawIcon
+          : (socialIcons as readonly string[]).includes(label.toLowerCase())
+            ? label.toLowerCase()
+            : rawIcon || "website";
 
-    return {
-      label: label || icon,
-      handle: text(item.handle),
-      url: text(item.url),
-      icon,
-    };
-  })
-  .filter((social) => social.url !== "");
+        return {
+          label: label || icon,
+          handle: text(item.handle),
+          url: text(item.url),
+          icon,
+        };
+      })
+      .filter((social) => social.url !== "")
+  : [];
+
+export const resumeOptions: ResumeOption[] = buildResumeOptions();
 
 export const site = {
   name,
@@ -73,10 +134,14 @@ export const site = {
   tagline,
   location,
   availability,
+  /** Optional status label; only shown when no free-text availability is set. */
+  availabilityStatus,
+  availabilityLabel: availability || availabilityStatus,
   email,
   resumeUrl,
   resumeFilename,
   resumePages,
+  resumeOptions,
   timeZone,
   siteUrl,
   githubUrl,

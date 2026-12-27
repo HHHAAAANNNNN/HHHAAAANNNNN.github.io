@@ -85,6 +85,12 @@ export function boolean(value: unknown): boolean {
   return value === true || value === "true" || value === 1;
 }
 
+/** Opt-out flag: a missing value keeps the record visible (backward compatible). */
+export function enabled(value: unknown): boolean {
+  if (value === undefined || value === null || value === "") return true;
+  return boolean(value);
+}
+
 export function optionalText(value: unknown): string | undefined {
   return text(value) || undefined;
 }

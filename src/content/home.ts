@@ -61,6 +61,7 @@ export const aboutCopy = {
   resumeHint: "Use ← → keys or click Next / Prev to flip sheets",
   resumeScrollCloseHint:
     "Scroll up or down to close preview · Drag, click edge, or ← → to flip sheets",
+  resumePickerLabel: "Choose CV",
   resumeRequestLabel: "Request Resume",
   resumeLoadingLabel: "Preparing preview...",
   resumeErrorLabel:
@@ -110,6 +111,50 @@ export const toolsCopy = {
   description:
     "The working set behind the projects: design tools, front-end frameworks, backend runtimes, and the observability stack that keeps them honest in production.",
   progressAriaSuffix: "proficiency",
+} as const;
+
+export const recognitionCopy = {
+  number: "08",
+  label: "Recognition",
+  tagline: "Words & Credentials",
+  titleLines: ["Trusted", "voices."],
+  testimonialsTitle: "Testimonials",
+  certificatesTitle: "Certificates",
+  credentialLabel: "View credential",
+  certificateFileLabel: "Open certificate PDF",
+  issuedLabel: "Issued",
+  expiresLabel: "Expires",
+  ratingAriaLabel: "Rated {rating} out of 5",
+  projectLabel: "Project",
+} as const;
+
+export const workFeatureCopy = {
+  metricsLabel: "Project metrics",
+  beforeAfterLabel: "Before & after",
+  beforeAfterHint:
+    "Drag the handle, use the arrow keys, or swipe to compare the two states.",
+  beforeAfterAriaLabel: "Before and after comparison",
+  timelineLabel: "Project timeline",
+  caseStudyHeadings: {
+    challenge: "Challenge",
+    solution: "Solution",
+    impact: "Impact",
+    responsibilities: "Responsibilities",
+    technologies: "Technologies",
+    lessonsLearned: "Lessons learned",
+  },
+  testimonialsLabel: "What the client says",
+  github: {
+    label: "Repository",
+    stars: "Stars",
+    forks: "Forks",
+    language: "Language",
+    updated: "Last update",
+    loading: "Loading repository stats...",
+    error: "Repository stats are unavailable right now.",
+    rateLimited: "GitHub rate limit reached. Please try again later.",
+    openRepo: "Open repository",
+  },
 } as const;
 
 export const ctaCopy = {

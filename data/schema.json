@@ -1,5 +1,18 @@
 {
   "version": "1.0",
+  "features": {
+    "site.socials": true,
+    "site.resumes": true,
+    "site.availabilityStatus": true,
+    "works.metrics": true,
+    "works.beforeAfter": true,
+    "works.timeline": true,
+    "works.caseStudy": true,
+    "works.github": true,
+    "works.related": true,
+    "testimonials": true,
+    "certificates": true
+  },
   "collections": [
     {
       "id": "site",
@@ -15,18 +28,72 @@
         { "key": "tagline", "label": "Tagline", "type": "text" },
         { "key": "location", "label": "Lokasi", "type": "text" },
         { "key": "availability", "label": "Ketersediaan", "type": "text" },
+        {
+          "key": "availabilityStatus",
+          "label": "Status Ketersediaan",
+          "type": "select",
+          "options": [
+            "Available for work",
+            "Freelance",
+            "Open to collaboration",
+            "Unavailable"
+          ],
+          "section": "Status"
+        },
         { "key": "email", "label": "Email", "type": "text" },
         {
           "key": "resumeUrl",
-          "label": "CV / Resume (PDF)",
+          "label": "CV / Resume Utama (PDF)",
           "type": "file",
           "accept": ".pdf,application/pdf",
-          "folder": "public"
+          "folder": "public",
+          "section": "CV"
         },
         {
           "key": "resumeFilename",
-          "label": "Nama File Download Resume",
-          "type": "text"
+          "label": "Nama File Download Resume Utama",
+          "type": "text",
+          "section": "CV"
+        },
+        {
+          "key": "resumeLabel",
+          "label": "Label CV Utama",
+          "type": "text",
+          "section": "CV"
+        },
+        {
+          "key": "resumes",
+          "label": "CV Alternatif",
+          "type": "repeater",
+          "section": "CV",
+          "fields": [
+            { "key": "label", "label": "Label (bahasa / posisi)", "type": "text" },
+            {
+              "key": "file",
+              "label": "File CV (PDF)",
+              "type": "file",
+              "accept": ".pdf,application/pdf",
+              "folder": "public"
+            },
+            { "key": "filename", "label": "Nama File Download", "type": "text" }
+          ]
+        },
+        {
+          "key": "socials",
+          "label": "Media Sosial",
+          "type": "repeater",
+          "section": "Sosial",
+          "fields": [
+            { "key": "label", "label": "Platform", "type": "text" },
+            { "key": "handle", "label": "Akun", "type": "text" },
+            { "key": "url", "label": "URL", "type": "text" },
+            {
+              "key": "icon",
+              "label": "Ikon",
+              "type": "select",
+              "options": ["instagram", "linkedin", "x", "github", "website"]
+            }
+          ]
         },
         { "key": "timeZone", "label": "Zona Waktu (IANA)", "type": "text" },
         { "key": "siteUrl", "label": "URL Website", "type": "text" },
@@ -103,6 +170,128 @@
           "key": "livePreviewLabel",
           "label": "Label Live Preview",
           "type": "text"
+        },
+        {
+          "key": "metrics",
+          "label": "Metrik Proyek",
+          "type": "repeater",
+          "section": "Hasil",
+          "fields": [
+            { "key": "label", "label": "Label", "type": "text" },
+            { "key": "value", "label": "Nilai", "type": "text" },
+            { "key": "unit", "label": "Satuan (opsional)", "type": "text" },
+            { "key": "description", "label": "Deskripsi (opsional)", "type": "text" }
+          ]
+        },
+        {
+          "key": "beforeImage",
+          "label": "Gambar Sebelum",
+          "type": "image",
+          "folder": "public/images/works",
+          "section": "Before & After"
+        },
+        {
+          "key": "beforeLabel",
+          "label": "Label Sebelum",
+          "type": "text",
+          "section": "Before & After"
+        },
+        {
+          "key": "beforeAlt",
+          "label": "Alt Text Sebelum",
+          "type": "text",
+          "section": "Before & After"
+        },
+        {
+          "key": "afterImage",
+          "label": "Gambar Sesudah",
+          "type": "image",
+          "folder": "public/images/works",
+          "section": "Before & After",
+          "when": "beforeImage!=''"
+        },
+        {
+          "key": "afterLabel",
+          "label": "Label Sesudah",
+          "type": "text",
+          "section": "Before & After",
+          "when": "beforeImage!=''"
+        },
+        {
+          "key": "afterAlt",
+          "label": "Alt Text Sesudah",
+          "type": "text",
+          "section": "Before & After",
+          "when": "beforeImage!=''"
+        },
+        {
+          "key": "timeline",
+          "label": "Timeline Proyek",
+          "type": "repeater",
+          "section": "Timeline",
+          "fields": [
+            { "key": "date", "label": "Tanggal", "type": "text" },
+            { "key": "title", "label": "Judul", "type": "text" },
+            { "key": "description", "label": "Deskripsi", "type": "richtext" },
+            {
+              "key": "image",
+              "label": "Gambar (opsional)",
+              "type": "image",
+              "folder": "public/images/works"
+            }
+          ]
+        },
+        {
+          "key": "challenge",
+          "label": "Tantangan",
+          "type": "richtext",
+          "section": "Case Study"
+        },
+        {
+          "key": "solution",
+          "label": "Solusi",
+          "type": "richtext",
+          "section": "Case Study",
+          "when": "challenge!=''"
+        },
+        {
+          "key": "impact",
+          "label": "Dampak",
+          "type": "richtext",
+          "section": "Case Study",
+          "when": "challenge!=''"
+        },
+        {
+          "key": "responsibilities",
+          "label": "Tanggung Jawab",
+          "type": "tags",
+          "section": "Case Study"
+        },
+        {
+          "key": "technologies",
+          "label": "Teknologi",
+          "type": "tags",
+          "section": "Case Study"
+        },
+        {
+          "key": "lessonsLearned",
+          "label": "Pelajaran",
+          "type": "richtext",
+          "section": "Case Study",
+          "when": "challenge!=''"
+        },
+        {
+          "key": "repoUrl",
+          "label": "URL Repository Publik",
+          "type": "text",
+          "section": "GitHub"
+        },
+        {
+          "key": "githubStats",
+          "label": "Tampilkan Statistik GitHub",
+          "type": "boolean",
+          "section": "GitHub",
+          "when": "repoUrl!=''"
         }
       ]
     },
@@ -158,6 +347,65 @@
         { "key": "category", "label": "Kategori", "type": "text" },
         { "key": "proficiency", "label": "Proficiency (%)", "type": "number" },
         { "key": "description", "label": "Deskripsi", "type": "richtext" }
+      ]
+    },
+    {
+      "id": "testimonials",
+      "label": "Testimonials",
+      "file": "src/content/data/testimonials.json",
+      "type": "list",
+      "itemLabel": "name",
+      "fields": [
+        { "key": "name", "label": "Nama", "type": "text" },
+        { "key": "role", "label": "Jabatan", "type": "text" },
+        { "key": "company", "label": "Perusahaan", "type": "text" },
+        {
+          "key": "avatar",
+          "label": "Foto",
+          "type": "image",
+          "folder": "public/images/testimonials"
+        },
+        { "key": "testimonial", "label": "Testimoni", "type": "richtext" },
+        { "key": "rating", "label": "Rating (1-5)", "type": "rating", "min": 1, "max": 5 },
+        {
+          "key": "projectSlug",
+          "label": "Proyek Terkait",
+          "type": "relation",
+          "collection": "works",
+          "valueKey": "slug",
+          "labelKey": "title"
+        },
+        { "key": "featured", "label": "Tampilkan di Beranda", "type": "boolean" },
+        { "key": "enabled", "label": "Aktif", "type": "boolean" }
+      ]
+    },
+    {
+      "id": "certificates",
+      "label": "Certificates",
+      "file": "src/content/data/certificates.json",
+      "type": "list",
+      "itemLabel": "title",
+      "fields": [
+        { "key": "title", "label": "Judul Sertifikat", "type": "text" },
+        { "key": "issuer", "label": "Penerbit", "type": "text" },
+        { "key": "issueDate", "label": "Tanggal Terbit", "type": "date" },
+        { "key": "expiryDate", "label": "Tanggal Kedaluwarsa", "type": "date" },
+        { "key": "credentialUrl", "label": "URL Kredensial", "type": "text" },
+        {
+          "key": "image",
+          "label": "Gambar Sertifikat",
+          "type": "image",
+          "folder": "public/images/certificates"
+        },
+        {
+          "key": "pdf",
+          "label": "File Sertifikat (PDF)",
+          "type": "file",
+          "accept": ".pdf,application/pdf",
+          "folder": "public"
+        },
+        { "key": "featured", "label": "Tampilkan di Beranda", "type": "boolean" },
+        { "key": "enabled", "label": "Aktif", "type": "boolean" }
       ]
     }
   ]

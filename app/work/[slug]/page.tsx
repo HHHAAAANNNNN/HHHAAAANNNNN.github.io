@@ -2,10 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import CTA from "@/components/home/CTA";
+import BeforeAfterSlider from "@/components/work/BeforeAfterSlider";
 import CaseBody from "@/components/work/CaseBody";
 import CaseStudyHeader from "@/components/work/CaseStudyHeader";
+import CaseStudyNarrative from "@/components/work/CaseStudyNarrative";
+import GithubRepoStats from "@/components/work/GithubRepoStats";
 import MetaRow from "@/components/work/MetaRow";
 import MoreWorks from "@/components/work/MoreWorks";
+import ProjectMetrics from "@/components/work/ProjectMetrics";
+import ProjectTimeline from "@/components/work/ProjectTimeline";
+import WorkTestimonials from "@/components/work/WorkTestimonials";
 import { getWorkBySlug, works, workIndex } from "@/content/works";
 import { asset } from "@/lib/asset";
 import { richTextToPlainText } from "@/lib/richtext";
@@ -66,7 +72,15 @@ export default async function WorkPage({ params }: WorkPageProps) {
       <article className="pb-4">
         <CaseStudyHeader work={work} />
         <MetaRow work={work} />
+        <ProjectMetrics metrics={work.metrics} />
         <CaseBody blocks={work.body} />
+        {work.caseStudy ? (
+          <CaseStudyNarrative caseStudy={work.caseStudy} />
+        ) : null}
+        {work.beforeAfter ? (
+          <BeforeAfterSlider pair={work.beforeAfter} />
+        ) : null}
+        <ProjectTimeline entries={work.timeline} />
 
         {work.gallery.length ? (
           <section
@@ -98,6 +112,12 @@ export default async function WorkPage({ params }: WorkPageProps) {
             </div>
           </section>
         ) : null}
+
+        {work.repoUrl && work.githubStats ? (
+          <GithubRepoStats repoUrl={work.repoUrl} />
+        ) : null}
+
+        <WorkTestimonials work={work} />
 
         {work.tags.length ? (
           <div className="container-page mt-12 sm:mt-16">

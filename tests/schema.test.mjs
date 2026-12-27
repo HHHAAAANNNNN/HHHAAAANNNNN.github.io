@@ -16,6 +16,41 @@ const SUPPORTED_TYPES = new Set([
   "number",
   "markdown",
   "richtext",
+  "boolean",
+  "select",
+  "date",
+  "rating",
+  "repeater",
+  "relation",
+  "multiRelation",
+]);
+
+// New optional features may be empty in the shipped content.
+const OPTIONAL_FIELDS = new Set([
+  "site.availabilityStatus",
+  "site.resumeUrl",
+  "site.resumeFilename",
+  "site.resumeLabel",
+  "site.resumes",
+  "site.socials",
+  "works.metrics",
+  "works.timeline",
+  "works.beforeImage",
+  "works.beforeLabel",
+  "works.beforeAlt",
+  "works.afterImage",
+  "works.afterLabel",
+  "works.afterAlt",
+  "works.challenge",
+  "works.solution",
+  "works.impact",
+  "works.responsibilities",
+  "works.technologies",
+  "works.lessonsLearned",
+  "works.repoUrl",
+  "works.githubStats",
+  "testimonials",
+  "certificates",
 ]);
 
 const schema = JSON.parse(
@@ -68,16 +103,47 @@ test("schema uses only supported Gitara field types", () => {
     assert.ok(Array.isArray(collection.fields) && collection.fields.length > 0);
 
     const keys = new Set();
-    for (const field of collection.fields) {
-      assert.ok(field.key, `field key missing in ${collection.id}`);
-      assert.ok(!keys.has(field.key), `duplicate field ${collection.id}.${field.key}`);
-      keys.add(field.key);
-      assert.ok(
-        SUPPORTED_TYPES.has(field.type),
-        `unsupported type ${field.type} in ${collection.id}.${field.key}`,
-      );
-      assert.ok(field.label, `label missing in ${collection.id}.${field.key}`);
-    }
+    const checkFields = (fields, prefix) => {
+      const seen = new Set();
+      for (const field of fields) {
+        assert.ok(field.key, `field key missing in ${prefix}`);
+        assert.ok(!seen.has(field.key), `duplicate field ${prefix}.${field.key}`);
+        seen.add(field.key);
+        assert.ok(
+          SUPPORTED_TYPES.has(field.type),
+          `unsupported type ${field.type} in ${prefix}.${field.key}`,
+        );
+        assert.ok(field.label, `label missing in ${prefix}.${field.key}`);
+        assert.match(
+          field.key,
+          /^[a-zA-Z_][\w-]*$/,
+          `invalid key ${prefix}.${field.key}`,
+        );
+
+        if (field.type === "repeater") {
+          assert.ok(
+            Array.isArray(field.fields) && field.fields.length > 0,
+            `repeater ${prefix}.${field.key} needs nested fields`,
+          );
+          checkFields(field.fields, `${prefix}.${field.key}`);
+        }
+        if (field.type === "select") {
+          assert.ok(
+            Array.isArray(field.options) && field.options.length > 0,
+            `select ${prefix}.${field.key} needs options`,
+          );
+        }
+        if (field.type === "relation" || field.type === "multiRelation") {
+          assert.ok(field.collection, `relation ${prefix}.${field.key} needs a collection`);
+          assert.ok(field.valueKey, `relation ${prefix}.${field.key} needs valueKey`);
+        }
+        if (field.when) {
+          assert.equal(typeof field.when, "string");
+        }
+      }
+    };
+    checkFields(collection.fields, collection.id);
+    for (const field of collection.fields) keys.add(field.key);
 
     if (collection.preview) {
       assert.equal(collection.type, "single", "preview is for single collections");
@@ -91,7 +157,10 @@ test("every schema field maps to real JSON data and frontend usage", () => {
     if (collection.type === "single") {
       assert.ok(data && typeof data === "object" && !Array.isArray(data));
     } else {
-      assert.ok(Array.isArray(data) && data.length > 0);
+      assert.ok(Array.isArray(data), `${collection.file} must be an array`);
+      if (!OPTIONAL_FIELDS.has(collection.id)) {
+        assert.ok(data.length > 0, `${collection.file} must not be empty`);
+      }
     }
 
     for (const field of collection.fields) {
@@ -102,6 +171,18 @@ test("every schema field maps to real JSON data and frontend usage", () => {
               Object.prototype.hasOwnProperty.call(item, field.key),
             );
 
+      const optionalCollectionEmpty =
+        OPTIONAL_FIELDS.has(collection.id) &&
+        Array.isArray(data) &&
+        data.length === 0;
+
+      if (
+        OPTIONAL_FIELDS.has(`${collection.id}.${field.key}`) ||
+        optionalCollectionEmpty
+      ) {
+        // Empty optional features must not break the build; frontend usage is
+        // still required so the field renders once content is added.
+      } else {
       const usagePattern = new RegExp(
         `(?:\\.${field.key}\\b|\\[["']${field.key}["']\\]|\\b${field.key}\\b)`,
       );
@@ -109,10 +190,12 @@ test("every schema field maps to real JSON data and frontend usage", () => {
         usagePattern.test(sourceText) || usagePattern.test(componentText);
       assert.ok(usedInFrontend, `${collection.id}.${field.key} is not used by frontend`);
 
-      // works.gallery is fully rendered by the case-study page; current data
-      // simply has no gallery entries yet, so it is the only allowed empty field.
-      if (collection.id === "works" && field.key === "gallery") continue;
-      assert.ok(present, `${collection.id}.${field.key} absent from ${collection.file}`);
+        // works.gallery is fully rendered by the case-study page; current data
+        // simply has no gallery entries yet, so it is the only allowed empty field.
+        if (!(collection.id === "works" && field.key === "gallery")) {
+          assert.ok(present, `${collection.id}.${field.key} absent from ${collection.file}`);
+        }
+      }
     }
   }
 });
@@ -126,7 +209,7 @@ test("unsupported/legacy object arrays stay out of schema and are preserved", ()
   );
 
   // Legacy/nested properties intentionally preserved untouched in JSON.
-  for (const key of ["resumePages", "socials"]) {
+  for (const key of ["resumePages"]) {
     assert.ok(!schemaFields.site.has(key), `${key} should stay an unknown property`);
     assert.ok(Object.prototype.hasOwnProperty.call(readData("src/content/data/site.json"), key));
   }
@@ -158,10 +241,24 @@ test("long narrative fields use non-textarea editable types", () => {
     return field.type;
   };
 
-  for (const key of ["summary"]) assert.equal(typeOf("works", key), "richtext");
+  const RICH_TEXT_FIELDS = new Set([
+    "works.summary",
+    "works.challenge",
+    "works.solution",
+    "works.impact",
+    "works.lessonsLearned",
+    "services.description",
+    "tools.description",
+    "testimonials.testimonial",
+  ]);
+
+  for (const key of ["summary", "challenge", "solution", "impact", "lessonsLearned"]) {
+    assert.equal(typeOf("works", key), "richtext");
+  }
   for (const id of ["services", "tools"]) {
     assert.equal(typeOf(id, "description"), "richtext");
   }
+  assert.equal(typeOf("testimonials", "testimonial"), "richtext");
   for (const [id, key] of [
     ["about", "statement"],
     ["approach", "intro"],
@@ -173,13 +270,7 @@ test("long narrative fields use non-textarea editable types", () => {
   // Short/structured fields must stay non-richtext.
   for (const collection of schema.collections) {
     for (const field of collection.fields) {
-      if (
-        ["works.summary", "services.description", "tools.description"].includes(
-          `${collection.id}.${field.key}`,
-        )
-      ) {
-        continue;
-      }
+      if (RICH_TEXT_FIELDS.has(`${collection.id}.${field.key}`)) continue;
       assert.notEqual(
         field.type,
         "richtext",

@@ -7,6 +7,7 @@ import Hero from "@/components/home/Hero";
 import ImageMarquee from "@/components/home/ImageMarquee";
 import Portfolio from "@/components/home/Portfolio";
 import QuoteGallery from "@/components/home/QuoteGallery";
+import Recognition from "@/components/home/Recognition";
 import Services from "@/components/home/Services";
 import Tools from "@/components/home/Tools";
 
@@ -24,6 +25,7 @@ export default function HomePage() {
         <Experience />
         <ImageMarquee />
         <Tools />
+        <Recognition />
         <CTA />
       </div>
     </>

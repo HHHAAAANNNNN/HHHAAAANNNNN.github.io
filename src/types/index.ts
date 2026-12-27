@@ -38,6 +38,38 @@ export type WorkCategory =
   | "WEBSITE DESIGN"
   | "SYSTEM DESIGN";
 
+export type ProjectMetric = {
+  label: string;
+  value: string;
+  unit?: string;
+  description?: string;
+};
+
+export type ProjectTimelineEntry = {
+  date: string;
+  title: string;
+  description: string;
+  image?: string;
+};
+
+export type BeforeAfter = {
+  beforeImage: string;
+  afterImage: string;
+  beforeLabel: string;
+  afterLabel: string;
+  beforeAlt: string;
+  afterAlt: string;
+};
+
+export type CaseStudyNarrative = {
+  challenge: string;
+  solution: string;
+  impact: string;
+  responsibilities: string[];
+  technologies: string[];
+  lessonsLearned: string;
+};
+
 export type Work = {
   slug: string;
   title: string;
@@ -57,6 +89,12 @@ export type Work = {
   body: CaseBlock[];
   tags: string[];
   featured: boolean;
+  metrics: ProjectMetric[];
+  timeline: ProjectTimelineEntry[];
+  beforeAfter?: BeforeAfter;
+  caseStudy?: CaseStudyNarrative;
+  repoUrl?: string;
+  githubStats: boolean;
 };
 
 export type ExperienceEntry = {
@@ -108,13 +146,50 @@ export type ApproachPhase = {
   deliverables: string[];
 };
 
-export type SocialIcon = "instagram" | "linkedin" | "x" | "github";
+export type SocialIcon =
+  | "instagram"
+  | "linkedin"
+  | "x"
+  | "github"
+  | "website"
+  | (string & {});
 
 export type SocialLink = {
   label: string;
   handle: string;
   url: string;
   icon: SocialIcon;
+};
+
+export type ResumeOption = {
+  id: string;
+  label: string;
+  url: string;
+  filename: string;
+};
+
+export type Testimonial = {
+  id: string;
+  name: string;
+  role: string;
+  company: string;
+  avatar: string;
+  testimonial: string;
+  rating: number;
+  projectSlug: string;
+  featured: boolean;
+};
+
+export type Certificate = {
+  id: string;
+  title: string;
+  issuer: string;
+  issueDate: string;
+  expiryDate: string;
+  credentialUrl: string;
+  image: string;
+  pdf: string;
+  featured: boolean;
 };
 
 export type ContactInfoItem =

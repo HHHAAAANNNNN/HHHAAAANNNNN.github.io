@@ -17,7 +17,7 @@ const meta = [
     icon: Globe,
     iconClass: "text-white",
     label: hero.metaLabels.availability,
-    value: site.availability,
+    value: site.availabilityLabel,
     gitara: "site.availability",
   },
   {

@@ -12,7 +12,7 @@ import ScrollShift from "@/components/ui/ScrollShift";
 import ResumeLeaflet from "./ResumeLeaflet";
 import { about } from "@/content/about";
 import { aboutCopy } from "@/content/home";
-import { site } from "@/content/site";
+import { resumeOptions, site } from "@/content/site";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/cn";
 import { scrollToElement } from "@/lib/smoothScroll";
@@ -46,6 +46,7 @@ export default function AboutStage({
 }: AboutStageProps) {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [resumeIndex, setResumeIndex] = useState(0);
   const [pdfPreview, setPdfPreview] = useState<PdfPreviewState>({
     status: "idle",
   });
@@ -59,17 +60,24 @@ export default function AboutStage({
   const armTimerRef = useRef<number | null>(null);
   const pdfRequestRef = useRef(0);
   const pdfInFlightRef = useRef(false);
-  const pdfCacheRef = useRef<PdfPreview | null>(null);
+  const pdfCacheRef = useRef(new Map<string, PdfPreview>());
 
-  // Legacy preview images stay on disk as a graceful fallback when PDF.js
-  // cannot render the PDF (offline, encrypted file, unsupported browser...).
+  // `resumeUrl` stays the main CV; the optional picker adds variants. Legacy
+  // preview images remain a fallback for the main CV only.
+  const selectedResume =
+    resumeOptions[Math.min(resumeIndex, Math.max(0, resumeOptions.length - 1))];
   const legacyPages = site.resumePages;
-  const hasResume = Boolean(site.resumeUrl);
+  const hasResume = Boolean(selectedResume?.url);
   const hasPreview = hasResume;
-  const resumeHref = asset(site.resumeUrl);
+  const resumeHref = hasResume ? asset(selectedResume.url) : "";
+  const resumeDownloadName = selectedResume?.filename || site.resumeFilename;
+  const showResumePicker = resumeOptions.length > 1;
 
   const readyPdf = pdfPreview.status === "ready" ? pdfPreview : null;
-  const usingLegacyFallback = pdfPreview.status === "error" && legacyPages.length > 0;
+  const usingLegacyFallback =
+    pdfPreview.status === "error" &&
+    selectedResume?.id === "primary" &&
+    legacyPages.length > 0;
   const previewPages: readonly string[] = readyPdf
     ? readyPdf.pages
     : usingLegacyFallback
@@ -85,8 +93,14 @@ export default function AboutStage({
   const total = previewPages.length;
 
   const startPdfPreview = useCallback(() => {
-    if (pdfCacheRef.current) {
-      setPdfPreview({ status: "ready", ...pdfCacheRef.current });
+    if (!resumeHref) {
+      setPdfPreview({ status: "error" });
+      return;
+    }
+
+    const cached = pdfCacheRef.current.get(resumeHref);
+    if (cached) {
+      setPdfPreview({ status: "ready", ...cached });
       return;
     }
     if (pdfInFlightRef.current) {
@@ -104,7 +118,7 @@ export default function AboutStage({
       .then(({ loadPdfPreview }) => loadPdfPreview(resumeHref))
       .then((preview) => {
         if (pdfRequestRef.current !== requestId) return;
-        pdfCacheRef.current = preview;
+        pdfCacheRef.current.set(resumeHref, preview);
         pdfInFlightRef.current = false;
         setPdfPreview({ status: "ready", ...preview });
       })
@@ -114,6 +128,20 @@ export default function AboutStage({
         setPdfPreview({ status: "error" });
       });
   }, [resumeHref]);
+
+  // Switching CV resets the rendered pages and refreshes the open preview.
+  const selectResume = useCallback(
+    (nextIndex: number) => {
+      if (nextIndex === resumeIndex || !resumeOptions[nextIndex]) return;
+      pdfRequestRef.current += 1;
+      pdfInFlightRef.current = false;
+      setResumeIndex(nextIndex);
+      setActive(0);
+      setPdfPreview({ status: "idle" });
+      if (previewOpenRef.current) startPdfPreview();
+    },
+    [resumeIndex, startPdfPreview],
+  );
 
   const clearArmTimer = useCallback(() => {
     if (armTimerRef.current !== null) {
@@ -443,7 +471,7 @@ export default function AboutStage({
 
             <a
               href={resumeHref}
-              download={site.resumeFilename}
+              download={resumeDownloadName}
               className={cn(
                 "btn-pill",
                 previewOpen ? "btn-pill--compact" : "",
@@ -463,6 +491,34 @@ export default function AboutStage({
             <ArrowUpRight width={16} height={16} aria-hidden="true" />
           </Link>
         )}
+
+        {hasResume && showResumePicker ? (
+          <div
+            role="group"
+            aria-label={aboutCopy.resumePickerLabel}
+            className={cn(
+              "flex flex-wrap items-center gap-2 transition-[margin] duration-500",
+              previewOpen ? "mt-4" : "mt-6",
+            )}
+          >
+            {resumeOptions.map((option, index) => (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => selectResume(index)}
+                aria-pressed={index === resumeIndex}
+                className={cn(
+                  "micro h-8 border px-3 text-[11px] transition-colors",
+                  index === resumeIndex
+                    ? "border-white bg-white text-black"
+                    : "border-line text-muted hover:border-white hover:text-white",
+                )}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
 
         {previewOpen ? (
           <p className="micro mt-4 text-[11px] tracking-[0.04em] normal-case">
