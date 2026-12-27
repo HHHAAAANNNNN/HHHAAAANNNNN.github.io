@@ -5,6 +5,7 @@ type MarqueeProps<T> = {
   items: readonly T[];
   renderItem: (item: T, index: number) => ReactNode;
   duration?: number;
+  reverse?: boolean;
   className?: string;
   ariaLabel?: string;
 };
@@ -17,6 +18,7 @@ export default function Marquee<T>({
   items,
   renderItem,
   duration = 28,
+  reverse = false,
   className,
   ariaLabel,
 }: MarqueeProps<T>) {
@@ -29,7 +31,9 @@ export default function Marquee<T>({
       role={ariaLabel ? "region" : undefined}
       aria-label={ariaLabel}
     >
-      <div className="marquee__track">
+      <div
+        className={cn("marquee__track", reverse && "marquee__track--reverse")}
+      >
         <div className="marquee__group">
           {items.map((item, index) => (
             <Fragment key={index}>{renderItem(item, index)}</Fragment>
