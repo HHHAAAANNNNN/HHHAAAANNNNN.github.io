@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { CoverVideo as CoverVideoData } from "@/types";
 import { asset } from "@/lib/asset";
+import CoverOverlay from "./CoverOverlay";
 
 type CoverVideoProps = {
   video: CoverVideoData;
@@ -79,30 +80,13 @@ export default function CoverVideo({
       />
 
       {overlay ? (
-        <>
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/25" />
-          <div className="absolute inset-[2.1cqw] border border-white/15" />
-          <div className="absolute inset-0 flex flex-col px-[5cqw] py-[4.6cqw]">
-            <div className="flex items-center justify-between border-b border-white/15 pb-[1.6cqw] font-mono text-[1.4cqw] tracking-[0.16em] text-white/60 uppercase">
-              <span>
-                {index} / {total}
-              </span>
-              <span>{category}</span>
-            </div>
-            <div className="flex flex-1 flex-col justify-center">
-              <p className="text-[8.2cqw] leading-[0.95] font-bold tracking-[-0.04em] text-white">
-                {video.title}
-              </p>
-              <span className="mt-[2.6cqw] block h-[0.6cqw] w-[4.4cqw] bg-[#22C55E]" />
-              <p className="mt-[3cqw] font-mono text-[1.4cqw] tracking-[0.12em] text-white/60 uppercase">
-                {video.label}
-              </p>
-              <p className="mt-[1.6cqw] font-mono text-[1.4cqw] tracking-[0.12em] text-white/50 uppercase">
-                Farhan Nugraha
-              </p>
-            </div>
-          </div>
-        </>
+        <CoverOverlay
+          index={index}
+          total={total}
+          category={category}
+          title={video.title}
+          label={video.label}
+        />
       ) : null}
     </div>
   );
