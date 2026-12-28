@@ -57,3 +57,22 @@ test("Spendly commands are isolated, deterministic, and reset on fresh state", a
   assert.equal(initialSpendlyState.entries.length, 0);
   assert.equal(initialSpendlyState.registered, false);
 });
+
+test("portfolio covers share the editorial overlay and restore the original Spendly artwork", () => {
+  const [first, kominfo, pelindo, go, nourish, spendly] = works;
+  assert.equal(first.coverVideo.title, "AITUNANETRA");
+  for (const project of [kominfo, go, nourish]) {
+    assert.ok(project.coverVideo.title);
+    assert.ok(project.headerImages.length);
+    assert.ok(existsSync("public" + project.cover));
+  }
+  assert.equal(pelindo.cardTitle, "PELINDO");
+  assert.ok(existsSync("public" + pelindo.cardCover));
+  assert.equal(
+    spendly.cover,
+    "/images/works/whatsapp-financial-tracker-cover.svg",
+  );
+  assert.ok(existsSync("public" + spendly.cover));
+  assert.equal(spendly.demoEnabled, true);
+  assert.equal(spendly.headerImages.length, 2);
+});
