@@ -153,7 +153,8 @@
       "label": "CASE STUDY / 2025"
     },
     "livePreview": "https://meetingroom-reservation-one.vercel.app/",
-    "livePreviewLabel": "Demo Preview"
+    "livePreviewLabel": "Demo Preview",
+    "cardLabel": "INTERNSHIP / CASE STUDY / 2025"
   },
   {
     "slug": "pelindo-workload-priority-time",
@@ -279,7 +280,8 @@
       "frame": 3,
       "title": "GO-COMMERCE",
       "label": "CASE STUDY / 2026"
-    }
+    },
+    "cardLabel": "PERSONAL PROJECT / CASE STUDY / 2026"
   },
   {
     "slug": "nourish-hub",
@@ -358,7 +360,8 @@
       "label": "CASE STUDY / 2025"
     },
     "livePreview": "https://nourishhub.vercel.app",
-    "livePreviewLabel": "Demo Preview"
+    "livePreviewLabel": "Demo Preview",
+    "cardLabel": "INTERNATIONAL CASE COMPETITION / 2025"
   },
   {
     "slug": "whatsapp-financial-tracker",
