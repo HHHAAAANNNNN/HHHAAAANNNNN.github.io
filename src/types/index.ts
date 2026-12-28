@@ -83,6 +83,9 @@ export type Work = {
   coverVideo?: CoverVideo;
   cover: string;
   coverAlt: string;
+  cardCover?: string;
+  cardTitle?: string;
+  cardLabel?: string;
   gallery: string[];
   headerImages: CaptionedImage[];
   howItWorks: string[];

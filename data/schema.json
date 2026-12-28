@@ -287,6 +287,22 @@
           "type": "text"
         },
         {
+          "key": "cardCover",
+          "label": "Gambar Thumbnail Khusus",
+          "type": "image",
+          "folder": "public/images/works"
+        },
+        {
+          "key": "cardTitle",
+          "label": "Judul Overlay Thumbnail",
+          "type": "text"
+        },
+        {
+          "key": "cardLabel",
+          "label": "Label Overlay Thumbnail",
+          "type": "text"
+        },
+        {
           "key": "gallery",
           "label": "Galeri Proyek",
           "type": "gallery",

@@ -4,6 +4,7 @@ import { ArrowUpRight } from "iconoir-react";
 import type { Work } from "@/types";
 import { asset } from "@/lib/asset";
 import CoverVideo from "./CoverVideo";
+import CoverOverlay from "./CoverOverlay";
 import { works, workIndex } from "@/content/works";
 
 type WorkCardProps = {
@@ -17,6 +18,13 @@ export default function WorkCard({
   index,
   sizes = "(max-width: 810px) 100vw, 50vw",
 }: WorkCardProps) {
+  const coverIndex = String(works.indexOf(work) + 1).padStart(2, "0");
+  const total = String(works.length).padStart(2, "0");
+  const cardCover = work.cardCover || work.cover;
+  const cardTitle = work.cardTitle || work.coverVideo?.title;
+  const cardLabel =
+    work.cardLabel || work.coverVideo?.label || `CASE STUDY / ${work.year}`;
+
   return (
     <Link
       href={`/work/${work.slug}`}
@@ -24,23 +32,34 @@ export default function WorkCard({
       className="group block"
     >
       <div className="relative aspect-[960/459] overflow-hidden border border-line bg-surface">
-        {work.coverVideo && !work.headerImages.length ? (
+        {work.coverVideo && !work.cardCover && !work.headerImages.length ? (
           <CoverVideo
             video={work.coverVideo}
-            index={String(works.indexOf(work) + 1).padStart(2, "0")}
-            total={String(works.length).padStart(2, "0")}
+            index={coverIndex}
+            total={total}
             category={work.category}
             ariaLabel={work.coverAlt}
             className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
-        ) : work.cover ? (
-          <Image
-            src={asset(work.cover)}
-            alt={work.coverAlt}
-            fill
-            sizes={sizes}
-            className={`${work.demoEnabled ? "object-contain" : "object-cover"} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]`}
-          />
+        ) : cardCover ? (
+          <div className="@container relative h-full w-full overflow-hidden transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
+            <Image
+              src={asset(cardCover)}
+              alt={work.cardCover ? work.title : work.coverAlt}
+              fill
+              sizes={sizes}
+              className="object-cover"
+            />
+            {cardTitle ? (
+              <CoverOverlay
+                index={coverIndex}
+                total={total}
+                category={work.category}
+                title={cardTitle}
+                label={cardLabel}
+              />
+            ) : null}
+          </div>
         ) : (
           <div className="flex h-full w-full items-center justify-center px-6 text-center">
             <span className="micro text-muted normal-case">

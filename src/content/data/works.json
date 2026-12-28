@@ -166,6 +166,9 @@
     "summary": "A workload-analysis tool that turns a complex priority-time formula into a transparent, verifiable view of team capacity.",
     "cover": "/images/works/pelindo-workload-priority-time-cover.svg",
     "coverAlt": "Dark editorial cover for the Pelindo workload priority time system",
+    "cardCover": "/images/works/pelindo-workload-photo.jpg",
+    "cardTitle": "PELINDO",
+    "cardLabel": "INTERNSHIP / CASE STUDY / 2026",
     "body": [
       {
         "type": "prose",
@@ -366,8 +369,8 @@
     "client": "Personal Project",
     "duration": "Dec 2027",
     "summary": "A WhatsApp bot that logs expenses straight into the user's own Google Sheet, so there is no extra app to install and the dashboard stays informative and responsive.",
-    "cover": "/images/revision-v2/spendly-usage.webp",
-    "coverAlt": "Spendly financial tracker chat demo",
+    "cover": "/images/works/whatsapp-financial-tracker-cover.svg",
+    "coverAlt": "Dark editorial cover for the WhatsApp financial tracker bot",
     "body": [
       {
         "type": "prose",
