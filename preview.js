@@ -96,6 +96,8 @@ export function enableGitaraVisual(studio='https://gitaracms.github.io', adapter
     [data-reveal],[data-gitara-reveal],.aos-init,[data-aos] {opacity:1!important;visibility:visible!important;transform:none!important}
     [data-gitara-preloader]{display:none!important}
     [data-g-edit]{cursor:pointer!important;outline-offset:3px!important}
+    [data-g-edit][contenteditable]:empty{display:inline-block;min-width:5em;min-height:1.3em}
+    [data-g-edit][contenteditable][data-hint]:empty::before{content:attr(data-hint)}
     [data-g-edit][contenteditable]:empty::before{content:'Ketik di sini';opacity:.55}
     [data-g-edit]:hover,[data-g-edit]:focus{outline:2px dashed #f2b500!important}
     [data-g-edit][contenteditable]{cursor:text!important;user-select:text!important}
@@ -129,6 +131,7 @@ export function enableGitaraVisual(studio='https://gitaracms.github.io', adapter
   function position(){
     for(const [grid,plus] of grids){
       if(!grid.isConnected){plus.remove();grids.delete(grid);continue}
+      if(grid.hasAttribute('data-add-inline'))continue
       const r=grid.getBoundingClientRect()
       plus.style.display=r.width&&r.top<innerHeight+40&&r.top>=0?'block':'none'
       plus.style.transform='translate('+Math.max(0,r.left)+'px,'+Math.max(0,r.top-44)+'px)'
@@ -191,6 +194,9 @@ export function enableGitaraVisual(studio='https://gitaracms.github.io', adapter
         if(editing)chip.dataset.gEdit=key
         return chip
       }))
+    }else if(type==='number'){
+      node.textContent=String(value??0)
+      if(editing){node.contentEditable='plaintext-only';node.inputMode='numeric'}
     }else if(type==='richtext'){
       if(typeof value==='string'){
         const clean=rich(value)
@@ -214,14 +220,24 @@ export function enableGitaraVisual(studio='https://gitaracms.github.io', adapter
     for(const el of all('[data-gitara-collection]')){
       if(el.dataset.gitaraCollection!==key||!list)continue
       if(editing&&!grids.has(el)&&!el.hasAttribute('data-gitara-fixed')){
-          const plus=control('＋','Tambah '+key,()=>send('add',{collection:key}))
+          const plus=control('＋','Tambah '+key,()=>send('add',{collection:key,featured:el.hasAttribute('data-featured-list')}))
           grids.set(el,plus)
-          Object.assign(plus.style,{position:'absolute',top:'0',left:'0'})
-          layer.append(plus)
+          if(el.hasAttribute('data-add-inline')){
+            plus.dataset.gitaraControl=''
+            plus.textContent='＋ '+el.dataset.addInline
+            plus.setAttribute('aria-label',el.dataset.addInline)
+            plus.style.margin='8px 0 16px'
+            const anchor=el.querySelector('.section-title')
+            if(anchor)anchor.after(plus)
+            else el.before(plus)
+          }else{
+            Object.assign(plus.style,{position:'absolute',top:'0',left:'0'})
+            layer.append(plus)
+          }
       }
       for(const [n,item] of all('[data-gitara-item]',el).entries()){
         const id=item.dataset.gitaraItem
-        const index=id?rows.findIndex(row=>String(row.slug??row.id)===id):n
+        const index=id?rows.findIndex(row=>String(row.slug??row.id)===id):Number(item.dataset.row??n)
         if(!rows[index])continue
         if(item.closest('[data-gitara-collection]')!==el)continue
         if(editing&&!el.hasAttribute('data-gitara-fixed')&&!cards.has(item)){
@@ -284,7 +300,7 @@ export function enableGitaraVisual(studio='https://gitaracms.github.io', adapter
       if(e.target.isContentEditable&&e.key==='Enter'&&bindings.get(e.target)?.type==='text'){e.preventDefault();e.target.blur()}
     },true)
     document.addEventListener('click',e=>{
-      if(layer.contains(e.target))return
+      if(layer.contains(e.target)||e.target.closest('[data-gitara-control]'))return
       const target=e.target.closest('[data-g-edit]')
       if(target||e.target.closest('a,button')){
         e.preventDefault();e.stopImmediatePropagation()
@@ -300,7 +316,13 @@ export function enableGitaraVisual(studio='https://gitaracms.github.io', adapter
     document.addEventListener('input',e=>{
       const binding=bindings.get(e.target)
       if(!binding||!e.target.isContentEditable)return
-      const value=binding.type==='tags'?Array.from(e.target.parentElement.children,x=>x.innerText):binding.type==='richtext'?rich(e.target.innerHTML).innerHTML:e.target.innerText
+      if(binding.type==='number'){
+        const value=Math.min(100,Math.max(0,Number(e.target.textContent.replace(/[^0-9]/g,''))))
+        if(e.target.textContent&&e.target.textContent!==String(value))e.target.textContent=String(value)
+        send('change',{...binding,value})
+        return
+      }
+      const value=binding.type==='tags'?Array.from(e.target.parentElement.children,x=>x.innerText):binding.type==='richtext'?rich(e.target.innerHTML).innerHTML:binding.type==='text'?e.target.textContent:e.target.innerText
       send('change',{...binding,value})
     },true)
     document.addEventListener('paste',e=>{
@@ -337,7 +359,7 @@ export function enableGitaraVisual(studio='https://gitaracms.github.io', adapter
       }
     },true)
     if(editing)activate()
-    for(const model of models)adapter.render?.(model)
+    for(const model of models)adapter.render?.(model,editing)
     scan()
     observer=new MutationObserver(records=>{
       if(records.every(r=>layer?.contains(r.target)||bindings.has(r.target)))return
@@ -349,6 +371,155 @@ export function enableGitaraVisual(studio='https://gitaracms.github.io', adapter
   send('ready')
 }
 function portfolioAdapter(){
+  const lists={
+    services:['#services','article','Tambah layanan'],
+    tools:['#tools','article','Tambah tool'],
+    experience:['#experience','ol li.group','Tambah pengalaman'],
+    clients:['section[aria-label="Clients and collaborators"]','.marquee__group > div','Tambah klien'],
+    certificates:['section[aria-label="Certificates"]','figure','Tambah sertifikat']
+  }
+  function drawList({key,rows},editing){
+    if(key==='testimonials'){
+      const target=document.querySelector('#contact-cta')
+      if(!target)return
+      const group=document.createElement('section')
+      group.className='container-page'
+      group.style.cssText='display:grid;gap:16px;margin-bottom:20px'
+      group.dataset.gitaraCollection=key
+      group.dataset.addInline='Tambah testimoni beranda'
+      group.dataset.featuredList=''
+      rows.forEach((row,index)=>{
+        if(!row.featured||row.enabled===false)return
+        const card=document.createElement('article')
+        card.style.cssText='padding:20px 52px 20px 20px;border:1px solid #444'
+        card.dataset.gitaraItem=''
+        card.dataset.row=String(index)
+        for(const [tag,key,label] of [['h3','name','Nama'],['p','role','Posisi'],['p','company','Perusahaan'],['blockquote','testimonial','Isi testimoni']]){
+          const field=document.createElement(tag)
+          field.dataset.gitara=key;field.dataset.hint=label
+          card.append(field)
+        }
+        group.append(card)
+      })
+      if(editing||group.children.length){
+        const original=document.querySelector('#recognition')
+        if(original)original.style.display='none'
+        target.before(group)
+      }
+      return
+    }
+    const spec=lists[key]
+    if(!spec)return
+    const [selector,child,label]=spec
+    const section=document.querySelector(selector)
+    const template=section?.querySelector(child)
+    if(!template)return
+    const moving=key==='certificates'||key==='clients'
+    const container=moving?section.querySelector(':scope > div'):template.parentElement.parentElement
+    if(!container)return
+    const copy=container.cloneNode(false)
+    const templates=[...section.querySelectorAll(child)]
+    if(moving){
+      copy.className='container-page'
+      copy.style.cssText='display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));padding-block:12px'
+    }
+    copy.dataset.gitaraCollection=key
+    copy.dataset.addInline=label
+    const cards=[]
+    for(const [index,row] of rows.entries()){
+      const original=templates.find(n=>n.querySelector('h3')?.textContent.trim()===(row.role||row.title||row.name))
+      const item=(original||template).cloneNode(true)
+      item.dataset.gitaraItem=''
+      function bind(selector,field,hint){
+        const node=item.querySelector(selector)
+        if(!node)return
+        node.dataset.gitara=field
+        node.dataset.hint=hint
+        node.textContent=row[field]??''
+      }
+      if(key==='certificates'){
+        item.style.cssText='width:100%;margin:0'
+        const img=item.querySelector('img')
+        if(img){
+          img.removeAttribute('srcset')
+          img.removeAttribute('src')
+          img.alt=row.image?row.title:'Klik untuk pilih gambar'
+          img.dataset.gitara='image'
+          img.style.cursor='pointer'
+        }
+        const caption=item.querySelector('figcaption')
+        caption.replaceChildren(document.createElement('span'),document.createElement('span'))
+        bind('figcaption span:first-child','title','Nama sertifikat')
+        bind('figcaption span:last-child','year','Tahun')
+        if(editing){
+          const issuer=document.createElement('div')
+          issuer.className='micro px-3 py-2'
+          issuer.dataset.gitara='issuer'
+          issuer.dataset.hint='Penerbit'
+          item.append(issuer)
+        }
+      }else if(key==='clients'){
+        item.style.minWidth='0'
+        bind('span:first-child','sector','Sektor')
+        bind('span:last-child','name','Nama klien')
+        item.lastElementChild.style.whiteSpace='normal'
+      }else if(key==='experience'){
+        const dates=item.firstElementChild
+        dates.replaceChildren()
+        for(const field of ['start','end','period']){
+          const node=document.createElement(field==='period'?'p':'span')
+          node.className='micro'
+          node.dataset.gitara=field
+          node.dataset.hint={start:'Mulai',end:'Selesai',period:'Periode'}[field]
+          if(field==='end')dates.append(' – ')
+          dates.append(node)
+        }
+        bind('h3','role','Posisi')
+        bind('p[class*="mt-1.5"]','company','Perusahaan')
+        bind('.body-copy','description','Deskripsi')
+      }else{
+        const serial=item.querySelector('span.micro')
+        if(serial)serial.textContent=String(index+1).padStart(2,'0')
+        bind('h3',key==='services'?'title':'name',key==='services'?'Layanan':'Nama tool')
+        bind('.body-copy','description','Deskripsi')
+        if(key==='tools'){
+          bind('h3 + p','category','Kategori')
+          const pct=item.querySelector('h3 + p + p')
+          if(pct){
+            const amount=document.createElement('span')
+            amount.dataset.gitara='proficiency'
+            pct.replaceChildren(amount,'%')
+          }
+          const bar=item.querySelector('[role="progressbar"]')
+          if(bar){
+            bar.setAttribute('aria-valuenow',row.proficiency??0)
+            if(bar.firstElementChild)bar.firstElementChild.style.width=(row.proficiency??0)+'%'
+          }
+        }
+      }
+      cards.push(item)
+      copy.append(item)
+    }
+    if(moving&&!editing&&cards.length){
+      const preview=container.cloneNode(true)
+      const tracks=preview.querySelectorAll('.marquee__track')
+      tracks.forEach((track,i)=>{
+        const lane=cards.filter((_,n)=>n%tracks.length===i)
+        for(const group of track.querySelectorAll('.marquee__group')){
+          group.replaceChildren(...lane.map(card=>{
+            const clone=card.cloneNode(true)
+            clone.removeAttribute('style')
+            clone.dataset.gitaraItem=''
+            clone.dataset.row=String(cards.indexOf(card))
+            return clone
+          }))
+        }
+      })
+      preview.dataset.gitaraCollection=key
+      container.replaceWith(preview)
+    }else container.replaceWith(copy)
+  }
+
   let done=false
   return {
     image:value=>value.startsWith('public/')?'/'+value.slice(7):value,
@@ -358,10 +529,15 @@ function portfolioAdapter(){
       main img[data-g-edit]{position:absolute}
       .has-custom-cursor .pointer-events-none.fixed.inset-0{display:none!important}
       html.has-custom-cursor *{cursor:auto!important}
+      [data-add-inline] [data-gitara-item]{padding-right:46px;overflow-wrap:anywhere}
+      [data-add-inline] figure[data-gitara-item]{padding-right:0}
+      [data-add-inline] [data-g-edit=year]{min-width:4em}
+      section[aria-label] > [data-gitara-control]{margin-left:5%!important}
       main [style*="opacity: 0"],main [style*="opacity:0"],[data-gitara-item], [data-gitara-item]>div{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important}
       [data-gitara-item] img{opacity:1!important}
       html,body{overflow-y:auto!important}
     `,
+    render:drawList,
     prepare({key,rows}){
       if(key==='site'){
         const email=document.querySelector('a[href^="mailto:"]')
@@ -371,48 +547,12 @@ function portfolioAdapter(){
         const intro=document.querySelector('#approach .body-copy.md-content')
         if(intro)intro.dataset.gitara='approach.intro'
       }
-      if(key==='tools'){
-        const section=document.querySelector('#tools')
-        if(!section)return
-        section.dataset.gitaraFixed=''
-        section.dataset.gitaraCollection=key
-        for(const item of section.querySelectorAll('article')){
-          const title=item.querySelector('h3')
-          const row=rows.find(x=>x.id===item.dataset.gitaraItem)||rows.find(x=>x.name===title?.textContent.trim())
-          if(!row?.id)continue
-          item.dataset.gitaraItem=row.id
-          title.dataset.gitara='name'
-          const desc=item.querySelector('.body-copy.md-content')
-          if(desc)desc.dataset.gitara='description'
-        }
-      }
       if(key==='about'){
         const statement=document.querySelector('#about .md-content.font-medium')
         if(statement)statement.dataset.gitara='about.statement'
         const image=document.querySelector('#about figure img')
         if(image)image.dataset.gitara='about.image'
       }
-      if(key==='services'||key==='experience'){
-        const section=document.getElementById(key)
-        if(!section)return
-        section.dataset.gitaraCollection=key
-        section.dataset.gitaraFixed=''
-        const items=section.querySelectorAll(key==='services'?'article':'ol li.group')
-        items.forEach((item,i)=>{
-          const field=key==='services'?'title':'role'
-          const title=item.querySelector('h3')
-          if(!title)return
-          const row=items.length===rows.length?rows[i]:rows.find(x=>x[field]===title.textContent.trim())
-          if(!row)return
-          item.dataset.gitaraItem=row.id||''
-          title.dataset.gitara=field
-          const company=item.querySelector('p[class*="mt-1.5"]')
-          if(company)company.dataset.gitara='company'
-          const desc=item.querySelector('.body-copy')
-          if(desc)desc.dataset.gitara='description'
-        })
-      }
-
       if(key!=='works'||done)return
       const detail=location.pathname.match(/^\/work\/([^/]+)\/?$/)
       if(detail){
