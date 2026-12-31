@@ -216,7 +216,9 @@ export function enableGitaraVisual(studio='https://gitaracms.github.io', adapter
     if(!models)return
     for(const model of models){
     const {key,rows,list}=model
-    adapter.prepare?.(model)
+    adapter.prepare?.(model,editing,(el,index,path)=>{
+      if(el&&rows[index]&&Object.hasOwn(rows[index],path))bind(el,index,path,model)
+    })
     for(const el of all('[data-gitara-collection]')){
       if(el.dataset.gitaraCollection!==key||!list)continue
       if(editing&&!grids.has(el)&&!el.hasAttribute('data-gitara-fixed')){
@@ -316,6 +318,9 @@ export function enableGitaraVisual(studio='https://gitaracms.github.io', adapter
     document.addEventListener('input',e=>{
       const binding=bindings.get(e.target)
       if(!binding||!e.target.isContentEditable)return
+      if(binding.collection==='works'&&binding.key==='category'){
+        for(const [node,b] of bindings)if(node!==e.target&&b.collection==='works'&&b.index===binding.index&&b.key==='category')node.textContent=e.target.textContent
+      }
       if(binding.type==='number'){
         const value=Math.min(100,Math.max(0,Number(e.target.textContent.replace(/[^0-9]/g,''))))
         if(e.target.textContent&&e.target.textContent!==String(value))e.target.textContent=String(value)
@@ -520,13 +525,124 @@ function portfolioAdapter(){
     }else container.replaceWith(copy)
   }
 
+  function bindGallery(scope,row,mark,editing){
+    const items=Object.keys(row).filter(k=>/^gallery\.\d+\.src$/.test(k))
+    if(!scope||!items.length)return
+    const figures=scope.querySelectorAll('figure')
+    figures.forEach((fig,i)=>{
+      if(i>=items.length){if(editing)fig.hidden=true;return}
+      const key=items[i].slice(0,-3)
+      mark(fig.querySelector('img'),key+'src')
+      mark(fig.querySelector('figcaption'),key+'caption')
+    })
+    if(editing){
+      const track=scope.querySelector('.marquee__track')
+      if(track)track.style.transform='none'
+      const group=scope.querySelector('.marquee__group')
+      if(group)group.style.cssText='display:flex;flex-wrap:wrap;width:100%;gap:1rem'
+      if(track)track.style.width='100%'
+    }
+  }
+
+  function detailFields(article,row,mark,editing){
+    const header=article.querySelector('header')
+    if(!header)return
+    const one=(sel,key)=>mark(article.querySelector(sel),key)
+    const many=(sel,base)=>article.querySelectorAll(sel).forEach((el,i)=>mark(el,base+'.'+i))
+    one('header h1','title')
+    one('header .body-copy','summary')
+    one('header .micro.flex > span:first-child','date')
+    one('header .micro.flex > span:nth-child(2)','category')
+    const meta=['year','client','category','duration'].filter(k=>row[k])
+    article.querySelectorAll('section[aria-label="Project details"] dd').forEach((el,i)=>mark(el,meta[i]))
+    const link=header.querySelector('a.btn-pill--solid')
+    if(link&&row.livePreview){
+      if(!link.querySelector('[data-live-label]')){
+        const label=document.createElement('span')
+        label.dataset.liveLabel=''
+        const text=Array.from(link.childNodes).find(n=>n.nodeType===3&&n.textContent.trim())
+        if(text){label.textContent=text.textContent;text.replaceWith(label)}
+      }
+      mark(link.querySelector('[data-live-label]'),'livePreviewLabel')
+      if(editing&&!header.querySelector('[data-live-url]')){
+        const url=document.createElement('p')
+        url.dataset.liveUrl=''
+        url.style.cssText='overflow-wrap:anywhere;flex-basis:100%;font-size:14px'
+        link.after(url)
+      }
+      mark(header.querySelector('[data-live-url]'),'livePreview')
+      try{
+        const url=new URL(row.livePreview)
+        if(['http:','https:'].includes(url.protocol))link.href=url.href
+      }catch{}
+    }
+    function photo(fig,base){
+      if(!fig)return
+      const img=fig.querySelector('img')
+      mark(img,base+'.src')
+      mark(fig.querySelector('figcaption'),base+'.caption')
+      if(img&&row[base+'.alt']!==undefined)img.alt=row[base+'.alt']
+      if(editing&&img&&row[base+'.alt']!==undefined){
+        let alt=fig.querySelector('[data-alt-edit]')
+        if(!alt){
+          alt=document.createElement('small')
+          alt.dataset.altEdit=''
+          alt.style.cssText='display:block;margin-top:6px;overflow-wrap:anywhere'
+          alt.setAttribute('aria-label','Alt text')
+          fig.append(alt)
+        }
+        mark(alt,base+'.alt')
+      }
+    }
+    const hasHeaderImages=Object.hasOwn(row,'headerImages.0.src')
+    header.querySelectorAll('figure').forEach((fig,i)=>{
+      if(hasHeaderImages)photo(fig,'headerImages.'+i)
+      else mark(fig.querySelector('img'),'cover')
+    })
+    // The project card can have a separate cover when the header uses a video or a gallery.
+    if(editing&&row.cover&&(hasHeaderImages||!header.querySelector('figure img'))){
+      let thumb=header.querySelector('[data-card-preview]')
+      if(!thumb){
+        const wrap=document.createElement('div')
+        wrap.className='container-page'
+        wrap.style.cssText='display:flex;align-items:center;gap:12px;margin-top:16px'
+        thumb=document.createElement('img')
+        thumb.dataset.cardPreview=''
+        thumb.style.cssText='width:112px;aspect-ratio:16/9;object-fit:cover'
+        thumb.alt=row.coverAlt||row.title
+        wrap.append(thumb,'Project cover')
+        header.append(wrap)
+      }
+      mark(thumb,'cover')
+    }
+    article.querySelectorAll('section[aria-labelledby="documentation-heading"] figure').forEach((fig,i)=>photo(fig,'documentation.'+i))
+    const media=Array.from(article.querySelectorAll('figure.container-page')).filter(fig=>!header.contains(fig))
+    for(const path of Object.keys(row)){
+      const match=/^body\.(\d+)\.(text|src)$/.exec(path)
+      if(!match)continue
+      const base='body.'+match[1]
+      if(match[2]==='src'){photo(media.shift(),base);continue}
+      const heading=article.querySelector('#case-heading-'+match[1])
+      mark(heading,base+'.heading')
+      const body=heading?.closest('section')?.querySelector('.md-content')
+      if(body&&(editing||body.innerText.trim()!==row[path].trim()))mark(body,path)
+    }
+    many('[aria-labelledby="how-it-works-heading"] li p','howItWorks')
+    many('span.micro.border.normal-case','tags')
+    many('section[aria-label="Project Gallery"] figure img','gallery')
+    article.querySelectorAll('section[aria-label*="timeline" i] li').forEach((el,i)=>{
+      const base='timeline.'+i+'.'
+      for(const [sel,key] of [['p.micro','date'],['h3','title'],['.md-content','description'],['img','image']])mark(el.querySelector(sel),base+key)
+    })
+  }
+
   let done=false
   return {
     image:value=>value.startsWith('public/')?'/'+value.slice(7):value,
     css:`
       main .will-change-transform,main [style*="transform:"][style*="opacity:"],main [style*="translateY("]{opacity:1!important;transform:none!important;filter:none!important}
       main [data-g-edit]{pointer-events:auto!important;position:relative;z-index:2}
-      main img[data-g-edit]{position:absolute}
+      main img[data-g-edit][style*="position: absolute"]{position:absolute}
       .has-custom-cursor .pointer-events-none.fixed.inset-0{display:none!important}
       html.has-custom-cursor *{cursor:auto!important}
       [data-add-inline] [data-gitara-item]{padding-right:46px;overflow-wrap:anywhere}
@@ -538,7 +654,8 @@ function portfolioAdapter(){
       html,body{overflow-y:auto!important}
     `,
     render:drawList,
-    prepare({key,rows}){
+    prepare({key,rows},editing,connect){
+      if(key==='story'&&rows[0])bindGallery(document.querySelector('#creativity'),rows[0],(el,path)=>connect(el,0,path),editing)
       if(key==='site'){
         const email=document.querySelector('a[href^="mailto:"]')
         if(email&&email.textContent.trim()===rows[0]?.email)email.dataset.gitara='site.email'
@@ -553,21 +670,15 @@ function portfolioAdapter(){
         const image=document.querySelector('#about figure img')
         if(image)image.dataset.gitara='about.image'
       }
-      if(key!=='works'||done)return
+      if(key!=='works')return
       const detail=location.pathname.match(/^\/work\/([^/]+)\/?$/)
       if(detail){
-        const title=document.querySelector('main h1')
-        if(title){
-          title.closest('header').dataset.gitaraFixed=''
-          title.closest('header').dataset.gitaraCollection=key
-          const summary=title.closest('header').querySelector('.body-copy')
-          if(summary)summary.dataset.gitara='summary'
-          title.closest(".container-page").dataset.gitaraItem=decodeURIComponent(detail[1])
-          title.dataset.gitara='title'
-          done=true
-        }
+        const index=rows.findIndex(r=>r.slug===decodeURIComponent(detail[1]))
+        const article=document.querySelector('main article:has(header h1)')
+        if(article&&index>=0)detailFields(article,rows[index],(el,path)=>connect(el,index,path),editing)
         return
       }
+      if(done)return
       const grid=document.querySelector('#work .grid:has(a[href*="/work/"] h3),main .grid:has(a[href*="/work/"] h3)')
       if(!grid)return
       const templates=new Map()
