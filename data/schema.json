@@ -230,6 +230,26 @@
     },
     {
       "id": "works",
+      "visualPaths": {
+        "headerImages.*.src": "image",
+        "headerImages.*.caption": "text",
+        "headerImages.*.alt": "text",
+        "documentation.*.src": "image",
+        "documentation.*.caption": "text",
+        "documentation.*.alt": "text",
+        "body.*.src": "image",
+        "body.*.caption": "text",
+        "body.*.alt": "text",
+        "body.*.heading": "text",
+        "body.*.text": "textarea",
+        "tags.*": "text",
+        "howItWorks.*": "textarea",
+        "gallery.*": "image",
+        "timeline.*.title": "text",
+        "timeline.*.date": "text",
+        "timeline.*.description": "richtext",
+        "timeline.*.image": "image"
+      },
       "label": "Portfolio / Case Studies",
       "file": "src/content/data/works.json",
       "type": "list",
@@ -761,6 +781,11 @@
     },
     {
       "id": "story",
+      "visualPaths": {
+        "gallery.*.src": "image",
+        "gallery.*.caption": "text",
+        "gallery.*.alt": "text"
+      },
       "label": "Driven by Creativity",
       "file": "src/content/data/story.json",
       "type": "single",
