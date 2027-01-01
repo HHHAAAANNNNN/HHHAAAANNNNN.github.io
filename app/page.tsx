@@ -1,3 +1,4 @@
+import GitaraLayout from "../GitaraLayout";
 import About from "@/components/home/About";
 import Approach from "@/components/home/Approach";
 import ClientMarquee from "@/components/home/ClientMarquee";
@@ -17,18 +18,22 @@ export default function HomePage() {
     <>
       <Hero />
       <div className="canvas-curtain relative z-10 border-t border-line">
-        <ProfilePhoto />
-        <Approach />
-        <ClientMarquee />
-        <Portfolio />
-        <About />
-        <Services />
-        <QuoteGallery />
-        <Experience />
-        <ImageMarquee />
-        <Tools />
-        <Recognition />
-        <CTA />
+        <GitaraLayout
+          slots={{
+            profile: <ProfilePhoto />,
+            approach: <Approach />,
+            clients: <ClientMarquee />,
+            work: <Portfolio />,
+            about: <About />,
+            services: <Services />,
+            creativity: <QuoteGallery />,
+            experience: <Experience />,
+            certificates: <ImageMarquee />,
+            tools: <Tools />,
+            recognition: <Recognition />,
+            cta: <CTA />,
+          }}
+        />
       </div>
     </>
   );
