@@ -1,4 +1,80 @@
 {
+  "layout": {
+    "enabled": true,
+    "route": "./",
+    "sections": [
+      {
+        "id": "profile",
+        "label": "Profil",
+        "locked": true
+      },
+      {
+        "id": "approach",
+        "label": "Pendekatan",
+        "movable": true,
+        "zone": "main"
+      },
+      {
+        "id": "clients",
+        "label": "Klien",
+        "movable": true,
+        "zone": "main"
+      },
+      {
+        "id": "work",
+        "label": "Portofolio",
+        "movable": true,
+        "zone": "main"
+      },
+      {
+        "id": "about",
+        "label": "Tentang",
+        "movable": true,
+        "zone": "main"
+      },
+      {
+        "id": "services",
+        "label": "Layanan",
+        "movable": true,
+        "zone": "main"
+      },
+      {
+        "id": "creativity",
+        "label": "Galeri",
+        "movable": true,
+        "zone": "main"
+      },
+      {
+        "id": "experience",
+        "label": "Pengalaman",
+        "movable": true,
+        "zone": "main"
+      },
+      {
+        "id": "certificates",
+        "label": "Sertifikat",
+        "movable": true,
+        "zone": "main"
+      },
+      {
+        "id": "tools",
+        "label": "Tools",
+        "movable": true,
+        "zone": "main"
+      },
+      {
+        "id": "recognition",
+        "label": "Pengakuan",
+        "movable": true,
+        "zone": "main"
+      },
+      {
+        "id": "cta",
+        "label": "Kontak",
+        "locked": true
+      }
+    ]
+  },
   "version": "1.0",
   "features": {
     "site.socials": true,

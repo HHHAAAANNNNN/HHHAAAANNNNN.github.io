@@ -1,0 +1,30 @@
+{
+  "sections": [
+    "profile",
+    "approach",
+    "clients",
+    "work",
+    "about",
+    "services",
+    "creativity",
+    "experience",
+    "certificates",
+    "tools",
+    "recognition",
+    "cta"
+  ],
+  "items": {
+    "profile": [],
+    "approach": [],
+    "clients": [],
+    "work": [],
+    "about": [],
+    "services": [],
+    "creativity": [],
+    "experience": [],
+    "certificates": [],
+    "tools": [],
+    "recognition": [],
+    "cta": []
+  }
+}
